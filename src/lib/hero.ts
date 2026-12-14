@@ -87,21 +87,21 @@ export function bindHero(hero: HTMLElement) {
 
     const ease = 'cubic-bezier(.22, 1, .36, 1)';
     const reveal = image.animate([
-      { clipPath: direction > 0 ? 'inset(0 0 0 93%)' : 'inset(0 93% 0 0)', transform: 'scale(1.045)' },
-      { clipPath: 'inset(0)', transform: 'scale(1)' },
-    ], { duration: 630, easing: ease });
+      { opacity: 0, transform: `translateX(${direction * 2.5}%) scale(1.07)` },
+      { opacity: 1, transform: 'translateX(0) scale(1)' },
+    ], { duration: 760, easing: ease });
     const push = previous.animate([
       { transform: 'translateX(0) scale(1)' },
-      { transform: `translateX(${-direction * 2}%) scale(1.04)` },
-    ], { duration: 630, easing: ease });
+      { transform: `translateX(${-direction * 1.5}%) scale(1.04)` },
+    ], { duration: 760, easing: ease });
     const cleanup = () => {
       previous.remove();
       if (background === previous) background = undefined;
     };
     void reveal.finished.then(cleanup, cleanup);
     effects = [reveal, push, ...[heading, accent, copy].map((element, index) => element.animate(
-      [{ opacity: 0, transform: `translateY(${index < 2 ? 72 : 22}%)` }, { opacity: 1, transform: 'translateY(0)' }],
-      { duration: 460, delay: 42 * index, easing: ease, fill: 'backwards' },
+      [{ opacity: 0, transform: `translateY(${index < 2 ? '.22em' : '.5em'})` }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 510, delay: 58 * index, easing: ease, fill: 'backwards' },
     ))];
   };
 

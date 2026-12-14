@@ -5,9 +5,16 @@ import site from '../../content/site.json';
 import { asset, path } from '../lib/paths';
 ---
 <Site title="Giới thiệu">
-  <PageHeading title={'Giới thiệu ' + site.name} />
-  <section class="wrap section editorial">
-    <img src={asset(site.heroImage)} alt={site.heroAlt} width="768" height="512" />
-    <div><h2>Vật liệu cho từng không gian</h2><p>{site.about}</p><a href={path('thuong-hieu/')} class="text-link">Nhà cung cấp ↗</a></div>
+  <PageHeading title={'Giới thiệu ' + site.name} banner={site.pageBanners['gioi-thieu']} />
+  <section class="wrap section about-editorial" aria-labelledby="about-heading">
+    <picture class="about-photo" data-reveal>
+      <source media="(max-width: 760px)" srcset={asset(site.heroImageSmall)} />
+      <img src={asset(site.heroImage)} alt={site.heroAlt} width="1440" height="810" decoding="async" data-reveal-image />
+    </picture>
+    <div class="about-copy" data-reveal="100">
+      <h2 id="about-heading">Vật liệu cho từng <em>không gian</em></h2>
+      <p>{site.about}</p>
+      <a href={path('thuong-hieu/')} class="button solid">Xem nhà cung cấp <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 </Site>

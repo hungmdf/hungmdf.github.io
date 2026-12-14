@@ -6,21 +6,25 @@ import EntryGrid from '../../components/EntryGrid.astro';
 import Filters from '../../components/Filters.astro';
 import SpaceGrid from '../../components/SpaceGrid.astro';
 import { published, sections } from '../../lib/content';
+import site from '../../../content/site.json';
 
 export const getStaticPaths = (() => Object.keys(sections).map((section) => ({ params: { section } }))) satisfies GetStaticPaths;
 const section = Astro.params.section as keyof typeof sections;
 const info = sections[section];
-const searchable = info.collection === 'products' || info.collection === 'catalogues';
 const entries = await published(info.collection);
-const filterEntries = entries.filter((entry) => 'brand' in entry.data) as Awaited<ReturnType<typeof published<'products' | 'catalogues'>>>;
+const catalogue = section === 'catalogue';
+const suppliers = section === 'thuong-hieu';
+const applications = section === 'cong-trinh';
+const banner = catalogue || suppliers || applications ? site.pageBanners[section] : undefined;
+const products = entries.filter((entry) => entry.collection === 'products');
 const spaces = entries.filter((entry) => entry.collection === 'projects');
 ---
 <Site title={info.title} description={info.description}>
-  <PageHeading title={info.title} description={info.description} />
-  <section class="wrap section">
-    {searchable && <Filters entries={filterEntries} catalogue={section === 'catalogue'} />}
-    {section === 'cong-trinh' && spaces.length
-      ? <SpaceGrid entries={spaces} />
-      : <EntryGrid entries={entries} section={section} empty={info.empty} />}
+  <PageHeading title={info.title} description={info.description} banner={banner} />
+  <section class:list={['wrap', 'section', catalogue && 'catalogue-index', suppliers && 'supplier-directory', applications && 'application-index']}>
+    {section === 'san-pham' && <Filters entries={products} />}
+    {applications && spaces.length
+      ? <SpaceGrid entries={spaces} reveal />
+      : <EntryGrid entries={entries} section={section} empty={info.empty} groupBySupplier={catalogue} />}
   </section>
 </Site>

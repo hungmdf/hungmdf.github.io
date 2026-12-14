@@ -1,14 +1,32 @@
 ---
-import { path } from '../lib/paths';
-interface Props { title: string; description?: string; parent?: [string, string] }
-const { title, description, parent } = Astro.props;
+import { asset, path } from '../lib/paths';
+interface Props {
+  title: string;
+  description?: string;
+  parent?: [string, string];
+  supplier?: string;
+  dark?: boolean;
+  banner?: { image: string; small?: string };
+}
+const { title, description, parent, supplier, dark, banner } = Astro.props;
 ---
-<div class="sub-hero"><div class="wrap">
-  <nav aria-label="Đường dẫn trang" class="breadcrumbs">
-    <a href={path()}>Trang chủ</a><span aria-hidden="true">/</span>
-    {parent && <><a href={path(parent[0])}>{parent[1]}</a><span aria-hidden="true">/</span></>}
-    <span aria-current="page">{title}</span>
-  </nav>
-  <h1>{title}</h1>
-  {description && <p>{description}</p>}
-</div></div>
+<div class:list={['sub-hero', supplier && 'supplier-heading', (dark || banner) && 'sub-hero-dark', banner && 'sub-hero-with-banner']} data-brand={supplier}>
+  {banner && <picture class="heading-banner" aria-hidden="true">
+    {banner.small && <source media="(max-width: 760px)" srcset={asset(banner.small)} />}
+    <img src={asset(banner.image)} alt="" fetchpriority="high" />
+  </picture>}
+  <div class="wrap">
+    <nav aria-label="Đường dẫn trang" class="breadcrumbs">
+      <a href={path()}>Trang chủ</a><span aria-hidden="true">/</span>
+      {parent && <><a href={path(parent[0])}>{parent[1]}</a><span aria-hidden="true">/</span></>}
+      <span aria-current="page">{title}</span>
+    </nav>
+    <div class="heading-main">
+      <div>
+        <h1>{title}</h1>
+        {description && <p>{description}</p>}
+      </div>
+      <slot name="mark" />
+    </div>
+  </div>
+</div>

@@ -32,8 +32,12 @@ const menu = [
   products.length ? ['san-pham/', 'Sản phẩm'] : ['#vat-lieu', 'Vật liệu'],
   ['thuong-hieu/', 'Nhà cung cấp'], ['catalogue/', 'Catalogue Online'],
   ['cong-trinh/', 'Ứng dụng'], ...(news.length ? [['tin-tuc/', 'Tin tức']] : []), ['gioi-thieu/', 'Giới thiệu'],
-];
+].map(([route, label]) => {
+  const href = path(route);
+  return { href, label, current: Astro.url.pathname.startsWith(href) ? 'page' as const : undefined };
+});
 const searchPage = products.length ? ['san-pham/#tim-kiem', 'Tìm sản phẩm'] : ['#tim-vat-lieu', 'Tìm vật liệu'];
+const menuPaths = menu.map(({ href }) => href);
 ---
 <!doctype html>
 <html lang="vi">
@@ -52,19 +56,58 @@ const searchPage = products.length ? ['san-pham/#tim-kiem', 'Tìm sản phẩm']
   {organization && <script is:inline type="application/ld+json" set:html={organization} />}
   {site.favicon && <link rel="icon" href={asset(site.favicon)} />}
   <style is:inline>
-    @view-transition { navigation: auto; }
-    .header { view-transition-name: site-header; }
-    ::view-transition { pointer-events: none; }
-    ::view-transition-group(site-header) { animation-duration: 240ms; }
-    ::view-transition-old(root) { animation: 155ms ease both page-away; }
-    ::view-transition-new(root) { animation: 260ms cubic-bezier(.22,1,.36,1) both page-arrive; }
-    @keyframes page-away { to { opacity: 0; } }
-    @keyframes page-arrive { from { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) {
-      @view-transition { navigation: none; }
-      ::view-transition-group(*), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .01ms; }
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      .header { view-transition-name: site-header; }
+      #main { view-transition-name: page-content; }
+      ::view-transition { pointer-events: none; }
+      ::view-transition-group(site-header) { z-index: 1; }
+      ::view-transition-group(page-content) { animation: none; }
+      ::view-transition-new(root), ::view-transition-new(site-header) { animation: none; }
+      ::view-transition-old(root), ::view-transition-old(site-header) { display: none; }
+      ::view-transition-old(page-content) { animation: 190ms ease-out both page-away; }
+      ::view-transition-new(page-content) { animation: 420ms cubic-bezier(.22,1,.36,1) both page-arrive; }
+      :root:active-view-transition-type(nav-forward) { --nav-direction: 1; }
+      :root:active-view-transition-type(nav-backward) { --nav-direction: -1; }
+      :root:active-view-transition-type(nav-forward,nav-backward)::view-transition-old(page-content) {
+        animation: 290ms cubic-bezier(.4,0,.7,1) both nav-page-away;
+      }
+      :root:active-view-transition-type(nav-forward,nav-backward)::view-transition-new(page-content) {
+        animation: 530ms cubic-bezier(.22,1,.36,1) both nav-page-arrive;
+      }
+      @keyframes page-away { to { opacity: 0; transform: translateY(-9px); } }
+      @keyframes page-arrive {
+        from { opacity: .38; transform: translateY(20px); clip-path: inset(18px 0 0); }
+        to { opacity: 1; transform: translateY(0); clip-path: inset(0); }
+      }
+      @keyframes nav-page-away {
+        to { opacity: 0; transform: translateX(calc(var(--nav-direction) * -34px)) scale(.992); }
+      }
+      @keyframes nav-page-arrive {
+        from {
+          opacity: .15;
+          transform: translateX(calc(var(--nav-direction) * clamp(36px,7vw,110px))) scale(.986);
+        }
+        to { opacity: 1; transform: none; }
+      }
     }
   </style>
+  <script define:vars={{ menuPaths }}>
+    const menuURLs = menuPaths.map((href) => new URL(href, location.origin));
+    const menuIndex = (url) => menuURLs.findIndex((item) => item.origin === url.origin &&
+      (item.hash ? url.pathname === item.pathname : url.pathname.startsWith(item.pathname)));
+
+    function setNavigationDirection(transition, activation) {
+      if (!transition?.types || !activation?.from?.url || !activation.entry?.url) return;
+      const from = menuIndex(new URL(activation.from.url));
+      const to = menuIndex(new URL(activation.entry.url));
+      if (from < 0 || to < 0 || from === to) return;
+      transition.types.add(to > from ? 'nav-forward' : 'nav-backward');
+    }
+
+    window.addEventListener('pageswap', ({ viewTransition, activation }) => setNavigationDirection(viewTransition, activation));
+    window.addEventListener('pagereveal', ({ viewTransition }) => setNavigationDirection(viewTransition, window.navigation?.activation));
+  </script>
 </head>
 <body id="top" style={`--forest:${primary}`}>
   <svg width="0" height="0" aria-hidden="true" focusable="false" class="image-filter-definitions">
@@ -84,8 +127,9 @@ const searchPage = products.length ? ['san-pham/#tim-kiem', 'Tìm sản phẩm']
   <header class="header">
     <div class="wrap nav-row">
       <Brand />
-      <nav class="desktop-nav" aria-label="Điều hướng chính">
-        {menu.map(([route, label]) => <a href={path(route)} aria-current={Astro.url.pathname.startsWith(path(route)) ? 'page' : undefined}>{label}</a>)}
+      <nav class="desktop-nav" aria-label="Điều hướng chính" data-nav-track data-nav-press>
+        <span class="nav-indicator" aria-hidden="true"></span>
+        {menu.map(({ href, label, current }) => <a href={href} aria-current={current}>{label}</a>)}
       </nav>
       <div class="nav-actions">
         <a class="icon-button" href={path(searchPage[0])} aria-label={searchPage[1]}><Icon name="search" /></a>
@@ -93,9 +137,10 @@ const searchPage = products.length ? ['san-pham/#tim-kiem', 'Tìm sản phẩm']
         <a class="contact-link" href={path('lien-he/')}>Liên hệ <span aria-hidden="true">↗</span></a>
         <details class="mobile-nav">
           <summary class="icon-button" aria-label="Menu"><Icon name="menu" /></summary>
-          <nav aria-label="Điều hướng điện thoại">
-            {menu.map(([route, label]) => <a href={path(route)}>{label}</a>)}
-            <a href={path('lien-he/')}>Liên hệ</a>
+          <nav aria-label="Điều hướng điện thoại" data-nav-press>
+            {menu.map(({ href, label, current }, index) =>
+              <a href={href} aria-current={current} style={`--menu-step:${index}`}>{label}</a>)}
+            <a href={path('lien-he/')} style={`--menu-step:${menu.length}`}>Liên hệ</a>
           </nav>
         </details>
       </div>
@@ -112,15 +157,26 @@ const searchPage = products.length ? ['san-pham/#tim-kiem', 'Tìm sản phẩm']
   </footer>
   <audio data-button-sound src={buttonSound} preload="auto" aria-hidden="true"></audio>
   <QuickContact phone={site.phone} zalo={site.zalo} />
-  <SoundSettings radioAudio={site.radioAudio} />
+  <SoundSettings />
 </body>
 </html>
 <script>
   import '../lib/button-sound';
+  import { bindNavIndicator, bindNavPress } from '../lib/navigation';
+  import { startReveals } from '../lib/reveal';
 
+  const desktopNav = document.querySelector<HTMLElement>('[data-nav-track]');
+  if (desktopNav) bindNavIndicator(desktopNav);
+  document.querySelectorAll<HTMLElement>('[data-nav-press]').forEach(bindNavPress);
+  startReveals();
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
   menu?.addEventListener('click', (event) => {
-    if (event.target instanceof Element && event.target.closest('nav a')) menu.open = false;
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('nav a');
+    if (link?.pathname === location.pathname && link.hash) menu.open = false;
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted && menu) menu.open = false;
   });
   menu?.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape' || !menu.open) return;

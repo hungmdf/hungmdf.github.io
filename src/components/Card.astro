@@ -1,4 +1,5 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
 import PartnerLogo from './PartnerLogo.astro';
 import { asset, path } from '../lib/paths';
@@ -8,36 +9,44 @@ interface Props {
   entry: {
     id: string;
     data: { title: string; image?: string; imageAlt?: string; summary?: string; code?: string;
-      brand?: string; category?: string; year?: number; edition?: string; pdf?: string; color?: string; surface?: string;
+      brand?: string; category?: string; year?: number; edition?: string; pdf?: string; flipbook?: string; color?: string; surface?: string;
       material?: string; thickness?: string; collection?: string };
   };
   section: string;
   brandLabel?: string;
   categoryLabel?: string;
   removable?: boolean;
+  revealDelay?: number;
+  catalogueGroup?: CollectionEntry<'catalogues'>[];
 }
-const { entry, section, brandLabel, categoryLabel, removable } = Astro.props;
+const { entry, section, brandLabel, categoryLabel, removable, catalogueGroup, revealDelay } = Astro.props;
 const { id, data } = entry;
-const link = path(section + '/' + id + '/');
+const multipleCatalogues = catalogueGroup && catalogueGroup.length > 1;
+const flipbook = section === 'catalogue' && data.flipbook ? asset(data.flipbook) : undefined;
+const link = multipleCatalogues ? path('thuong-hieu/' + data.brand + '/') + '#catalogue' : flipbook || path(section + '/' + id + '/');
+const linkAttrs = flipbook && !multipleCatalogues ? { target: '_blank', rel: 'noopener' } : {};
 const supplier = section === 'thuong-hieu';
 const logo = supplier && !data.image ? partnerLogos.get(id) : undefined;
 const searchable = normalize([data.title, data.summary, data.code, data.brand, brandLabel, data.category,
   categoryLabel, data.year, data.edition, data.color, data.surface, data.material, data.thickness, data.collection].filter(Boolean).join(' '));
 ---
-<article class:list={['listing-card', section === 'catalogue' && 'catalogue-card', supplier && 'supplier-card']} data-entry={id}
-  data-search={searchable} data-brand={supplier ? id : data.brand} data-category={data.category} data-year={data.year} data-code={data.code}
+<article class:list={['listing-card', section === 'catalogue' && 'catalogue-card', supplier && 'supplier-card']} data-entry={id} data-reveal={revealDelay}
+  data-search={searchable} data-brand={supplier ? id : data.brand} data-category={data.category} data-code={data.code}
   data-title={data.title} data-collection={data.collection?.trim()} data-color={data.color?.trim()}
   data-surface={data.surface?.trim()} data-material={data.material?.trim()} data-thickness={data.thickness?.trim()}>
-  <a class:list={['card-media', logo && 'supplier-card-media']} href={link} tabindex="-1" aria-hidden="true">
+  <a class:list={['card-media', logo && 'supplier-card-media']} href={link} {...linkAttrs} tabindex="-1" aria-hidden="true">
     {data.image ? <img src={asset(data.image)} alt="" width="640" height="480" loading="lazy" /> :
       logo ? <PartnerLogo image={logo} brandId={id} /> :
       <span class="card-placeholder">{section === 'catalogue' ? <Icon name="book" /> : data.code || data.title}</span>}
   </a>
-  <div class="card-body">
+  {catalogueGroup && brandLabel ? <div class="card-body">
+    <h3><a href={link} {...linkAttrs}>{brandLabel} <span aria-hidden="true">↗</span></a></h3>
+    <p>{data.title}</p>
+  </div> : <div class="card-body">
     {(data.code || brandLabel || data.year) && <small>{[data.code, brandLabel, data.edition || data.year].filter(Boolean).join(' · ')}</small>}
-    <h3><a href={link}>{data.title} <span aria-hidden="true">↗</span></a></h3>
+    <h3><a href={link} {...linkAttrs}>{data.title} <span aria-hidden="true">↗</span></a></h3>
     {data.summary && <p>{data.summary}</p>}
-    {section === 'catalogue' && !data.pdf && <p class="catalogue-pending">Ảnh bìa tạm</p>}
+    {section === 'catalogue' && !data.pdf && !flipbook && <p class="catalogue-pending">Ảnh bìa tạm</p>}
     {removable && <button type="button" class="text-link favorite-remove" data-favorite-remove={id} aria-label={'Bỏ lưu ' + data.title}>Bỏ lưu</button>}
-  </div>
+  </div>}
 </article>

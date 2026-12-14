@@ -8,7 +8,6 @@ import SaveButton from '../../components/SaveButton.astro';
 import ShareButton from '../../components/ShareButton.astro';
 import ProductGallery from '../../components/ProductGallery.astro';
 import PartnerLogo from '../../components/PartnerLogo.astro';
-import PdfReader from '../../components/PdfReader.astro';
 import { published, sections, validateRelations } from '../../lib/content';
 import { partnerLogos } from '../../lib/partner-logos';
 import { asset, path, queryUrl } from '../../lib/paths';
@@ -44,15 +43,39 @@ const similar = entry.collection === 'products'
   ? (await published('products')).filter((item) => item.id !== entry.id && (
     item.data.brand === entry.data.brand || (entry.data.collection && item.data.collection === entry.data.collection)
   )).slice(0, 4) : [];
-const file = entry.collection === 'catalogues' ? entry.data.pdf : undefined;
-const pdf = file ? asset(file) : undefined;
+const pdf = entry.collection === 'catalogues' && entry.data.pdf ? asset(entry.data.pdf) : undefined;
+const flipbook = entry.collection === 'catalogues' && entry.data.flipbook ? asset(entry.data.flipbook) : undefined;
+const catalogueUrl = flipbook || pdf;
 const gallery = 'gallery' in data ? [...new Set([data.image, ...data.gallery].filter((value): value is string => Boolean(value)))] : [];
 const guideCategories = entry.collection === 'projects'
   ? new Map((await published('categories')).filter(({ data }) => data.showInMaterialGuide).map(({ id, data }) => [id, data.title]))
   : new Map<string, string>();
 ---
 <Site title={data.seoTitle || data.title} description={data.seoDescription || data.summary} image={data.image}>
-  <PageHeading title={data.title} description={data.summary} parent={[section + '/', info.title]} />
+  {entry.collection === 'brands' ? <div class="supplier-page" id="catalogue">
+    <PageHeading title={data.title} description={data.summary} parent={[section + '/', info.title]} supplier={entry.id}>
+      {(supplierLogo || data.image) && <div slot="mark" class="supplier-heading-mark">
+        {supplierLogo ? <PartnerLogo image={supplierLogo} brandId={entry.id} eager /> :
+          data.image && <img src={asset(data.image)} alt="" width="220" height="90" />}
+      </div>}
+    </PageHeading>
+    <div class="wrap section supplier-content">
+      <section class="supplier-library" aria-labelledby="supplier-catalogue-heading">
+        <div class="supplier-library-head">
+          <h2 id="supplier-catalogue-heading">Catalogue</h2>
+          <a class="text-link" href={path('catalogue/')}>Tất cả catalogue <span aria-hidden="true">↗</span></a>
+        </div>
+        <EntryGrid entries={relatedCatalogues} section="catalogue" hideBrandLabel empty="Catalogue của nhà cung cấp đang được cập nhật." />
+      </section>
+      <div class="prose supplier-description"><Content />{entry.data.website && <p><a class="text-link" href={asset(entry.data.website)}>Website nhà cung cấp ↗</a></p>}</div>
+      {relatedProducts.length > 0 && <section class="related" aria-labelledby="supplier-products-heading">
+        <h2 id="supplier-products-heading">Sản phẩm</h2>
+        <EntryGrid entries={relatedProducts} section="san-pham" />
+      </section>}
+    </div>
+  </div> : <>
+  <PageHeading title={data.title} description={data.summary} parent={[section + '/', info.title]}
+    dark={entry.collection === 'projects' || entry.collection === 'catalogues'} />
   <section class="wrap section">
     {entry.collection === 'products' && 'code' in data ? <div class="detail-grid">
       {gallery.length > 0 && <ProductGallery images={gallery} title={data.title} alt={data.imageAlt} />}
@@ -69,9 +92,9 @@ const guideCategories = entry.collection === 'projects'
         <Content />
       </div>
     </div> : entry.collection === 'projects' ? <>
-      <div class="space-detail-layout">
+      <div class="space-detail-layout" data-reveal>
         {entry.data.image && <figure class="space-detail-photo">
-          <img src={asset(entry.data.image)} alt={entry.data.imageAlt || entry.data.title} decoding="async" />
+          <img src={asset(entry.data.image)} alt={entry.data.imageAlt || entry.data.title} decoding="async" data-reveal-image />
           <figcaption>Ảnh phối cảnh minh họa</figcaption>
         </figure>}
         {entry.data.materialUses.length > 0 && <section class="space-guide">
@@ -89,26 +112,35 @@ const guideCategories = entry.collection === 'projects'
       </div>
       <div class="prose space-article"><Content /></div>
       <div class="detail-actions"><a class="text-link" href={path('cong-trinh/')}>Xem thêm ý tưởng nội thất <span aria-hidden="true">↗</span></a></div>
-    </> : <div class="prose">
-      {data.image && entry.collection === 'catalogues' && <figure class="catalogue-cover-detail" data-brand={entry.data.brand}><img src={asset(data.image)} alt={data.imageAlt || data.title} /><figcaption>{pdf ? 'Ảnh bìa catalogue' : 'Ảnh bìa tạm · PDF đang được cập nhật'}</figcaption></figure>}
-      {supplierLogo && <div class="supplier-logo-panel" data-brand={entry.id}><PartnerLogo image={supplierLogo} brandId={entry.id} /></div>}
-      {data.image && entry.collection !== 'catalogues' && <img src={asset(data.image)} alt={data.imageAlt || data.title} width="768" height="512" />}
+    </> : entry.collection === 'catalogues' ? <div class:list={['catalogue-detail', data.image && 'catalogue-detail-with-cover']}>
+      <div class="catalogue-detail-info">
+        {brand && <p>Nhà cung cấp <a class="text-link" href={path('thuong-hieu/' + brand.id + '/')}>{brand.data.title}</a></p>}
+        {(entry.data.edition || entry.data.year) && <p>Ấn bản {entry.data.edition || entry.data.year}</p>}
+        {catalogueUrl ? (
+          <a class="button solid" href={catalogueUrl} target="_blank" rel="noopener">
+            {flipbook ? 'Xem catalogue online' : 'Mở PDF trong tab mới'} <span aria-hidden="true">↗</span>
+          </a>
+        ) : <p>Catalogue đang được cập nhật.</p>}
+      </div>
+      {data.image && <figure class="catalogue-cover-detail" data-brand={entry.data.brand}>
+        {catalogueUrl ? (
+          <a href={catalogueUrl} target="_blank" rel="noopener">
+            <img src={asset(data.image)} alt={'Xem ' + (data.imageAlt || data.title)} />
+          </a>
+        ) : <img src={asset(data.image)} alt={data.imageAlt || data.title} />}
+      </figure>}
+      <div class="prose"><Content /></div>
+    </div> : <div class="prose">
+      {data.image && <img src={asset(data.image)} alt={data.imageAlt || data.title} width="768" height="512" />}
       {brand && <p>Nhà cung cấp <a href={path('thuong-hieu/' + brand.id + '/')}>{brand.data.title}</a></p>}
-      {entry.collection === 'catalogues' && (entry.data.edition || entry.data.year) && <p>Ấn bản {entry.data.edition || entry.data.year}</p>}
-      {entry.collection === 'catalogues' && !pdf && !data.image && <p>PDF đang được cập nhật.</p>}
-      {'website' in data && data.website && <p><a class="text-link" href={asset(data.website)}>Website nhà cung cấp ↗</a></p>}
       <Content />
     </div>}
-    {pdf && 'download' in data && <>
-      <div class="detail-actions">
-        <a class="button solid" href={pdf} target="_blank" rel="noopener">Mở PDF trong tab mới ↗</a>
-        {data.download && file?.startsWith('/') && <a class="button outline" href={pdf} download>Tải PDF ↓</a>}
-        <ShareButton title={data.title} />
-      </div>
-      <PdfReader src={pdf} title={data.title} />
-    </>}
-    {entry.collection === 'brands' && <div class="related"><h2>Sản phẩm</h2><EntryGrid entries={relatedProducts} section="san-pham" empty="Sản phẩm của nhà cung cấp đang được cập nhật." /></div>}
-    {(entry.collection === 'brands' || relatedCatalogues.length > 0) && <div class="related"><h2>Catalogue</h2><EntryGrid entries={relatedCatalogues} section="catalogue" empty="Catalogue của nhà cung cấp đang được cập nhật." /></div>}
+    {relatedCatalogues.length > 0 &&
+      <section class="related" id="catalogue" aria-labelledby="catalogue-heading">
+        <h2 id="catalogue-heading">Catalogue</h2>
+        <EntryGrid entries={relatedCatalogues} section="catalogue" />
+      </section>}
     {similar.length > 0 && <div class="related"><h2>Sản phẩm liên quan</h2><EntryGrid entries={similar} section="san-pham" /></div>}
   </section>
+  </>}
 </Site>

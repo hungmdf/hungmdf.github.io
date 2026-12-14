@@ -1,7 +1,7 @@
-function rememberVolume(root: HTMLElement, kind: 'click' | 'radio', change: (value: number) => void) {
-  const slider = root.querySelector<HTMLInputElement>(`#${kind}-volume`)!;
-  const output = root.querySelector<HTMLOutputElement>(`[data-level="${kind}"]`);
-  const key = `hungmdf-${kind}-volume`;
+function rememberVolume(root: HTMLElement, change: (value: number) => void) {
+  const slider = root.querySelector<HTMLInputElement>('#click-volume')!;
+  const output = root.querySelector<HTMLOutputElement>('[data-level="click"]');
+  const key = 'hungmdf-click-volume';
   try {
     const stored = localStorage.getItem(key);
     if (stored !== null) slider.value = stored;
@@ -47,7 +47,7 @@ function clickVolume(audio: HTMLAudioElement, source: string, volume: number) {
 export function bindSoundSettings(root: HTMLDetailsElement) {
   const clickAudio = document.querySelector<HTMLAudioElement>('[data-button-sound]');
   const clickSource = clickAudio?.getAttribute('src');
-  if (clickAudio && clickSource) rememberVolume(root, 'click', (value) => clickVolume(clickAudio, clickSource, value));
+  if (clickAudio && clickSource) rememberVolume(root, (value) => clickVolume(clickAudio, clickSource, value));
   root.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'mouse') root.open = true;
   });
@@ -57,36 +57,4 @@ export function bindSoundSettings(root: HTMLDetailsElement) {
   root.addEventListener('focusout', (event) => {
     if (!(event.relatedTarget instanceof Node) || !root.contains(event.relatedTarget)) root.open = false;
   });
-}
-
-export function bindRadio(root: HTMLElement) {
-  const audio = root.querySelector('audio')!;
-
-  let closed = false;
-  const close = () => {
-    closed = true;
-    audio.pause();
-    root.hidden = true;
-    document.removeEventListener('click', start, true);
-  };
-  const start = () => {
-    if (closed) return;
-    void audio.play().catch((error: unknown) => {
-      if (closed) return;
-      if (error instanceof DOMException && error.name === 'NotAllowedError') {
-        document.addEventListener('click', start, { once: true, capture: true });
-      }
-    });
-  };
-
-  rememberVolume(root, 'radio', (volume) => {
-    audio.volume = volume / 100;
-    audio.muted = volume === 0;
-  });
-  audio.addEventListener('playing', () => {
-    document.removeEventListener('click', start, true);
-    root.hidden = false;
-  });
-  audio.addEventListener('ended', close);
-  start();
 }

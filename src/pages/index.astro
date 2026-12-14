@@ -45,13 +45,15 @@ const productCategories = new Set(products.flatMap(({ data }) => data.category ?
     {homeProducts.length > 0 && <div class="home-products"><h2>{featured.length ? 'Sản phẩm nổi bật' : 'Sản phẩm'}</h2><EntryGrid entries={homeProducts} section="san-pham" /></div>}
   </section>}
   <section class="catalogue"><div class="wrap section catalogue-grid">
-    <div data-reveal>
-      <p class="eyebrow"><span></span> THƯ VIỆN TÀI LIỆU</p><h2>Catalogue <em>Online</em></h2>
-      <p>Tra cứu bề mặt, bộ sưu tập và thông tin vật liệu theo từng nhà cung cấp.</p>
-      <a class="button catalogue-button" href={path('catalogue/')}>Mở thư viện <span aria-hidden="true">↗</span></a>
+    <div class="catalogue-intro" data-reveal>
+      <div><p class="eyebrow"><span></span> THƯ VIỆN TÀI LIỆU</p><h2>Catalogue <em>Online</em></h2></div>
+      <div class="catalogue-copy">
+        <p>Tra cứu bề mặt, bộ sưu tập và thông tin vật liệu theo từng nhà cung cấp.</p>
+        <a class="button catalogue-button" href={path('catalogue/')}>Mở thư viện <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
-    <div data-reveal="95">
-      {catalogues.length ? <EntryGrid entries={catalogues.slice(0, 4)} section="catalogue" /> :
+    <div>
+      {catalogues.length ? <EntryGrid entries={catalogues} section="catalogue" groupBySupplier /> :
         <div class="catalogue-awaiting">
           <img src={asset('/images/categories/laminate.webp')} width="504" height="504" loading="lazy" alt="" />
           <div><Icon name="book" /><p>Thư viện catalogue đang được cập nhật.</p></div>
@@ -71,7 +73,3 @@ const productCategories = new Set(products.flatMap(({ data }) => data.category ?
   </section>}
   {news.length > 0 && <section class="wrap section" data-reveal><h2>Tin tức</h2><EntryGrid entries={news.slice(0, 3)} section="tin-tuc" /></section>}
 </Site>
-<script>
-  import { startReveals } from '../lib/reveal';
-  startReveals();
-</script>

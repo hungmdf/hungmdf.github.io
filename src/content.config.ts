@@ -65,6 +65,7 @@ export const collections = {
       year: z.number().int().min(1900).max(2100).optional(),
       edition: z.string().trim().optional(),
       pdf: source.optional(),
+      flipbook: source.optional(),
       download: z.boolean().default(true),
     }),
   }),

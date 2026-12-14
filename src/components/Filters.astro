@@ -1,10 +1,9 @@
 ---
 import { published } from '../lib/content';
 import type { CollectionEntry } from 'astro:content';
-interface Props { entries: (CollectionEntry<'products'> | CollectionEntry<'catalogues'>)[]; catalogue: boolean }
-const { entries, catalogue } = Astro.props;
+interface Props { entries: CollectionEntry<'products'>[] }
+const { entries } = Astro.props;
 const [brands, categories] = await Promise.all([published('brands'), published('categories')]);
-const years = [...new Set(entries.flatMap((entry) => 'year' in entry.data && entry.data.year ? [entry.data.year] : []))].sort((a, b) => b - a);
 const fields = [['collection', 'Bộ sưu tập'], ['color', 'Màu sắc'], ['surface', 'Bề mặt'], ['material', 'Chất liệu'], ['thickness', 'Độ dày']] as const;
 const facets = fields.map(([key, label]) => ({
   key, label, values: [...new Set(entries.flatMap(({ data }) => {
@@ -15,10 +14,9 @@ const facets = fields.map(([key, label]) => ({
 ---
 <form id="tim-kiem" class="filters" aria-label="Bộ lọc thư viện" data-filter>
   <div class="filters-main">
-    <label>Tìm kiếm <input type="search" name="q" placeholder={catalogue ? 'Tên catalogue, bộ sưu tập…' : 'Tên hoặc mã sản phẩm…'} /></label>
+    <label>Tìm kiếm <input type="search" name="q" placeholder="Tên hoặc mã sản phẩm…" /></label>
     <label>Nhà cung cấp <select name="brand" data-filter-key><option value="">Tất cả</option>{brands.map((entry) => <option value={entry.id}>{entry.data.title}</option>)}</select></label>
     <label>Danh mục <select name="category" data-filter-key><option value="">Tất cả</option>{categories.map((entry) => <option value={entry.id}>{entry.data.title}</option>)}</select></label>
-    {years.length > 0 && <label>Năm <select name="year" data-filter-key><option value="">Tất cả</option>{years.map((year) => <option value={year}>{year}</option>)}</select></label>}
     {entries.length > 1 && <label>Sắp xếp <select name="sort"><option value="">Mặc định</option><option value="az">Tên A–Z</option><option value="za">Tên Z–A</option></select></label>}
   </div>
   {facets.length > 0 && <details class="filter-facets"><summary>Thêm bộ lọc</summary>
