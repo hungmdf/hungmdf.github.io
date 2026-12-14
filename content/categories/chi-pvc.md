@@ -13,7 +13,7 @@ application: "Mép cánh tủ, hộc kéo, đợt kệ, vách tủ, mặt bàn v
 benefit: "Che mép cắt, giảm lộ lõi và giúp các chi tiết đồng màu. Có nhiều bề rộng để chừa phần xén theo độ dày tấm."
 specs:
   - label: "Độ dày chỉ"
-    value: "0,45 và 0,8 mm."
+    value: "0,8 mm."
   - label: "Rộng × dày · chiều dài cuộn"
-    value: "21 × 0,45 mm · 200 m; 21 × 0,8 mm · 100 m; 43 × 0,8 mm · 100 m."
+    value: "21 × 0,8 mm · 100 m; 43 × 0,8 mm · 100 m."
 ---

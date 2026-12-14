@@ -5,6 +5,7 @@ import '../styles/editorial.css';
 import site from '../../content/site.json';
 import Brand from '../components/Brand.astro';
 import Icon from '../components/Icon.astro';
+import QuickContact from '../components/QuickContact.astro';
 import { asset, path } from '../lib/paths';
 import { contactPhone, published } from '../lib/content';
 
@@ -74,7 +75,7 @@ const searchPage = products.length ? ['san-pham/#tim-kiem', 'Tìm sản phẩm']
   <a class="skip" href="#main">Đến nội dung</a>
   <div class="utility">
     <div class="wrap utility-inner">
-      <span>Phân phối gỗ công nghiệp &amp; phụ kiện nội thất</span>
+      <span>Cung cấp ván gỗ công nghiệp &amp; Nội thất</span>
       {site.phone ? <a href={'tel:' + contactPhone(site.phone)}>Hotline {site.phone}</a> : <a href={path('lien-he/')}>Thông tin liên hệ <span aria-hidden="true">↗</span></a>}
     </div>
   </div>
@@ -101,16 +102,13 @@ const searchPage = products.length ? ['san-pham/#tim-kiem', 'Tìm sản phẩm']
   <main id="main"><slot /></main>
   <footer>
     <div class="wrap footer-inner">
-      <div><Brand /><p>Gỗ công nghiệp, vật liệu &amp; phụ kiện nội thất</p></div>
+      <div><Brand /><p>Cung cấp ván gỗ công nghiệp &amp; Nội thất</p></div>
       <div><a class="text-link" href={path('lien-he/')}>Thông tin liên hệ <span aria-hidden="true">↗</span></a>
       {site.address && <p>{site.address}</p>}</div>
       <a class="text-link" href="#top">Về đầu trang <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
-  {(site.phone || site.zalo) && <aside class="quick-contact" aria-label="Liên hệ nhanh">
-    {site.phone && <a href={'tel:' + contactPhone(site.phone)}>Gọi điện</a>}
-    {site.zalo && <a href={asset(site.zalo)} rel="noopener">Zalo</a>}
-  </aside>}
+  <QuickContact phone={site.phone} zalo={site.zalo} />
 </body>
 </html>
 <script>

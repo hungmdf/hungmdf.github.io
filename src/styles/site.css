@@ -272,9 +272,6 @@ footer{border-top:1px solid var(--line)}
 .pdf-viewport{overflow:auto;height:min(73vh,810px);padding:10px;background:#dae3dc;overscroll-behavior:contain}
 .pdf-workspace:fullscreen .pdf-viewport{height:calc(100vh - 115px)}
 .pdf-viewport canvas{display:block;margin:0 auto;background:var(--white);box-shadow:0 2px 11px #24332f3d}
-.quick-contact{display:grid;gap:6px;position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:2}
-.quick-contact a{min-width:48px;display:grid;place-items:center;min-height:44px;padding:5px 9px;border-radius:24px;border:1px solid var(--line);font-size:11px;font-weight:750;background:var(--white);color:var(--deep);box-shadow:0 2px 11px #24332f25}
-.quick-contact a:hover{background:var(--pale)}
 @media(max-width:760px){
   .hero-controls{margin-top:17px}.catalogue-awaiting{min-height:140px}
   .filters{padding:11px}.pdf-toolbar{padding:7px}
