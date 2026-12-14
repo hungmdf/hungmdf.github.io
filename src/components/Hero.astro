@@ -11,7 +11,10 @@ const slides = [first, ...site.banners.filter((banner) => banner.title && banner
 const { hasMaterials = false } = Astro.props as { hasMaterials?: boolean };
 const sizes = '100vw';
 ---
-<section class="hero" aria-label="Giới thiệu vật liệu" data-hero={JSON.stringify(slides.map((slide) => ({
+<section class="hero" aria-label="Giới thiệu vật liệu"
+  tabindex={slides.length > 1 ? 0 : undefined}
+  aria-keyshortcuts={slides.length > 1 ? 'ArrowLeft ArrowRight Space' : undefined}
+  data-hero={JSON.stringify(slides.map((slide) => ({
   ...slide, image: asset(slide.image), small: asset(slide.small)
 })))}>
   <figure class="hero-media" data-hero-media>
@@ -29,20 +32,7 @@ const sizes = '100vw';
         <a class="button outline" href={path('catalogue/')}><Icon name="book" /> Catalogue Online</a>
       </div>
     </div></div>
-    {slides.length > 1 && <div class="hero-controls">
-      <span data-hero-count role="status">Ảnh 01 / {String(slides.length).padStart(2, '0')}</span>
-      <div class="hero-track" role="group" aria-label="Chọn phong cách">
-        {slides.map((slide, index) => <button type="button" data-hero-select={index}
-          aria-label={slide.title + ' ' + slide.accent} aria-pressed={index === 0}></button>)}
-      </div>
-      <div class="hero-arrows">
-        <button type="button" class="icon-button hero-autoplay" data-hero-autoplay aria-label="Tạm dừng chuyển ảnh tự động" hidden>
-          <span aria-hidden="true" data-hero-pause-symbol>Ⅱ</span><span aria-hidden="true" data-hero-play-symbol>▶</span>
-        </button>
-        <button type="button" class="icon-button" data-hero-step="-1" aria-label="Ảnh trước">←</button>
-        <button type="button" class="icon-button" data-hero-step="1" aria-label="Ảnh sau">→</button>
-      </div>
-    </div>}
+    {slides.length > 1 && <span class="hero-status" data-hero-count role="status" aria-live="off">Ảnh 01 / {String(slides.length).padStart(2, '0')}</span>}
   </div>
 </section>
 <script>

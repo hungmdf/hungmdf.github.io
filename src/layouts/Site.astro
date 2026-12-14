@@ -112,6 +112,8 @@ const searchPage = products.length ? ['san-pham/#tim-kiem', 'Tìm sản phẩm']
 </body>
 </html>
 <script>
+  import '../lib/button-sound';
+
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
   menu?.addEventListener('click', (event) => {
     if (event.target instanceof Element && event.target.closest('nav a')) menu.open = false;

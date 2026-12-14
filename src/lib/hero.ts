@@ -1,3 +1,5 @@
+import { playPop } from './button-sound';
+
 type Slide = {
   title: string; accent: string; text: string;
   image: string; small: string; alt: string; width: number; smallWidth: number;
@@ -9,13 +11,11 @@ export function bindHero(hero: HTMLElement) {
   const accent = hero.querySelector<HTMLElement>('[data-hero-accent]');
   const copy = hero.querySelector<HTMLElement>('[data-hero-text]');
   const count = hero.querySelector<HTMLElement>('[data-hero-count]');
-  const autoplay = hero.querySelector<HTMLButtonElement>('[data-hero-autoplay]');
   const initial = media?.querySelector<HTMLImageElement>('[data-hero-image]');
   if (!media || !heading || !accent || !copy || !count || !initial) return;
   const slides = JSON.parse(hero.dataset.hero || '[]') as Slide[];
   if (slides.length < 2) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const track = [...hero.querySelectorAll<HTMLButtonElement>('[data-hero-select]')];
   let current = initial;
   let requested = 0;
   let displayed = 0;
@@ -76,7 +76,6 @@ export function bindHero(hero: HTMLElement) {
     copy.textContent = next.text;
     count.setAttribute('aria-live', automatic ? 'off' : 'polite');
     count.textContent = 'Ảnh ' + String(displayed + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
-    track.forEach((item, index) => { item.setAttribute('aria-pressed', String(index === displayed)); });
     previous.setAttribute('aria-hidden', 'true');
     media.append(image);
     schedule();
@@ -115,19 +114,6 @@ export function bindHero(hero: HTMLElement) {
     schedule();
   };
 
-  if (autoplay) {
-    const updateButton = () => {
-      autoplay.dataset.paused = String(paused);
-      autoplay.setAttribute('aria-label', paused ? 'Bật chuyển ảnh tự động' : 'Tạm dừng chuyển ảnh tự động');
-    };
-    autoplay.hidden = false;
-    updateButton();
-    autoplay.addEventListener('click', () => {
-      paused = !paused;
-      updateButton();
-      refreshAutoplay();
-    });
-  }
   document.addEventListener('visibilitychange', refreshAutoplay);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
@@ -140,22 +126,31 @@ export function bindHero(hero: HTMLElement) {
   schedule();
 
   const change = (step: number) => select((requested + step + slides.length) % slides.length, Math.sign(step));
-  track.forEach((button, index) => button.addEventListener('click', () => { void select(index); }));
-  hero.querySelectorAll<HTMLButtonElement>('[data-hero-step]').forEach((button) => {
-    button.addEventListener('click', () => { void change(Number(button.dataset.heroStep)); });
+  hero.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || !event.detail ||
+      !(event.target instanceof Element) || event.target.closest('a, button')) return;
+    const selection = window.getSelection();
+    if (selection?.anchorNode && !selection.isCollapsed && hero.contains(selection.anchorNode)) return;
+    const bounds = hero.getBoundingClientRect();
+    if (event.isTrusted) void playPop();
+    void change(event.clientX < bounds.left + bounds.width / 2 ? -1 : 1);
   });
   hero.addEventListener('keydown', (event) => {
-    if (!(event.target instanceof HTMLElement) || !event.target.matches('[data-hero-step],[data-hero-select]')) return;
+    if (event.target !== hero) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
-      const step = event.key === 'ArrowLeft' ? -1 : 1;
-      const index = (requested + step + slides.length) % slides.length;
-      if (event.target.matches('[data-hero-select]')) track[index]?.focus();
-      void change(step);
+      void change(event.key === 'ArrowLeft' ? -1 : 1);
+    } else if (event.key === ' ' && !event.repeat) {
+      event.preventDefault();
+      paused = !paused;
+      count.setAttribute('aria-live', 'polite');
+      count.textContent = paused ? 'Đã tạm dừng chuyển ảnh tự động' : 'Đã bật chuyển ảnh tự động';
+      refreshAutoplay();
     }
   });
   hero.addEventListener('touchstart', (event) => {
-    touch = event.touches.length === 1 ? event.touches[0] : undefined;
+    const onControl = event.target instanceof Element && event.target.closest('a, button');
+    touch = event.touches.length === 1 && !onControl ? event.touches[0] : undefined;
   }, { passive: true });
   hero.addEventListener('touchcancel', () => { touch = undefined; }, { passive: true });
   hero.addEventListener('touchend', (event) => {
@@ -165,7 +160,9 @@ export function bindHero(hero: HTMLElement) {
     if (!start || !end || start.identifier !== end.identifier) return;
     const dx = end.clientX - start.clientX;
     const dy = end.clientY - start.clientY;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) void change(dx > 0 ? -1 : 1);
-  }, { passive: true });
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      if (event.cancelable) event.preventDefault();
+      void change(dx > 0 ? -1 : 1);
+    }
+  }, { passive: false });
 }
-
