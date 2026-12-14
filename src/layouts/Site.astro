@@ -23,7 +23,7 @@ const organization = Astro.site ? JSON.stringify({
   ...(site.email ? { email: site.email } : {}),
   ...(site.address ? { address: { '@type': 'PostalAddress', streetAddress: site.address } } : {}),
 }).replace(/</g, '\\u003c') : undefined;
-const primary = /^#[a-f0-9]{6}$/i.test(site.primaryColor) ? site.primaryColor : '#205C50';
+const primary = /^#[a-f0-9]{6}$/i.test(site.primaryColor) ? site.primaryColor : '#006752';
 const [products, news] = await Promise.all([published('products'), published('news')]);
 const menu = [
   products.length ? ['san-pham/', 'Sản phẩm'] : ['#vat-lieu', 'Vật liệu'],

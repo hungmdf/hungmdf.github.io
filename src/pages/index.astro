@@ -41,7 +41,7 @@ const productCategories = new Set(products.flatMap(({ data }) => data.category ?
     <div data-reveal>
       <p class="eyebrow"><span></span> THƯ VIỆN TÀI LIỆU</p><h2>Catalogue <em>Online</em></h2>
       <p>Tra cứu bề mặt, bộ sưu tập và thông tin vật liệu theo từng nhà cung cấp.</p>
-      <a class="button mint-button" href={path('catalogue/')}>Mở thư viện <span aria-hidden="true">↗</span></a>
+      <a class="button catalogue-button" href={path('catalogue/')}>Mở thư viện <span aria-hidden="true">↗</span></a>
     </div>
     <div data-reveal="95">
       {catalogues.length ? <EntryGrid entries={catalogues.slice(0, 4)} section="catalogue" /> :
