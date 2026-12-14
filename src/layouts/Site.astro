@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import '../styles/editorial-font.css';
 import '../styles/editorial.css';
+import buttonSound from '../assets/button-tick.wav?inline';
 import site from '../../content/site.json';
 import Brand from '../components/Brand.astro';
 import Icon from '../components/Icon.astro';
@@ -109,7 +110,7 @@ const searchPage = products.length ? ['san-pham/#tim-kiem', 'Tìm sản phẩm']
     </div>
   </footer>
   <QuickContact phone={site.phone} zalo={site.zalo} />
-  <audio data-button-sound src={asset('/sounds/button-pop.wav')} preload="auto" aria-hidden="true"></audio>
+  <audio data-button-sound src={buttonSound} preload="auto" aria-hidden="true"></audio>
 </body>
 </html>
 <script>

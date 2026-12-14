@@ -6,7 +6,7 @@ export async function playPop(): Promise<boolean> {
   if (!audio) return false;
 
   try {
-    audio.currentTime = 0;
+    if (audio.currentTime > 0) audio.currentTime = 0;
     await audio.play();
     return true;
   } catch {
@@ -36,15 +36,19 @@ document.addEventListener('click', (event) => {
     (destination.pathname === location.pathname && destination.search === location.search)) return;
 
   event.preventDefault();
+  const startedAt = performance.now();
+  const maxWait = 115;
   let leaving = false;
   const navigate = () => {
     if (leaving) return;
     leaving = true;
     location.assign(destination.href);
   };
-  const fallback = window.setTimeout(navigate, 360);
+  const fallback = window.setTimeout(navigate, maxWait);
   void playback.then((playing) => {
+    if (leaving) return;
     window.clearTimeout(fallback);
-    window.setTimeout(navigate, playing ? 130 : 0);
+    const timeLeft = Math.max(0, maxWait - (performance.now() - startedAt));
+    window.setTimeout(navigate, playing ? Math.min(62, timeLeft) : 0);
   });
 });
