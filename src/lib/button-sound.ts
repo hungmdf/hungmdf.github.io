@@ -49,6 +49,8 @@ document.addEventListener('click', (event) => {
     if (leaving) return;
     window.clearTimeout(fallback);
     const timeLeft = Math.max(0, maxWait - (performance.now() - startedAt));
-    window.setTimeout(navigate, playing ? Math.min(62, timeLeft) : 0);
+    const soundLength = (document.querySelector<HTMLAudioElement>('[data-button-sound]')?.duration ?? 0) * 1000;
+    const soundWait = Number.isFinite(soundLength) && soundLength > 0 ? soundLength : 76;
+    window.setTimeout(navigate, playing ? Math.min(soundWait, timeLeft) : 0);
   });
 });
