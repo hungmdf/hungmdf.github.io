@@ -3,10 +3,12 @@ import Site from '../layouts/Site.astro';
 import EntryGrid from '../components/EntryGrid.astro';
 import Hero from '../components/Hero.astro';
 import MaterialExplorer from '../components/MaterialExplorer.astro';
+import PartnerLogo from '../components/PartnerLogo.astro';
 import SpaceGrid from '../components/SpaceGrid.astro';
 import '../styles/materials.css';
 import Icon from '../components/Icon.astro';
 import { published } from '../lib/content';
+import { partnerLogos } from '../lib/partner-logos';
 import { asset, path } from '../lib/paths';
 
 const [brands, categories, products, catalogues, projects, news] = await Promise.all([
@@ -22,10 +24,15 @@ const productCategories = new Set(products.flatMap(({ data }) => data.category ?
   {brands.length > 0 && <section class="partner-strip" aria-label="Nhà cung cấp">
     <div class="wrap partners">
       <a class="partner-index" href={path('thuong-hieu/')}>Nhà cung cấp <span aria-hidden="true">↗</span></a>
-      {brands.map((brand) => <a class="wordmark" href={path('thuong-hieu/' + brand.id + '/')} aria-label={brand.data.title}>
-        {brand.data.image ? <img src={asset(brand.data.image)} alt="" width="112" height="42" /> : <span class="partner-name">{brand.data.title}</span>}
-        <span aria-hidden="true">↗</span>
-      </a>)}
+      {brands.map((brand) => {
+        const logo = brand.data.image ? undefined : partnerLogos.get(brand.id);
+        return <a class="wordmark" data-logo={logo ? brand.id : undefined} href={path('thuong-hieu/' + brand.id + '/')} aria-label={brand.data.title}>
+          {brand.data.image ? <img src={asset(brand.data.image)} alt="" width="112" height="42" /> : logo ? (
+            <PartnerLogo image={logo} brandId={brand.id} eager />
+          ) : <span class="partner-name">{brand.data.title}</span>}
+          <span aria-hidden="true">↗</span>
+        </a>;
+      })}
     </div>
   </section>}
   <Hero hasMaterials={guideCategories.length > 0} />

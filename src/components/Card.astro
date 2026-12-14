@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
+import PartnerLogo from './PartnerLogo.astro';
 import { asset, path } from '../lib/paths';
+import { partnerLogos } from '../lib/partner-logos';
 import { normalize } from '../lib/search';
 interface Props {
   entry: {
@@ -17,15 +19,18 @@ interface Props {
 const { entry, section, brandLabel, categoryLabel, removable } = Astro.props;
 const { id, data } = entry;
 const link = path(section + '/' + id + '/');
+const supplier = section === 'thuong-hieu';
+const logo = supplier && !data.image ? partnerLogos.get(id) : undefined;
 const searchable = normalize([data.title, data.summary, data.code, data.brand, brandLabel, data.category,
   categoryLabel, data.year, data.edition, data.color, data.surface, data.material, data.thickness, data.collection].filter(Boolean).join(' '));
 ---
-<article class:list={['listing-card', section === 'catalogue' && 'catalogue-card']} data-entry={id}
-  data-search={searchable} data-brand={data.brand} data-category={data.category} data-year={data.year} data-code={data.code}
+<article class:list={['listing-card', section === 'catalogue' && 'catalogue-card', supplier && 'supplier-card']} data-entry={id}
+  data-search={searchable} data-brand={supplier ? id : data.brand} data-category={data.category} data-year={data.year} data-code={data.code}
   data-title={data.title} data-collection={data.collection?.trim()} data-color={data.color?.trim()}
   data-surface={data.surface?.trim()} data-material={data.material?.trim()} data-thickness={data.thickness?.trim()}>
-  <a class="card-media" href={link} tabindex="-1" aria-hidden="true">
+  <a class:list={['card-media', logo && 'supplier-card-media']} href={link} tabindex="-1" aria-hidden="true">
     {data.image ? <img src={asset(data.image)} alt="" width="640" height="480" loading="lazy" /> :
+      logo ? <PartnerLogo image={logo} brandId={id} /> :
       <span class="card-placeholder">{section === 'catalogue' ? <Icon name="book" /> : data.code || data.title}</span>}
   </a>
   <div class="card-body">

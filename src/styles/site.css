@@ -178,7 +178,7 @@ footer{border-top:1px solid var(--line)}
 .entry-grid-catalogue{grid-template-columns:repeat(3,minmax(0,1fr))}
 .listing-card{overflow:hidden;background:var(--white);border:1px solid var(--line);border-radius:5px;color:var(--ink)}
 .card-media{display:block}
-.card-media img,.card-placeholder{width:100%;height:auto;aspect-ratio:1.4}
+.card-media>img,.card-placeholder{width:100%;height:auto;aspect-ratio:1.4}
 .catalogue-card .card-media img,.catalogue-card .card-placeholder{aspect-ratio:.83}
 .card-placeholder{display:grid;place-content:center;padding:8px;background:var(--pale);color:var(--forest);font:600 clamp(20px,3vw,32px) var(--sans)}
 .card-placeholder svg{width:36px;height:36px}
