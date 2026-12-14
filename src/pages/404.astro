@@ -1,0 +1,9 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHeading from '../components/PageHeading.astro';
+import { path } from '../lib/paths';
+---
+<Site title="Trang không tìm thấy" noindex>
+  <PageHeading title="Trang không tìm thấy" description="Đường dẫn đã thay đổi hoặc nội dung chưa được công bố." />
+  <section class="wrap section"><a href={path()} class="button solid">Về trang chủ ↗</a></section>
+</Site>

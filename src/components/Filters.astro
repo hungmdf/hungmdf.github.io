@@ -1,0 +1,85 @@
+---
+import { published } from '../lib/content';
+import type { CollectionEntry } from 'astro:content';
+interface Props { entries: (CollectionEntry<'products'> | CollectionEntry<'catalogues'>)[]; catalogue: boolean }
+const { entries, catalogue } = Astro.props;
+const [brands, categories] = await Promise.all([published('brands'), published('categories')]);
+const years = [...new Set(entries.flatMap((entry) => 'year' in entry.data && entry.data.year ? [entry.data.year] : []))].sort((a, b) => b - a);
+const fields = [['collection', 'Bộ sưu tập'], ['color', 'Màu sắc'], ['surface', 'Bề mặt'], ['material', 'Chất liệu'], ['thickness', 'Độ dày']] as const;
+const facets = fields.map(([key, label]) => ({
+  key, label, values: [...new Set(entries.flatMap(({ data }) => {
+    const value = (data as Partial<Record<typeof key, string>>)[key]?.trim();
+    return value ? [value] : [];
+  }))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true })),
+})).filter(({ values }) => values.length);
+---
+<form id="tim-kiem" class="filters" aria-label="Bộ lọc thư viện" data-filter>
+  <div class="filters-main">
+    <label>Tìm kiếm <input type="search" name="q" placeholder={catalogue ? 'Tên catalogue, bộ sưu tập…' : 'Tên hoặc mã sản phẩm…'} /></label>
+    <label>Nhà cung cấp <select name="brand" data-filter-key><option value="">Tất cả</option>{brands.map((entry) => <option value={entry.id}>{entry.data.title}</option>)}</select></label>
+    <label>Danh mục <select name="category" data-filter-key><option value="">Tất cả</option>{categories.map((entry) => <option value={entry.id}>{entry.data.title}</option>)}</select></label>
+    {years.length > 0 && <label>Năm <select name="year" data-filter-key><option value="">Tất cả</option>{years.map((year) => <option value={year}>{year}</option>)}</select></label>}
+    {entries.length > 1 && <label>Sắp xếp <select name="sort"><option value="">Mặc định</option><option value="az">Tên A–Z</option><option value="za">Tên Z–A</option></select></label>}
+  </div>
+  {facets.length > 0 && <details class="filter-facets"><summary>Thêm bộ lọc</summary>
+    <div class="filters-main">{facets.map(({ key, label, values }) => <label>{label}
+      <select name={key} data-filter-key><option value="">Tất cả</option>{values.map((value) => <option value={value}>{value}</option>)}</select>
+    </label>)}</div>
+  </details>}
+  <div class="filter-actions">
+    <button type="submit" class="button solid">Tìm</button>
+    <button type="reset" class="button outline">Xóa bộ lọc</button>
+  </div>
+</form>
+<p data-filter-status class="results-note" role="status" hidden></p>
+<script>
+  import { normalize } from '../lib/search';
+  const form = document.querySelector<HTMLFormElement>('[data-filter]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  if (form && status) {
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-search]')];
+    const keys = [...form.querySelectorAll<HTMLSelectElement>('[data-filter-key]')].map((control) => control.name);
+    const params = new URLSearchParams(location.search);
+    const fields = ['q', ...keys, 'sort'];
+    for (const key of fields) {
+      const field = form.elements.namedItem(key);
+      if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) {
+        field.value = params.get(key) || '';
+        if (field.value && field.closest('details')) field.closest('details')?.setAttribute('open', '');
+      }
+    }
+    const apply = (sync = true) => {
+      const data = new FormData(form);
+      const words = normalize(String(data.get('q') || '')).split(/\s+/).filter(Boolean);
+      const active = words.length > 0 || keys.some((key) => data.get(key));
+      let count = 0;
+      for (const card of cards) {
+        const match = words.every((word) => card.dataset.search?.includes(word)) &&
+          keys.every((key) => !data.get(key) || data.get(key) === card.dataset[key]);
+        card.hidden = !match;
+        if (match) count++;
+      }
+      const sort = data.get('sort');
+      const sorted = sort === 'az' || sort === 'za'
+        ? [...cards].sort((left, right) => (sort === 'az' ? 1 : -1) *
+          (left.dataset.title || '').localeCompare(right.dataset.title || '', 'vi', { numeric: true }))
+        : cards;
+      sorted[0]?.parentElement?.append(...sorted);
+      status.hidden = !cards.length || !active;
+      status.textContent = count ? count + ' kết quả' : 'Không tìm thấy kết quả phù hợp.';
+      if (sync) {
+        const url = new URL(location.href);
+        for (const key of fields) {
+          const value = data.get(key);
+          if (typeof value === 'string' && value.trim()) url.searchParams.set(key, value.trim());
+          else url.searchParams.delete(key);
+        }
+        history.replaceState(null, '', url);
+      }
+    };
+    form.addEventListener('submit', (event) => { event.preventDefault(); apply(); });
+    form.addEventListener('input', () => apply());
+    form.addEventListener('reset', () => setTimeout(apply, 0));
+    apply(false);
+  }
+</script>

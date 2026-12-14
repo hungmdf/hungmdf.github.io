@@ -1,0 +1,62 @@
+{
+  "name": "CH Hùng MDF",
+  "description": "Thư viện tra cứu gỗ công nghiệp, bề mặt trang trí và vật liệu nội thất của CH Hùng MDF.",
+  "logo": "",
+  "favicon": "",
+  "primaryColor": "#205C50",
+  "heroImage": "/images/phong-khach-anh-nang-1440.webp",
+  "heroImageSmall": "/images/phong-khach-anh-nang-768.webp",
+  "heroAlt": "Phòng khách minh họa với vách gỗ óc chó, ghế vải sáng và nắng chiều",
+  "heroTitle": "Từ tấm ván đến",
+  "heroAccent": "không gian sống.",
+  "heroText": "Khám phá gỗ công nghiệp, bề mặt trang trí và phụ kiện nội thất theo từng danh mục và nhà cung cấp.",
+  "about": "CH Hùng MDF là đại lý phân phối gỗ công nghiệp, vật liệu bề mặt và phụ kiện nội thất. Website tập hợp thông tin vật liệu và catalogue để người xem tra cứu theo danh mục hoặc nhà cung cấp.",
+  "phone": "",
+  "email": "",
+  "zalo": "",
+  "address": "",
+  "hours": "",
+  "map": "",
+  "banners": [
+    {
+      "title": "Vân sồi sáng cho",
+      "accent": "không gian ấm.",
+      "text": "Tham khảo cách kết hợp gỗ sáng, tông màu kem và bề mặt mờ trong không gian nội thất.",
+      "image": "/images/ung-dung-soi-1200.webp",
+      "small": "/images/ung-dung-soi-720.webp",
+      "alt": "Không gian phòng khách minh họa với hệ tủ và vách nan vân sồi",
+      "width": 1200,
+      "smallWidth": 720
+    },
+    {
+      "title": "Bếp sáng kiểu",
+      "accent": "Bắc Âu.",
+      "text": "Phối gỗ sáng với cánh tủ trắng mờ và vài điểm nhấn xanh để căn bếp nhỏ có cảm giác thoáng.",
+      "image": "/images/phong-cach/bep-scandinavian-1440.webp",
+      "small": "/images/phong-cach/bep-scandinavian-768.webp",
+      "alt": "Phối cảnh bếp Bắc Âu với tủ gỗ sáng, tủ trắng mờ và ghế xanh",
+      "width": 1440,
+      "smallWidth": 768
+    },
+    {
+      "title": "Phòng ngủ",
+      "accent": "hiện đại.",
+      "text": "Tủ xám than, đầu giường vân óc chó và đèn vàng tạo chiều sâu cho phòng ngủ vào buổi tối.",
+      "image": "/images/phong-cach/phong-ngu-hien-dai-1440.webp",
+      "small": "/images/phong-cach/phong-ngu-hien-dai-768.webp",
+      "alt": "Phối cảnh phòng ngủ hiện đại lúc chạng vạng với tủ xám và đầu giường gỗ óc chó",
+      "width": 1440,
+      "smallWidth": 768
+    },
+    {
+      "title": "Nhà nhiệt đới,",
+      "accent": "gần thiên nhiên.",
+      "text": "Nan gỗ, tủ xanh ô liu và ghế mây đón ánh sáng bên khoảng sân cây xanh.",
+      "image": "/images/phong-cach/noi-that-nhiet-doi-1440.webp",
+      "small": "/images/phong-cach/noi-that-nhiet-doi-768.webp",
+      "alt": "Phối cảnh nhà nhiệt đới với vách nan gỗ, ghế mây và sân vườn xanh",
+      "width": 1440,
+      "smallWidth": 768
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { asset, path, queryUrl } from '../lib/paths';
+import { normalize } from '../lib/search';
+interface Props {
+  categories: CollectionEntry<'categories'>[];
+  projects?: CollectionEntry<'projects'>[];
+  productCategories?: Set<string>;
+}
+const { categories, projects = [], productCategories = new Set<string>() } = Astro.props;
+const pairs = [
+  { first: 'van-mdf', second: 'van-lmr', title: 'MDF / LMR', options: ['MDF thường', 'LMR chống ẩm'] },
+  { first: 'van-hdf', second: 'van-hmr', title: 'HDF / HMR', options: ['HDF thường', 'HMR chống ẩm'] },
+].filter(({ first, second }) => [first, second].every((id) =>
+  categories.some((entry) => entry.id === id && entry.data.group === 'loi-van'),
+));
+const groups = [
+  ['loi-van', 'Nền trơn và ván ghép'], ['be-mat', 'Bề mặt phủ'],
+  ['van-phu-san', 'Ván phủ sẵn'], ['chi-dan-canh', 'Chỉ dán cạnh'], ['khac', 'Vật liệu khác'],
+].map(([id, title]) => ({ id, title, entries: categories.filter(({ data }) => (data.group || 'khac') === id) }))
+  .filter(({ entries }) => entries.length);
+const items = groups.flatMap(({ entries }) => entries);
+const choices = groups.flatMap(({ id: group, entries }) => entries
+  .filter((entry) => !pairs.some((pair) => pair.second === entry.id))
+  .map((entry) => ({ entry, group, pair: pairs.find((pair) => pair.first === entry.id) })));
+---
+<div class="material-explorer" data-material-explorer id="thu-vien-vat-lieu">
+  <div class="material-controls" data-material-controls hidden>
+    <form class="material-search" data-material-search role="search" aria-label="Tìm trong thư viện vật liệu">
+      <label for="tim-vat-lieu">Tìm vật liệu</label>
+      <div class="material-search-field">
+        <input type="search" id="tim-vat-lieu" placeholder="Tên vật liệu, ví dụ MDF hoặc chỉ PVC" autocomplete="off" aria-controls="goi-y-vat-lieu" />
+        <button type="submit">Tìm</button>
+      </div>
+      <ul class="material-search-results" id="goi-y-vat-lieu" data-material-search-results hidden>
+        {items.map(({ id, data }) => <li hidden>
+          <button type="button" data-material-result={id} data-material-terms={normalize([id, data.title, data.summary, data.composition].filter(Boolean).join(' '))}>
+            {data.title}
+          </button>
+        </li>)}
+      </ul>
+      <p class="material-search-feedback" data-material-search-feedback role="status"></p>
+    </form>
+    <div class="material-groups" role="group" aria-label="Nhóm vật liệu">
+      {groups.map((group) => <button type="button" data-material-group={group.id} aria-pressed="false">{group.title}</button>)}
+    </div>
+    <div class="material-choices" role="group" aria-label="Chọn mẫu vật liệu">
+      {choices.map(({ entry, group, pair }) => <button type="button" data-material-choice={entry.id}
+          data-choice-group={group} aria-pressed="false"
+          aria-controls={pair ? 'loai-' + pair.first : 'vat-lieu-' + entry.id}>
+        {pair?.title || entry.data.title}
+      </button>)}
+    </div>
+    {pairs.map(({ first, second, title, options }) => <div class="material-options" id={'loai-' + first}
+      data-material-options={first} role="group" aria-label={'Chọn loại ván ' + title} hidden>
+      {[first, second].map((id, index) => <button type="button" data-material-option={id}
+        aria-pressed="false" aria-controls={'vat-lieu-' + id}>{options[index]}</button>)}
+    </div>)}
+    <p class="material-status" aria-live="polite" data-material-status></p>
+  </div>
+  <div class="material-stage">
+    {items.map(({ id, data }) => {
+      const example = projects.find(({ data }) => data.materialUses.some((use) => use.categories.includes(id)));
+      const hasProducts = productCategories.has(id);
+      return <article class="material-sheet" id={'vat-lieu-' + id} data-material-panel={id} aria-labelledby={'ten-vat-lieu-' + id}>
+      <figure class:list={['material-visual', { 'material-sample': data.imageCaption, 'material-visual-pair': data.image && data.detailImage }]}>
+        {data.image && <img src={asset(data.image)} alt={data.imageAlt || data.title} loading="lazy" decoding="async" />}
+        {data.image && data.detailImage && <img src={asset(data.detailImage.src)} alt={data.detailImage.alt} loading="lazy" decoding="async" />}
+        {data.image && <figcaption>{data.imageCaption || 'Ảnh minh họa'}</figcaption>}
+      </figure>
+      <div class="material-copy">
+        <h3 id={'ten-vat-lieu-' + id}>{data.title}</h3>
+        {data.summary && <p class="material-intro">{data.summary}</p>}
+        {(data.composition || data.variants.length > 0 || data.specs.length > 0 || data.application || data.benefit ||
+          data.kesFormaldehyde || data.group === 'loi-van' || data.group === 'be-mat') && <dl class="material-specs">
+          {data.composition && <div><dt>Cấu tạo</dt><dd>{data.composition}</dd></div>}
+          {data.group === 'loi-van' && <div><dt>Khổ tấm chuẩn</dt><dd>1.220 × 2.440 mm</dd></div>}
+          {data.group === 'be-mat' && <div><dt>Khổ cốt ván chuẩn</dt><dd>1.220 × 2.440 mm</dd></div>}
+          {data.group === 'loi-van' && <div><dt>Độ dày phổ thông</dt><dd>8 - 17mm</dd></div>}
+          {data.group === 'be-mat' && <div><dt>Độ dày cốt ván phổ thông</dt><dd>8 - 17mm</dd></div>}
+          {data.variants.length > 0 && <div><dt>Dòng ván</dt><dd><ul class="material-variants">
+            {data.variants.map(({label, value}) => <li><strong>{label}</strong><span>{value}</span></li>)}
+          </ul></dd></div>}
+          {data.specs.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          {data.kesFormaldehyde && <div><dt>Formaldehyde</dt><dd>
+            <details class="material-emission">
+              <summary>E2 · E1 · E0</summary>
+              <ul>
+                <li><strong>E2</strong> 9,0 ≤ E2 ≤ 30</li>
+                <li><strong>E1</strong> 3,0 ≤ E1 ≤ 9,0</li>
+                <li><strong>E0</strong> ≤ 3,0</li>
+              </ul>
+              <p>Đơn vị mg/100 g ván khô. Phép chiết BS EN 120 / ISO 12460-5.</p>
+            </details>
+          </dd></div>}
+          {data.application && <div><dt>Ứng dụng</dt><dd>{data.application}</dd></div>}
+          {data.benefit && <div><dt>Điểm tiện lợi</dt><dd>{data.benefit}</dd></div>}
+        </dl>}
+        {(example || hasProducts) && <div class="material-links">
+          {example && <a class="text-link" href={path('cong-trinh/' + example.id + '/')}>Xem ứng dụng{example.data.room ? ' · ' + example.data.room : ''} <span aria-hidden="true">↗</span></a>}
+          {hasProducts && <a class="text-link" href={queryUrl('san-pham/', 'category', id)}>Xem sản phẩm <span aria-hidden="true">↗</span></a>}
+        </div>}
+      </div>
+      </article>;
+    })}
+  </div>
+</div>
+<script>
+  import { bindMaterialExplorer } from '../lib/material-explorer';
+  document.querySelectorAll<HTMLElement>('[data-material-explorer]').forEach(bindMaterialExplorer);
+</script>
+

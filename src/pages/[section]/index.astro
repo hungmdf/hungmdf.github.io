@@ -1,0 +1,26 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Site from '../../layouts/Site.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import EntryGrid from '../../components/EntryGrid.astro';
+import Filters from '../../components/Filters.astro';
+import SpaceGrid from '../../components/SpaceGrid.astro';
+import { published, sections } from '../../lib/content';
+
+export const getStaticPaths = (() => Object.keys(sections).map((section) => ({ params: { section } }))) satisfies GetStaticPaths;
+const section = Astro.params.section as keyof typeof sections;
+const info = sections[section];
+const searchable = info.collection === 'products' || info.collection === 'catalogues';
+const entries = await published(info.collection);
+const filterEntries = entries.filter((entry) => 'brand' in entry.data) as Awaited<ReturnType<typeof published<'products' | 'catalogues'>>>;
+const spaces = entries.filter((entry) => entry.collection === 'projects');
+---
+<Site title={info.title} description={info.description}>
+  <PageHeading title={info.title} description={info.description} />
+  <section class="wrap section">
+    {searchable && <Filters entries={filterEntries} catalogue={section === 'catalogue'} />}
+    {section === 'cong-trinh' && spaces.length
+      ? <SpaceGrid entries={spaces} />
+      : <EntryGrid entries={entries} section={section} empty={info.empty} />}
+  </section>
+</Site>

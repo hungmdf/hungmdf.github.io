@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { asset, path } from '../lib/paths';
+import '../styles/spaces.css';
+
+interface Props {
+  entries: CollectionEntry<'projects'>[];
+  stagger?: boolean;
+}
+
+const { entries, stagger = false } = Astro.props;
+---
+<div class:list={['spaces-grid', { 'spaces-grid-home': stagger }]}>
+  {entries.map(({ id, data }, index) => (
+    <article class="space-card" data-reveal={stagger ? (index % 2) * 85 : undefined}>
+      <a class="space-image" href={path('cong-trinh/' + id + '/')} tabindex="-1" aria-hidden="true">
+        {data.image && <img src={asset(data.cardImage || data.image)} alt="" width="768" height="576" loading="lazy" decoding="async" />}
+      </a>
+      {data.room && <p class="space-room">{data.room}</p>}
+      <h3><a href={path('cong-trinh/' + id + '/')}>{data.title} <span aria-hidden="true">↗</span></a></h3>
+      {data.summary && <p>{data.summary}</p>}
+    </article>
+  ))}
+</div>

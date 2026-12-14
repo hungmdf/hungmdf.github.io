@@ -1,0 +1,15 @@
+---
+import Card from './Card.astro';
+import { published } from '../lib/content';
+import type { CollectionEntry, CollectionKey } from 'astro:content';
+interface Props { entries: CollectionEntry<CollectionKey>[]; section: string; empty?: string; removable?: boolean }
+const { entries, section, removable, empty = 'Nội dung đang được cập nhật.' } = Astro.props;
+const [brands, categories] = await Promise.all([published('brands'), published('categories')]);
+const brandLabels = new Map(brands.map((entry) => [entry.id, entry.data.title]));
+const categoryLabels = new Map(categories.map((entry) => [entry.id, entry.data.title]));
+---
+{entries.length ? <div class="entry-grid" class:list={[section === 'catalogue' && 'entry-grid-catalogue']}>
+  {entries.map((entry) => <Card entry={entry} section={section} removable={removable}
+    brandLabel={'brand' in entry.data ? brandLabels.get(entry.data.brand) : undefined}
+    categoryLabel={'category' in entry.data && entry.data.category ? categoryLabels.get(entry.data.category) : undefined} />)}
+</div> : <p class="empty-state">{empty}</p>}

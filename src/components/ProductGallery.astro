@@ -1,0 +1,34 @@
+---
+import { asset } from '../lib/paths';
+interface Props { images: string[]; title: string; alt?: string }
+const { images, title, alt } = Astro.props;
+---
+<div class="detail-gallery" aria-label="Ảnh sản phẩm">
+  {images.map((image, index) => <a href={asset(image)} data-zoom-image
+    aria-label={'Phóng to ảnh ' + (index + 1) + ' của ' + title}>
+    <img src={asset(image)} alt={index === 0 ? alt || title : title + ' · Ảnh ' + (index + 1)} width="800" height="600" loading={index ? 'lazy' : 'eager'} />
+  </a>)}
+  <dialog class="image-dialog" aria-label={'Ảnh phóng to của ' + title}>
+    <form method="dialog"><button class="button outline" autofocus aria-label="Đóng ảnh phóng to">Đóng ×</button></form>
+    <img alt="" width="800" height="600" />
+  </dialog>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.detail-gallery').forEach((gallery) => {
+    const dialog = gallery.querySelector('dialog');
+    const image = dialog?.querySelector('img');
+    if (!dialog || !image) return;
+    gallery.querySelectorAll<HTMLAnchorElement>('[data-zoom-image]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        image.src = link.href;
+        image.alt = link.querySelector('img')?.alt || '';
+        dialog.showModal();
+      });
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>

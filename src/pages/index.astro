@@ -1,0 +1,70 @@
+---
+import Site from '../layouts/Site.astro';
+import EntryGrid from '../components/EntryGrid.astro';
+import Hero from '../components/Hero.astro';
+import MaterialExplorer from '../components/MaterialExplorer.astro';
+import SpaceGrid from '../components/SpaceGrid.astro';
+import '../styles/materials.css';
+import Icon from '../components/Icon.astro';
+import { published } from '../lib/content';
+import { asset, path } from '../lib/paths';
+
+const [brands, categories, products, catalogues, projects, news] = await Promise.all([
+  published('brands'), published('categories'), published('products'),
+  published('catalogues'), published('projects'), published('news'),
+]);
+const guideCategories = categories.filter(({ data }) => data.showInMaterialGuide);
+const featured = products.filter((entry) => entry.data.featured);
+const homeProducts = (featured.length ? featured : products).slice(0, 4);
+const productCategories = new Set(products.flatMap(({ data }) => data.category ? [data.category] : []));
+---
+<Site>
+  {brands.length > 0 && <section class="partner-strip" aria-label="Nhà cung cấp">
+    <div class="wrap partners">
+      <a class="partner-index" href={path('thuong-hieu/')}>Nhà cung cấp <span aria-hidden="true">↗</span></a>
+      {brands.map((brand) => <a class="wordmark" href={path('thuong-hieu/' + brand.id + '/')} aria-label={brand.data.title}>
+        {brand.data.image ? <img src={asset(brand.data.image)} alt="" width="112" height="42" /> : <span class="partner-name">{brand.data.title}</span>}
+        <span aria-hidden="true">↗</span>
+      </a>)}
+    </div>
+  </section>}
+  <Hero hasMaterials={guideCategories.length > 0} />
+  {guideCategories.length > 0 && <section class="wrap section material-section" id="vat-lieu">
+    <div class="section-head" data-reveal>
+      <div><p class="eyebrow"><span></span> DANH MỤC SẢN PHẨM</p><h2>Chạm vào <em>chất liệu.</em></h2></div>
+      {products.length > 0 && <a class="text-link" href={path('san-pham/')}>Toàn bộ sản phẩm <span aria-hidden="true">↗</span></a>}
+    </div>
+    <MaterialExplorer categories={guideCategories} projects={projects} productCategories={productCategories} />
+    {homeProducts.length > 0 && <div class="home-products"><h2>{featured.length ? 'Sản phẩm nổi bật' : 'Sản phẩm'}</h2><EntryGrid entries={homeProducts} section="san-pham" /></div>}
+  </section>}
+  <section class="catalogue"><div class="wrap section catalogue-grid">
+    <div data-reveal>
+      <p class="eyebrow"><span></span> THƯ VIỆN TÀI LIỆU</p><h2>Catalogue <em>Online</em></h2>
+      <p>Tra cứu bề mặt, bộ sưu tập và thông tin vật liệu theo từng nhà cung cấp.</p>
+      <a class="button mint-button" href={path('catalogue/')}>Mở thư viện <span aria-hidden="true">↗</span></a>
+    </div>
+    <div data-reveal="95">
+      {catalogues.length ? <EntryGrid entries={catalogues.slice(0, 4)} section="catalogue" /> :
+        <div class="catalogue-awaiting">
+          <img src={asset('/images/categories/laminate.webp')} width="504" height="504" loading="lazy" alt="" />
+          <div><Icon name="book" /><p>Thư viện catalogue đang được cập nhật.</p></div>
+        </div>}
+    </div>
+  </div></section>
+  {projects.length > 0 && <section class="wrap section spaces" id="ung-dung">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow"><span></span> ỨNG DỤNG NỘI THẤT</p>
+        <h2>Vật liệu đi vào <em>không gian.</em></h2>
+        <p class="spaces-intro">Chọn một phòng để xem phối cảnh minh họa và gợi ý dùng ván, bề mặt phủ, chỉ dán cạnh cho từng vị trí.</p>
+      </div>
+      <a class="text-link" href={path('cong-trinh/')}>Xem tất cả ứng dụng <span aria-hidden="true">↗</span></a>
+    </div>
+    <SpaceGrid entries={projects.slice(0, 4)} stagger />
+  </section>}
+  {news.length > 0 && <section class="wrap section" data-reveal><h2>Tin tức</h2><EntryGrid entries={news.slice(0, 3)} section="tin-tuc" /></section>}
+</Site>
+<script>
+  import { startReveals } from '../lib/reveal';
+  startReveals();
+</script>

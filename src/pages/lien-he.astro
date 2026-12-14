@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHeading from '../components/PageHeading.astro';
+import site from '../../content/site.json';
+import { contactPhone } from '../lib/content';
+import { asset } from '../lib/paths';
+const hasContact = site.phone || site.email || site.zalo || site.address || site.hours || site.map;
+---
+<Site title="Liên hệ">
+  <PageHeading title="Liên hệ" description={site.name} />
+  <section class="wrap section prose">
+    {hasContact ? <dl class="specs">
+      {site.phone && <div><dt>Hotline</dt><dd><a href={'tel:' + contactPhone(site.phone)}>{site.phone}</a></dd></div>}
+      {site.zalo && <div><dt>Zalo</dt><dd><a href={asset(site.zalo)} rel="noopener">Mở Zalo</a></dd></div>}
+      {site.email && <div><dt>Email</dt><dd><a href={'mailto:' + site.email}>{site.email}</a></dd></div>}
+      {site.address && <div><dt>Địa chỉ</dt><dd>{site.address}</dd></div>}
+      {site.hours && <div><dt>Giờ làm việc</dt><dd>{site.hours}</dd></div>}
+      {site.map && <div><dt>Bản đồ</dt><dd><a href={asset(site.map)} rel="noopener">Xem bản đồ</a></dd></div>}
+    </dl> : <p class="empty-state">Hotline, Zalo, email và địa chỉ đang được cập nhật.</p>}
+  </section>
+</Site>

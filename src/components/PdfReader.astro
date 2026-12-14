@@ -1,0 +1,43 @@
+---
+interface Props { src: string; title: string }
+const { src, title } = Astro.props;
+---
+<section class="pdf-reader" data-pdf-reader data-pdf-source={src} data-pdf-title={title} aria-label={'Trình đọc ' + title}>
+  <button class="button solid" data-pdf-start type="button" hidden>Đọc catalogue tại đây</button>
+  <p data-pdf-status class="results-note" role="status" hidden></p>
+  <div class="pdf-workspace" data-pdf-workspace hidden>
+    <div class="pdf-toolbar">
+      <div class="pdf-controls" aria-label="Điều hướng trang">
+        <button class="button outline" data-pdf-prev type="button" aria-label="Trang trước">←</button>
+        <form data-pdf-page-form>
+          <label>Trang <input data-pdf-page type="number" min="1" value="1" required inputmode="numeric" /></label>
+          <span data-pdf-total></span><button class="pdf-go" type="submit">Đến</button>
+        </form>
+        <button class="button outline" data-pdf-next type="button" aria-label="Trang sau">→</button>
+      </div>
+      <div class="pdf-controls" aria-label="Kích thước trang">
+        <button class="button outline" data-pdf-minus type="button" aria-label="Thu nhỏ">−</button>
+        <button class="button outline" data-pdf-reset type="button" aria-label="Vừa khung">Vừa khung</button>
+        <button class="button outline" data-pdf-plus type="button" aria-label="Phóng to">+</button>
+        <button class="button outline" data-pdf-full type="button" hidden>Toàn màn hình</button>
+      </div>
+    </div>
+    <details class="pdf-search">
+      <summary>Tìm nội dung trong PDF</summary>
+      <form data-pdf-search-form>
+        <label for="pdf-query">Từ hoặc cụm từ</label>
+        <input id="pdf-query" data-pdf-query type="search" required />
+        <button class="button solid" type="submit">Tìm</button>
+      </form>
+      <p role="status" data-pdf-search-status></p>
+      <label data-pdf-results-label hidden>Trang có kết quả <select data-pdf-results></select></label>
+    </details>
+    <div class="pdf-viewport" data-pdf-viewport tabindex="0" aria-label="Vùng đọc PDF có thể cuộn">
+      <canvas data-pdf-canvas role="img" aria-label={title}></canvas>
+    </div>
+  </div>
+</section>
+<script>
+  import { prepareReader } from '../lib/pdf-reader';
+  document.querySelectorAll<HTMLElement>('[data-pdf-reader]').forEach(prepareReader);
+</script>

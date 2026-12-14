@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import site from '../../content/site.json';
+import { asset, path } from '../lib/paths';
+
+const first = {
+  title: site.heroTitle, accent: site.heroAccent, text: site.heroText,
+  image: site.heroImage, small: site.heroImageSmall, alt: site.heroAlt, width: 1440, smallWidth: 768,
+};
+const slides = [first, ...site.banners.filter((banner) => banner.title && banner.image)];
+const { hasMaterials = false } = Astro.props as { hasMaterials?: boolean };
+const sizes = '100vw';
+---
+<section class="hero" aria-label="Giới thiệu vật liệu" data-hero={JSON.stringify(slides.map((slide) => ({
+  ...slide, image: asset(slide.image), small: asset(slide.small)
+})))}>
+  <figure class="hero-media" data-hero-media>
+    <img src={asset(first.image)} data-hero-image
+      srcset={first.small ? asset(first.small) + ' ' + first.smallWidth + 'w, ' + asset(first.image) + ' ' + first.width + 'w' : undefined}
+      sizes={sizes} alt={first.alt} width="1440" height="810" fetchpriority="high" />
+  </figure>
+  <div class="wrap hero-inner">
+    <div class="hero-left"><div class="hero-content">
+      <p class="eyebrow"><span></span> GỖ CÔNG NGHIỆP &amp; VẬT LIỆU NỘI THẤT</p>
+      <h1><span class="hero-title-line"><span data-hero-title>{first.title}</span></span><span class="hero-title-line"><em data-hero-accent>{first.accent}</em></span></h1>
+      <p data-hero-text>{first.text}</p>
+      <div class="hero-actions">
+        <a class="button solid" href={path(hasMaterials ? '#vat-lieu' : 'san-pham/')}>{hasMaterials ? 'Khám phá vật liệu' : 'Khám phá sản phẩm'} <span aria-hidden="true">↗</span></a>
+        <a class="button outline" href={path('catalogue/')}><Icon name="book" /> Catalogue Online</a>
+      </div>
+    </div></div>
+    {slides.length > 1 && <div class="hero-controls">
+      <span data-hero-count role="status">Ảnh 01 / {String(slides.length).padStart(2, '0')}</span>
+      <div class="hero-track" role="group" aria-label="Chọn phong cách">
+        {slides.map((slide, index) => <button type="button" data-hero-select={index}
+          aria-label={slide.title + ' ' + slide.accent} aria-pressed={index === 0}></button>)}
+      </div>
+      <div class="hero-arrows">
+        <button type="button" class="icon-button hero-autoplay" data-hero-autoplay aria-label="Tạm dừng chuyển ảnh tự động" hidden>
+          <span aria-hidden="true" data-hero-pause-symbol>Ⅱ</span><span aria-hidden="true" data-hero-play-symbol>▶</span>
+        </button>
+        <button type="button" class="icon-button" data-hero-step="-1" aria-label="Ảnh trước">←</button>
+        <button type="button" class="icon-button" data-hero-step="1" aria-label="Ảnh sau">→</button>
+      </div>
+    </div>}
+  </div>
+</section>
+<script>
+  import { bindHero } from '../lib/hero';
+  document.querySelectorAll<HTMLElement>('[data-hero]').forEach(bindHero);
+</script>

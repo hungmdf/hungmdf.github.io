@@ -1,0 +1,38 @@
+---
+import Icon from './Icon.astro';
+import { asset, path } from '../lib/paths';
+import { normalize } from '../lib/search';
+interface Props {
+  entry: {
+    id: string;
+    data: { title: string; image?: string; imageAlt?: string; summary?: string; code?: string;
+      brand?: string; category?: string; year?: number; edition?: string; pdf?: string; color?: string; surface?: string;
+      material?: string; thickness?: string; collection?: string };
+  };
+  section: string;
+  brandLabel?: string;
+  categoryLabel?: string;
+  removable?: boolean;
+}
+const { entry, section, brandLabel, categoryLabel, removable } = Astro.props;
+const { id, data } = entry;
+const link = path(section + '/' + id + '/');
+const searchable = normalize([data.title, data.summary, data.code, data.brand, brandLabel, data.category,
+  categoryLabel, data.year, data.edition, data.color, data.surface, data.material, data.thickness, data.collection].filter(Boolean).join(' '));
+---
+<article class:list={['listing-card', section === 'catalogue' && 'catalogue-card']} data-entry={id}
+  data-search={searchable} data-brand={data.brand} data-category={data.category} data-year={data.year} data-code={data.code}
+  data-title={data.title} data-collection={data.collection?.trim()} data-color={data.color?.trim()}
+  data-surface={data.surface?.trim()} data-material={data.material?.trim()} data-thickness={data.thickness?.trim()}>
+  <a class="card-media" href={link} tabindex="-1" aria-hidden="true">
+    {data.image ? <img src={asset(data.image)} alt="" width="640" height="480" loading="lazy" /> :
+      <span class="card-placeholder">{section === 'catalogue' ? <Icon name="book" /> : data.code || data.title}</span>}
+  </a>
+  <div class="card-body">
+    {(data.code || brandLabel || data.year) && <small>{[data.code, brandLabel, data.edition || data.year].filter(Boolean).join(' · ')}</small>}
+    <h3><a href={link}>{data.title} <span aria-hidden="true">↗</span></a></h3>
+    {data.summary && <p>{data.summary}</p>}
+    {section === 'catalogue' && !data.pdf && <p class="catalogue-pending">Ảnh bìa tạm</p>}
+    {removable && <button type="button" class="text-link favorite-remove" data-favorite-remove={id} aria-label={'Bỏ lưu ' + data.title}>Bỏ lưu</button>}
+  </div>
+</article>

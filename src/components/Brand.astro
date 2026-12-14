@@ -1,0 +1,8 @@
+---
+import site from '../../content/site.json';
+import { asset, path } from '../lib/paths';
+---
+<a href={path()} class="brand" aria-label={site.name + ' · Trang chủ'}>
+  {site.logo ? <img src={asset(site.logo)} alt={site.name} width="155" height="40" /> :
+    <><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>{site.name}</span></>}
+</a>

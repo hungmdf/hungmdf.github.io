@@ -1,0 +1,59 @@
+---
+import Site from '../layouts/Site.astro';
+import PageHeading from '../components/PageHeading.astro';
+import EntryGrid from '../components/EntryGrid.astro';
+import { published } from '../lib/content';
+const entries = await published('products');
+---
+<Site title="Sản phẩm yêu thích" noindex>
+  <PageHeading title="Sản phẩm yêu thích" description="Các mẫu được lưu trên thiết bị này." />
+  <section class="wrap section">
+    <p class="empty-state" id="favorites-empty" tabindex="-1">Bạn chưa lưu sản phẩm nào.</p>
+    {entries.length > 0 && <div id="favorites-list" hidden><EntryGrid entries={entries} section="san-pham" removable /></div>}
+    <div class="detail-actions"><button type="button" id="copy-codes" class="button outline" hidden>Sao chép mã sản phẩm</button></div>
+    <p id="copy-status" class="results-note" role="status"></p>
+  </section>
+</Site>
+<script>
+  import { readFavorites, saveFavorites } from '../lib/favorites';
+  const list = document.getElementById('favorites-list');
+  const empty = document.getElementById('favorites-empty');
+  const copy = document.getElementById('copy-codes');
+  const status = document.getElementById('copy-status');
+
+  if (list && empty && copy && status) {
+    const cards = [...list.querySelectorAll<HTMLElement>('[data-entry]')];
+    const codesFromList = () => cards.flatMap((card) => !card.hidden && card.dataset.code ? [card.dataset.code] : []);
+    const render = () => {
+      const saved = readFavorites();
+      for (const card of cards) card.hidden = !card.dataset.entry || !saved.has(card.dataset.entry);
+      const hasItems = codesFromList().length > 0;
+      empty.hidden = hasItems;
+      list.hidden = !hasItems;
+      copy.hidden = !hasItems;
+    };
+    render();
+    list.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest<HTMLButtonElement>('button[data-favorite-remove]');
+      const id = button?.dataset.favoriteRemove;
+      if (!id) return;
+      const saved = readFavorites();
+      saved.delete(id);
+      if (saveFavorites(saved)) {
+        render();
+        status.textContent = 'Đã bỏ lưu sản phẩm.';
+        (list.querySelector<HTMLButtonElement>('[data-entry]:not([hidden]) [data-favorite-remove]') || empty).focus();
+      } else status.textContent = 'Thiết bị hiện không cho phép cập nhật danh sách.';
+    });
+    copy.addEventListener('click', async () => {
+      const codes = codesFromList();
+      try {
+        await navigator.clipboard.writeText(codes.join(', '));
+        status.textContent = 'Đã sao chép ' + codes.length + ' mã sản phẩm.';
+      } catch {
+        status.textContent = 'Mã đã lưu: ' + codes.join(', ');
+      }
+    });
+  }
+</script>

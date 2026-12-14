@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<button class="button outline" type="button" data-save-product={id} aria-pressed="false"><Icon name="heart" /> <span>Lưu yêu thích</span></button>
+<p data-save-status role="status" class="results-note" hidden></p>
+<script>
+  import { readFavorites, saveFavorites } from '../lib/favorites';
+  document.querySelectorAll<HTMLButtonElement>('[data-save-product]').forEach((button) => {
+    const id = button.dataset.saveProduct;
+    if (!id) return;
+    const label = button.querySelector('span');
+    const status = button.parentElement?.querySelector<HTMLElement>('[data-save-status]');
+    function update(saved: boolean) {
+      button.setAttribute('aria-pressed', String(saved));
+      if (label) label.textContent = saved ? 'Đã lưu yêu thích' : 'Lưu yêu thích';
+    }
+    update(readFavorites().has(id));
+    button.addEventListener('click', () => {
+      const entries = readFavorites();
+      if (entries.has(id)) entries.delete(id);
+      else entries.add(id);
+      if (saveFavorites(entries)) {
+        update(entries.has(id));
+        if (status) status.hidden = true;
+      } else if (status) {
+        status.textContent = 'Thiết bị hiện không cho phép lưu danh sách.';
+        status.hidden = false;
+      }
+    });
+  });
+</script>
