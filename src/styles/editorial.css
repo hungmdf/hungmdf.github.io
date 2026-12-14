@@ -62,9 +62,9 @@ h2 em{color:var(--forest)}
 .hero-controls .icon-button:hover{background:var(--chalk);color:var(--hero-ink);border-color:var(--chalk)}
 .hero-controls .icon-button:focus-visible,.hero-actions .button:focus-visible{outline-color:var(--aqua)}
 .partner-strip{
-  --partner-rule:color-mix(in srgb,var(--forest) 29%,transparent);
-  --partner-accent:var(--hero-ink);
-  background:linear-gradient(105deg,var(--aqua),var(--turquoise));
+  --partner-rule:var(--line);
+  --partner-accent:var(--forest);
+  background:var(--pale);
   border-color:var(--partner-rule);color:var(--deep)
 }
 .partners{grid-template-columns:minmax(135px,1.05fr) repeat(4,minmax(0,1fr));gap:0;min-height:0;align-items:stretch}
@@ -76,7 +76,7 @@ h2 em{color:var(--forest)}
 .partner-name{overflow-wrap:anywhere}
 .partners .wordmark img{object-fit:contain;max-width:100%;height:34px;padding:4px 6px;background:var(--chalk);border-radius:2px}
 .partners a:last-child{border-right:0}
-.partners a:hover,.partners a:focus-visible{background:rgb(255 255 255 / .43);color:var(--deep);text-decoration:none}
+.partners a:hover,.partners a:focus-visible{background:color-mix(in srgb,var(--aqua) 24%,var(--chalk));color:var(--deep);text-decoration:none}
 .partners a:focus-visible{outline:2px solid var(--partner-accent);outline-offset:-3px}
 .partners a>[aria-hidden]{flex:none;font:650 11px/1 var(--sans);color:var(--partner-accent)}
 .material-section,.spaces{padding-block:clamp(62px,8.5vw,126px)}
