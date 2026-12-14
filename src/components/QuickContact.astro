@@ -25,6 +25,7 @@ const { phone, zalo } = Astro.props;
     bottom: max(12px, env(safe-area-inset-bottom));
     z-index: 2;
   }
+  .quick-contact[open] { z-index: 3; }
 
   summary, a {
     display: grid;

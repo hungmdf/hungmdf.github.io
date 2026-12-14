@@ -3,7 +3,7 @@ const playbackByClick = new WeakMap<MouseEvent, Promise<boolean>>();
 
 export async function playPop(): Promise<boolean> {
   const audio = document.querySelector<HTMLAudioElement>('[data-button-sound]');
-  if (!audio) return false;
+  if (!audio || audio.muted) return false;
 
   try {
     if (audio.currentTime > 0) audio.currentTime = 0;

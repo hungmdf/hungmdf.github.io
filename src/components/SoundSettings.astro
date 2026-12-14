@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+import { asset } from '../lib/paths';
+
+interface Props { radioAudio?: string }
+const { radioAudio } = Astro.props;
+const radioSrc = radioAudio ? asset(radioAudio) : '';
+---
+<details class="click-settings" data-sound-settings>
+  <summary aria-label="Chỉnh tiếng bấm" title="Chỉnh tiếng bấm"><Icon name="sound" /></summary>
+  <div class="sound-level">
+    <label for="click-volume">Tiếng bấm</label>
+    <output for="click-volume" data-level="click">100%</output>
+    <input id="click-volume" type="range" min="0" max="100" value="100" />
+  </div>
+</details>
+{radioSrc && <aside class="site-radio" data-site-radio aria-label="Nhạc nền" hidden>
+  <audio src={radioSrc} preload="none"></audio>
+  <input id="radio-volume" type="range" min="0" max="100" value="35" aria-label="Âm lượng nhạc" aria-orientation="vertical" />
+</aside>}
+
+<style>
+  .click-settings {
+    position: fixed;
+    left: max(12px, env(safe-area-inset-left));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 2;
+  }
+  .click-settings[open] { z-index: 3; }
+  summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    list-style: none;
+    cursor: pointer;
+    background: var(--navigation-paper);
+    color: var(--deep);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { width: 18px; height: 18px; }
+
+  .sound-level {
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 9px;
+    align-items: center;
+    width: min(9.5rem, calc(100vw - 24px));
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: 0 8px 30px #24332f30;
+    font-size: 12px;
+  }
+  .sound-level label { font-weight: 700; }
+  .sound-level output { justify-self: end; }
+  .sound-level input { grid-column: 1/-1; min-width: 0; width: 100%; min-height: 27px; margin: 0; accent-color: var(--forest); }
+  .site-radio {
+    position: fixed;
+    z-index: 2;
+    top: 50%;
+    left: max(8px, env(safe-area-inset-left));
+    transform: translateY(-50%);
+    padding-block: 8px;
+    isolation: isolate;
+  }
+  .site-radio::before {
+    content: '';
+    position: absolute;
+    inset: 0 5px;
+    z-index: -1;
+    pointer-events: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgb(251 250 247 / .58);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 16px rgb(23 56 48 / .17);
+  }
+  .site-radio:is(:hover, :focus-within)::before { background: rgb(251 250 247 / .9); }
+  .site-radio input {
+    display: block;
+    writing-mode: vertical-lr;
+    direction: rtl;
+    width: 44px;
+    height: clamp(76px, 18vh, 122px);
+    margin: 0;
+    accent-color: var(--forest);
+  }
+</style>
+
+<script>
+  import { bindRadio, bindSoundSettings } from '../lib/sound-settings';
+
+  const settings = document.querySelector<HTMLDetailsElement>('[data-sound-settings]');
+  if (settings) bindSoundSettings(settings);
+  const radio = document.querySelector<HTMLElement>('[data-site-radio]');
+  if (radio) bindRadio(radio);
+</script>
