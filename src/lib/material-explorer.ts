@@ -109,6 +109,26 @@ export function bindMaterialExplorer(root: HTMLElement) {
   const requestedChoice = choiceById.get(requestedId);
   show(requestedChoice ?? choices[0], false, requestedChoice ? requestedId : undefined);
 
+  if (navigator.clipboard?.writeText) {
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-material-copy]')) {
+      const feedback = button.parentElement?.querySelector('[data-material-copy-feedback]');
+      const id = button.dataset.materialCopy;
+      if (!feedback || !id) continue;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        const url = new URL(location.href);
+        url.searchParams.set('vat-lieu', id);
+        url.hash = 'vat-lieu';
+        try {
+          await navigator.clipboard.writeText(url.href);
+          feedback.textContent = 'Đã sao chép liên kết.';
+        } catch {
+          feedback.textContent = 'Trình duyệt chưa cho phép sao chép.';
+        }
+      });
+    }
+  }
+
   const form = controls.querySelector<HTMLFormElement>('[data-material-search]');
   const input = form?.querySelector('input');
   const results = form?.querySelector<HTMLElement>('[data-material-search-results]');
@@ -116,11 +136,21 @@ export function bindMaterialExplorer(root: HTMLElement) {
   if (!form || !input || !results || !feedback) return;
   const resultButtons = [...results.querySelectorAll<HTMLButtonElement>('[data-material-result]')];
   const filter = () => {
-    const words = normalize(input.value).split(/\s+/).filter(Boolean);
+    const query = normalize(input.value).trim();
+    const words = query.split(/\s+/).filter(Boolean);
+    const score = ({ dataset }: HTMLButtonElement) => {
+      const name = dataset.materialName ?? '';
+      if (name === query) return 3;
+      if (name.split(/\s+/).includes(query)) return 2;
+      return Number(words.every((word) => name.includes(word)));
+    };
     const matches = words.length ? resultButtons.filter((button) =>
-      words.every((word) => button.dataset.materialTerms?.includes(word))) : [];
+      words.every((word) => button.dataset.materialTerms?.includes(word))).sort((a, b) => score(b) - score(a)) : [];
     for (const button of resultButtons) {
       if (button.parentElement) button.parentElement.hidden = !matches.includes(button);
+    }
+    for (const button of matches) {
+      if (button.parentElement) results.append(button.parentElement);
     }
     results.hidden = matches.length === 0;
     feedback.textContent = words.length > 0 && !matches.length ? 'Không tìm thấy vật liệu phù hợp.' : '';
@@ -136,6 +166,11 @@ export function bindMaterialExplorer(root: HTMLElement) {
     show(choice, true, id);
   };
   input.addEventListener('input', filter);
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowDown' || results.hidden) return;
+    event.preventDefault();
+    results.querySelector<HTMLButtonElement>('li:not([hidden]) button')?.focus();
+  });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const first = filter()[0];

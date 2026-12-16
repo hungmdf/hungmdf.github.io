@@ -16,10 +16,9 @@ interface Props {
   brandLabel?: string;
   categoryLabel?: string;
   removable?: boolean;
-  revealDelay?: number;
   catalogueGroup?: CollectionEntry<'catalogues'>[];
 }
-const { entry, section, brandLabel, categoryLabel, removable, catalogueGroup, revealDelay } = Astro.props;
+const { entry, section, brandLabel, categoryLabel, removable, catalogueGroup } = Astro.props;
 const { id, data } = entry;
 const multipleCatalogues = catalogueGroup && catalogueGroup.length > 1;
 const flipbook = section === 'catalogue' && data.flipbook ? asset(data.flipbook) : undefined;
@@ -30,7 +29,7 @@ const logo = supplier && !data.image ? partnerLogos.get(id) : undefined;
 const searchable = normalize([data.title, data.summary, data.code, data.brand, brandLabel, data.category,
   categoryLabel, data.year, data.edition, data.color, data.surface, data.material, data.thickness, data.collection].filter(Boolean).join(' '));
 ---
-<article class:list={['listing-card', section === 'catalogue' && 'catalogue-card', supplier && 'supplier-card']} data-entry={id} data-reveal={revealDelay}
+<article class:list={['listing-card', section === 'catalogue' && 'catalogue-card', supplier && 'supplier-card']} data-entry={id}
   data-search={searchable} data-brand={supplier ? id : data.brand} data-category={data.category} data-code={data.code}
   data-title={data.title} data-collection={data.collection?.trim()} data-color={data.color?.trim()}
   data-surface={data.surface?.trim()} data-material={data.material?.trim()} data-thickness={data.thickness?.trim()}>
@@ -40,11 +39,11 @@ const searchable = normalize([data.title, data.summary, data.code, data.brand, b
       <span class="card-placeholder">{section === 'catalogue' ? <Icon name="book" /> : data.code || data.title}</span>}
   </a>
   {catalogueGroup && brandLabel ? <div class="card-body">
-    <h3><a href={link} {...linkAttrs}>{brandLabel} <span aria-hidden="true">↗</span></a></h3>
+    <h3><a href={link} {...linkAttrs}><span class="card-title-label">{brandLabel}</span><span class="card-arrow" aria-hidden="true">↗</span></a></h3>
     <p>{data.title}</p>
   </div> : <div class="card-body">
     {(data.code || brandLabel || data.year) && <small>{[data.code, brandLabel, data.edition || data.year].filter(Boolean).join(' · ')}</small>}
-    <h3><a href={link} {...linkAttrs}>{data.title} <span aria-hidden="true">↗</span></a></h3>
+    <h3><a href={link} {...linkAttrs}><span class="card-title-label">{data.title}</span><span class="card-arrow" aria-hidden="true">↗</span></a></h3>
     {data.summary && <p>{data.summary}</p>}
     {section === 'catalogue' && !data.pdf && !flipbook && <p class="catalogue-pending">Ảnh bìa tạm</p>}
     {removable && <button type="button" class="text-link favorite-remove" data-favorite-remove={id} aria-label={'Bỏ lưu ' + data.title}>Bỏ lưu</button>}

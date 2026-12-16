@@ -1,27 +1,34 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { asset, path } from '../lib/paths';
+import SpacePanorama from './SpacePanorama.astro';
 import '../styles/spaces.css';
 
 interface Props {
   entries: CollectionEntry<'projects'>[];
-  stagger?: boolean;
-  reveal?: boolean;
+  showroom?: boolean;
 }
 
-const { entries, stagger = false, reveal = stagger } = Astro.props;
+const { entries, showroom = false } = Astro.props;
+const firstRoom = entries.find(({ data }) => data.panorama);
 ---
-<div class:list={['spaces-grid', { 'spaces-grid-home': stagger }]}>
+<div class="spaces-grid">
   {entries.map(({ id, data }, index) => (
-    <article class="space-card" data-reveal={reveal ? (index % 2) * 85 : undefined}>
-      <a class="space-image" href={path('cong-trinh/' + id + '/')} tabindex="-1" aria-hidden="true">
-        {data.image && <img src={asset(data.cardImage || data.image)} alt="" width="768" height="576" loading="lazy" decoding="async" data-reveal-image />}
-      </a>
+    <article class:list={['space-card', index === 0 && data.image && 'space-card-feature']} data-reveal={(index % 3) * 65}>
+      {data.image && <div class="space-image">
+        <img src={asset(index === 0 ? data.image : data.cardImage || data.image)} alt={data.imageAlt || ''}
+          width="768" height="576" loading="lazy" decoding="async" data-reveal-image />
+      </div>}
       <div class="space-card-copy">
         {data.room && <p class="space-room">{data.room}</p>}
         <h3><a href={path('cong-trinh/' + id + '/')}>{data.title} <span aria-hidden="true">↗</span></a></h3>
-        {data.summary && <p>{data.summary}</p>}
+        {index === 0 && data.summary && <p class="space-summary">{data.summary}</p>}
+        {index === 0 && firstRoom && <a class="space-tour-link" href={path('cong-trinh/#nhin-quanh/' + firstRoom.id)}
+          data-open-panorama={showroom ? firstRoom.id : undefined} aria-haspopup={showroom ? 'dialog' : undefined}>
+          Hùng MDF 360°
+        </a>}
       </div>
     </article>
   ))}
 </div>
+{showroom && firstRoom && <SpacePanorama entries={entries} />}

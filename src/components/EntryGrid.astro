@@ -26,9 +26,34 @@ if (groupBySupplier) {
 const cards = groupBySupplier ? [...catalogueGroups.values()].map(([cover]) => cover) : entries;
 ---
 {cards.length ? <div class="entry-grid" class:list={[section === 'catalogue' && 'entry-grid-catalogue', groupBySupplier && 'catalogue-suppliers']}>
-  {cards.map((entry, index) => <Card entry={entry} section={section} removable={removable}
-    revealDelay={section === 'catalogue' || section === 'thuong-hieu' ? (index % 4) * 50 : undefined}
+  {cards.map((entry) => <Card entry={entry} section={section} removable={removable}
     catalogueGroup={entry.collection === 'catalogues' ? catalogueGroups.get(entry.data.brand) : undefined}
     brandLabel={!hideBrandLabel && 'brand' in entry.data ? brandLabels.get(entry.data.brand) : undefined}
     categoryLabel={'category' in entry.data && entry.data.category ? categoryLabels.get(entry.data.category) : undefined} />)}
 </div> : <p class="empty-state">{empty}</p>}
+
+<script>
+  let pressedCard: HTMLElement | null = null;
+  let pressPointer: number | undefined;
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button !== 0 || !(event.target instanceof Element)) return;
+    const link = event.target.closest('.catalogue-card a');
+    if (!link) return;
+    pressedCard = link.closest<HTMLElement>('.catalogue-card');
+    pressPointer = event.pointerId;
+    pressedCard?.setAttribute('data-catalogue-pressed', '');
+  });
+
+  function release(event?: PointerEvent) {
+    if (event && event.pointerId !== pressPointer) return;
+    pressedCard?.removeAttribute('data-catalogue-pressed');
+    pressedCard = null;
+    pressPointer = undefined;
+  }
+
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  window.addEventListener('blur', () => release());
+  window.addEventListener('pagehide', () => release());
+</script>

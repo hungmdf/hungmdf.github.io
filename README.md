@@ -25,6 +25,7 @@ Website tĩnh dùng Astro. Bốn tên nhà cung cấp tạm thời là **Cung c�
 | Thay đổi nhóm sản phẩm | Tệp trong `content/categories/`; tên tệp là mã tham chiếu |
 | Sửa logo, banner, nội dung giới thiệu, màu và thông tin liên hệ | `content/site.json` |
 | Thêm bài tin hoặc ứng dụng | Tệp trong `content/news/` hoặc `content/projects/` |
+| Thêm phối cảnh 360° | Trong tệp ứng dụng, thêm `panorama.src` trỏ đến ảnh toàn cảnh tỉ lệ 2:1. Mỗi điểm trong `panorama.points` có `section` là số thứ tự trong `materialUses` và `position` là tọa độ phần trăm trên ảnh. |
 
 Trong giao diện GitHub, chọn **Add file → Create new file**, nhập đường dẫn của tệp, dán mẫu tương ứng dưới đây rồi chọn **Commit changes**. Có thể sửa tệp đã có bằng nút hình bút chì. Đặt tên tệp bằng chữ thường, số và dấu gạch ngang. Đường dẫn nội dung ghi `/uploads/ten-tep.webp` dù vị trí tệp trong repository là `public/uploads/ten-tep.webp`. Khi đổi tên file Markdown, địa chỉ trang tương ứng cũng đổi.
 

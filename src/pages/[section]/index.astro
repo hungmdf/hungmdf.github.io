@@ -16,15 +16,16 @@ const catalogue = section === 'catalogue';
 const suppliers = section === 'thuong-hieu';
 const applications = section === 'cong-trinh';
 const banner = catalogue || suppliers || applications ? site.pageBanners[section] : undefined;
+const accent = catalogue ? 'Online' : suppliers ? 'cung cấp' : applications ? 'nội thất' : undefined;
 const products = entries.filter((entry) => entry.collection === 'products');
 const spaces = entries.filter((entry) => entry.collection === 'projects');
 ---
 <Site title={info.title} description={info.description}>
-  <PageHeading title={info.title} description={info.description} banner={banner} />
+  <PageHeading title={info.title} description={info.description} banner={banner} accent={accent} />
   <section class:list={['wrap', 'section', catalogue && 'catalogue-index', suppliers && 'supplier-directory', applications && 'application-index']}>
     {section === 'san-pham' && <Filters entries={products} />}
     {applications && spaces.length
-      ? <SpaceGrid entries={spaces} reveal />
+      ? <SpaceGrid entries={spaces} showroom />
       : <EntryGrid entries={entries} section={section} empty={info.empty} groupBySupplier={catalogue} />}
   </section>
 </Site>

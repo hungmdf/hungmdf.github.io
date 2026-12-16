@@ -8,6 +8,18 @@ export function startReveals() {
       observer.unobserve(entry.target);
       if (reduce.matches) continue;
       const target = entry.target as HTMLElement;
+      if (target.dataset.typeReveal !== undefined) {
+        const delay = Number(target.dataset.typeReveal || 0);
+        target.animate(
+          [{ opacity: .4, translate: '0 .38em' }, { opacity: 1, translate: '0 0' }],
+          { duration: 570, delay, easing, fill: 'backwards' },
+        );
+        target.querySelector('em')?.animate(
+          [{ opacity: .5, translate: '0 .23em' }, { opacity: 1, translate: '0 0' }],
+          { duration: 630, delay: delay + 95, easing, fill: 'backwards' },
+        );
+        continue;
+      }
       const delay = Math.min(Number(target.dataset.reveal || 0), 150);
       target.animate(
         [{ opacity: .48, transform: 'translateY(19px)' }, { opacity: 1, transform: 'translateY(0)' }],
@@ -27,6 +39,6 @@ export function startReveals() {
       else image.addEventListener('load', revealImage, { once: true });
     }
   }, { threshold: .12 });
-  for (const element of document.querySelectorAll('[data-reveal]')) observer.observe(element);
+  for (const element of document.querySelectorAll('[data-reveal], [data-type-reveal]')) observer.observe(element);
 }
 

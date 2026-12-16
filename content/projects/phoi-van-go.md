@@ -6,11 +6,14 @@ cardImage: /images/noi-that-768.webp
 imageAlt: Không gian nội thất minh họa với vách vân gỗ và đảo sáng màu
 order: 5
 room: Không gian mở
+visible: false
 materialUses:
   - area: Mảng vách vân óc chó
+    point: [50, 40]
     description: Dùng veneer để làm rõ vân gỗ hoặc chọn Laminate vân óc chó nếu muốn lặp lại một sắc độ trên nhiều tấm.
     categories: [veneer, laminate]
   - area: Mặt đứng đảo sáng màu
+    point: [79, 72]
     description: Chọn bề mặt vân sồi sáng cho ốp đứng. So màu chỉ với cạnh tấm để đường nối gọn ở các góc nhìn gần.
     categories: [laminate, chi-pvc]
   - area: Kệ hoặc tủ phụ

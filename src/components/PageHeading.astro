@@ -4,13 +4,15 @@ interface Props {
   title: string;
   description?: string;
   parent?: [string, string];
-  supplier?: string;
   dark?: boolean;
   banner?: { image: string; small?: string };
+  accent?: string;
 }
-const { title, description, parent, supplier, dark, banner } = Astro.props;
+const { title, description, parent, dark, banner, accent } = Astro.props;
+const hasAccent = accent && title.endsWith(' ' + accent);
+const mainTitle = hasAccent ? title.slice(0, -accent.length).trimEnd() : title;
 ---
-<div class:list={['sub-hero', supplier && 'supplier-heading', (dark || banner) && 'sub-hero-dark', banner && 'sub-hero-with-banner']} data-brand={supplier}>
+<div class:list={['sub-hero', (dark || banner) && 'sub-hero-dark', banner && 'sub-hero-with-banner']}>
   {banner && <picture class="heading-banner" aria-hidden="true">
     {banner.small && <source media="(max-width: 760px)" srcset={asset(banner.small)} />}
     <img src={asset(banner.image)} alt="" fetchpriority="high" />
@@ -23,10 +25,9 @@ const { title, description, parent, supplier, dark, banner } = Astro.props;
     </nav>
     <div class="heading-main">
       <div>
-        <h1>{title}</h1>
-        {description && <p>{description}</p>}
+        <h1 data-type-reveal>{mainTitle}{hasAccent && <> <em>{accent}</em></>}</h1>
+        {description && <p data-type-reveal="75">{description}</p>}
       </div>
-      <slot name="mark" />
     </div>
   </div>
 </div>

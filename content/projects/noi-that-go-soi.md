@@ -6,14 +6,27 @@ cardImage: /images/ung-dung-soi-720.webp
 imageAlt: Phòng khách minh họa có tủ và vách nan vân sồi sáng cạnh sofa màu kem
 order: 1
 room: Phòng khách
+panorama:
+  src: /images/ung-dung/phong-khach-soi-360.webp
+  heading: 50
+  points:
+    - section: 1
+      position: [50, 48]
+    - section: 2
+      position: [55, 35]
+    - section: 3
+      position: [32, 43]
 materialUses:
   - area: Mảng TV và hậu kệ ở giữa
+    point: [57, 40]
     description: Phối MDF phủ Melamine vân sồi sáng. Dùng cùng màu vân cho hậu kệ và phần tủ thấp để mảng TV liền mạch.
     categories: [van-mdf, melamine]
   - area: Cánh tủ màu kem phía trên
+    point: [64, 15]
     description: Dùng cốt MDF trong khu vực khô và chọn bề mặt kem mờ. Dán chỉ tiệp màu ở các cạnh lộ để cánh tủ trông gọn khi mở.
     categories: [van-mdf, chi-pvc]
   - area: Vách nan cạnh sofa
+    point: [15, 32]
     description: Chọn veneer vân sồi nếu muốn giữ sắc độ gỗ tự nhiên. So mẫu bên cạnh mặt tủ vì nan và mặt phẳng bắt sáng khác nhau.
     categories: [veneer]
 ---

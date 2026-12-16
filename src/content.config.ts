@@ -74,10 +74,19 @@ export const collections = {
     schema: common.extend({
       room: z.string().trim().min(1).optional(),
       cardImage: source.optional(),
+      panorama: z.object({
+        src: source,
+        heading: z.number().min(0).max(100).default(50),
+        points: z.array(z.object({
+          section: z.number().int().positive(),
+          position: z.tuple([z.number().min(0).max(100), z.number().min(0).max(100)]),
+        })).default([]),
+      }).optional(),
       materialUses: z.array(z.object({
         area: z.string().trim().min(1),
         description: z.string().trim().min(1),
         categories: z.array(slug).default([]),
+        point: z.tuple([z.number().min(5).max(95), z.number().min(5).max(95)]).optional(),
       })).default([]),
     }),
   }),

@@ -129,7 +129,11 @@ const menuPaths = menu.map(({ href }) => href);
       <Brand />
       <nav class="desktop-nav" aria-label="Điều hướng chính" data-nav-track data-nav-press>
         <span class="nav-indicator" aria-hidden="true"></span>
-        {menu.map(({ href, label, current }) => <a href={href} aria-current={current}>{label}</a>)}
+        {menu.map(({ href, label, current }) => <a href={href} aria-current={current}>
+          <span class="nav-label"><span class="nav-label-track">
+            <span>{label}</span><span aria-hidden="true">{label}</span>
+          </span></span>
+        </a>)}
       </nav>
       <div class="nav-actions">
         <a class="icon-button" href={path(searchPage[0])} aria-label={searchPage[1]}><Icon name="search" /></a>

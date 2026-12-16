@@ -1,0 +1,229 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { published } from '../lib/content';
+import { asset, path, queryUrl } from '../lib/paths';
+
+interface Props {
+  entries: CollectionEntry<'projects'>[];
+}
+const { entries } = Astro.props;
+const rooms = entries.flatMap(({ id, data }) => data.panorama ? [{ id, ...data, panorama: data.panorama }] : []);
+const categories = new Map((await published('categories')).filter(({ data }) => data.showInMaterialGuide).map(({ id, data }) => [id, data.title]));
+---
+{rooms.length > 0 && <dialog class="panorama-dialog" id="nhin-quanh" aria-labelledby="panorama-title"
+  data-showroom data-initial={rooms[0].id}>
+  <header class="panorama-header">
+    <div>
+      <p class="panorama-label">Hùng MDF 360°</p>
+      <h2 id="panorama-title" data-room-title>{rooms[0].title}</h2>
+    </div>
+    <button type="button" class="button outline" data-close-panorama autofocus>Đóng <span aria-hidden="true">×</span></button>
+  </header>
+  <nav class="panorama-rooms" aria-label="Chọn không gian">
+    {rooms.map((room) => <button type="button" data-select-room={room.id} aria-pressed="false">
+      {room.room || room.title}
+    </button>)}
+  </nav>
+  <div class="panorama-layout">
+    <div class="panorama-stage" data-panorama-stage tabindex="0" aria-label="Kéo hoặc dùng phím mũi tên để nhìn quanh phòng">
+      <canvas aria-hidden="true"></canvas>
+      <img class="panorama-fallback" data-room-fallback alt="" hidden />
+      <div data-room-markers></div>
+      <p class="panorama-status" data-panorama-status role="status"></p>
+    </div>
+    <details class="panorama-guide" data-panorama-guide>
+      <summary class="panorama-guide-toggle">
+        <span class="panorama-guide-heading">
+          <span>Vật liệu theo vị trí</span>
+          <strong data-panorama-point-name></strong>
+        </span>
+      </summary>
+      <div class="panorama-guide-content">
+      {rooms.map((room) => {
+        const points = room.panorama.points.filter(({ section }) => room.materialUses[section - 1]);
+        return <section class="panorama-room-guide" data-room-guide={room.id} data-title={room.title}
+          data-src={asset(room.panorama.src)} data-heading={room.panorama.heading} data-fallback={room.image && asset(room.image)}
+          data-alt={room.imageAlt || room.title} hidden>
+          <template>
+            {points.map(({ section, position }) => <button type="button" class="space-point" data-panorama-point={section}
+              data-yaw={position[0]} data-pitch={position[1]} aria-label={room.materialUses[section - 1].area}
+              aria-pressed="false" hidden>{section}</button>)}
+          </template>
+          <div class="panorama-guide-top">
+            <div class="panorama-indices" role="group" aria-label="Chọn vị trí vật liệu">
+              {points.map(({ section }) => <button type="button" data-select-point={section} aria-pressed="false"
+                aria-label={room.materialUses[section - 1].area}>{section}</button>)}
+            </div>
+          </div>
+          {points.map(({ section }) => {
+            const { area, description, categories: uses } = room.materialUses[section - 1];
+            return <article data-point-description={section} hidden>
+              <h3>{area}</h3>
+              <p>{description}</p>
+              <ul class="space-material-links">
+                {uses.filter((id) => categories.has(id)).map((id) => <li>
+                  <a href={queryUrl('', 'vat-lieu', id) + '#vat-lieu'}>{categories.get(id)} <span aria-hidden="true">↗</span></a>
+                </li>)}
+              </ul>
+            </article>;
+          })}
+          <a class="panorama-detail-link" href={path('cong-trinh/' + room.id + '/')}>Xem phối cảnh và hướng dẫn <span aria-hidden="true">↗</span></a>
+        </section>;
+      })}
+      </div>
+    </details>
+  </div>
+  <footer class="panorama-controls">
+    <p>Kéo để nhìn quanh · Chọn điểm đánh dấu để xem vật liệu</p>
+    <div class="panorama-actions" data-panorama-controls role="group" aria-label="Điều khiển góc nhìn" hidden>
+      <button type="button" data-look="left" aria-label="Nhìn trái">←</button>
+      <button type="button" data-look="right" aria-label="Nhìn phải">→</button>
+      <button type="button" data-look="out" aria-label="Thu nhỏ">−</button>
+      <button type="button" data-look="in" aria-label="Phóng to">+</button>
+      <button type="button" data-look="reset">Góc ban đầu</button>
+    </div>
+  </footer>
+</dialog>}
+
+<script>
+  import type { bindPanorama } from '../lib/panorama';
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-showroom]');
+  const stage = dialog?.querySelector<HTMLElement>('[data-panorama-stage]');
+  const status = dialog?.querySelector<HTMLElement>('[data-panorama-status]');
+  const canvas = stage?.querySelector('canvas');
+  const controls = dialog?.querySelector<HTMLElement>('[data-panorama-controls]');
+  const title = dialog?.querySelector<HTMLElement>('[data-room-title]');
+  const markers = stage?.querySelector<HTMLElement>('[data-room-markers]');
+  const fallback = stage?.querySelector<HTMLImageElement>('[data-room-fallback]');
+  const guide = dialog?.querySelector<HTMLDetailsElement>('[data-panorama-guide]');
+  const pointName = guide?.querySelector<HTMLElement>('[data-panorama-point-name]');
+
+  if (dialog && stage && status && canvas && controls && title && markers && fallback && guide && pointName &&
+      typeof dialog.showModal === 'function') {
+    const rooms = [...dialog.querySelectorAll<HTMLElement>('[data-room-guide]')];
+    const roomButtons = [...dialog.querySelectorAll<HTMLButtonElement>('[data-select-room]')];
+    let activeRoom: HTMLElement | undefined;
+    let activePoint: number | undefined;
+    let trigger: HTMLElement | undefined;
+    let controller: AbortController | undefined;
+    let renderer: ReturnType<typeof bindPanorama> | undefined;
+
+    function selectPoint(point: number, center = false) {
+      if (center) renderer?.focus(point);
+      if (!activeRoom || activePoint === point) return;
+      activePoint = point;
+      activeRoom.querySelectorAll<HTMLElement>('[data-point-description]').forEach((item) => {
+        item.hidden = Number(item.dataset.pointDescription) !== point;
+        if (!item.hidden) pointName!.textContent = point + ' · ' + (item.querySelector('h3')?.textContent ?? '');
+      });
+      dialog?.querySelectorAll<HTMLElement>('[data-panorama-point], [data-room-guide]:not([hidden]) [data-select-point]').forEach((item) => {
+        item.setAttribute('aria-pressed', String(Number(item.dataset.panoramaPoint ?? item.dataset.selectPoint) === point));
+      });
+    }
+
+    const showFallback = () => {
+      stage.removeAttribute('data-ready');
+      controls.hidden = true;
+      fallback.hidden = !activeRoom?.dataset.fallback;
+      status.textContent = 'Xem phối cảnh tĩnh và gợi ý vật liệu.';
+    };
+
+    async function openRoom(id: string) {
+      const room = rooms.find((item) => item.dataset.roomGuide === id);
+      if (!room || (dialog!.open && room === activeRoom)) return;
+      controller?.abort();
+      const { signal } = (controller = new AbortController());
+      activeRoom = room;
+      activePoint = undefined;
+      rooms.forEach((item) => { item.hidden = room !== item; });
+      roomButtons.forEach((item) => item.setAttribute('aria-pressed', String(item.dataset.selectRoom === id)));
+      title!.textContent = room.dataset.title ?? '';
+      markers!.replaceChildren(room.querySelector('template')!.content.cloneNode(true));
+      const first = room.querySelector<HTMLElement>('[data-select-point]');
+      pointName!.textContent = '';
+      guide!.hidden = !first;
+      if (first) selectPoint(Number(first.dataset.selectPoint));
+      fallback!.hidden = true;
+      if (room.dataset.fallback) fallback!.src = room.dataset.fallback;
+      fallback!.alt = room.dataset.alt ?? '';
+      stage!.removeAttribute('data-ready');
+      controls!.hidden = true;
+      status!.textContent = 'Đang tải phối cảnh…';
+      if (!dialog!.open) {
+        guide!.open = false;
+        dialog!.showModal();
+      }
+      try {
+        if (!renderer) {
+          const { bindPanorama } = await import('../lib/panorama');
+          if (signal.aborted) return;
+          renderer ??= bindPanorama(stage!, canvas!, (point) => selectPoint(point));
+        }
+        await renderer.load(room.dataset.src ?? '', Number(room.dataset.heading), signal);
+        if (signal.aborted) return;
+        stage!.setAttribute('data-ready', '');
+        status!.textContent = '';
+        controls!.hidden = false;
+      } catch {
+        if (!signal.aborted) showFallback();
+      }
+    }
+
+    const fromHash = () => {
+      const match = location.hash.match(/^#nhin-quanh(?:\/([\w-]+))?$/);
+      if (match) {
+        const requested = match[1];
+        const id = rooms.some((room) => room.dataset.roomGuide === requested) ? requested : dialog.dataset.initial;
+        if (id) void openRoom(id);
+      } else if (dialog.open) {
+        dialog.close();
+      }
+    };
+    const setRoom = (id: string, replace = false) => {
+      const hash = '#nhin-quanh/' + id;
+      if (replace) history.replaceState(history.state, '', hash);
+      else if (location.hash !== hash) history.pushState(history.state, '', hash);
+      void openRoom(id);
+    };
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element) || event.defaultPrevented || event.button ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest<HTMLElement>('[data-open-panorama]');
+      if (!link?.dataset.openPanorama) return;
+      event.preventDefault();
+      trigger = link;
+      setRoom(link.dataset.openPanorama);
+    });
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+    canvas.addEventListener('webglcontextlost', showFallback);
+
+    dialog.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.hasAttribute('data-close-panorama')) dialog.close();
+      if (button.dataset.selectRoom) setRoom(button.dataset.selectRoom, true);
+      if (button.dataset.panoramaPoint) {
+        selectPoint(Number(button.dataset.panoramaPoint));
+        guide.open = true;
+      }
+      if (button.dataset.selectPoint) selectPoint(Number(button.dataset.selectPoint), true);
+      switch (button.dataset.look) {
+        case 'reset': renderer?.reset(); break;
+        case 'left': renderer?.look(-.25); break;
+        case 'right': renderer?.look(.25); break;
+        case 'out': renderer?.look(0, 0, 1.18); break;
+        case 'in': renderer?.look(0, 0, .85); break;
+      }
+    });
+    dialog.addEventListener('close', () => {
+      controller?.abort();
+      if (/^#nhin-quanh(?:\/|$)/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search);
+      (trigger ?? document.querySelector<HTMLElement>('[data-open-panorama]'))?.focus({ preventScroll: true });
+      trigger = undefined;
+    });
+  }
+</script>
