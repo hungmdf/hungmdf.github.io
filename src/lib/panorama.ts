@@ -8,6 +8,7 @@ const fragment = `
 precision highp float;
 uniform sampler2D panorama;
 uniform vec2 resolution;
+uniform vec2 texel;
 uniform vec2 angles;
 uniform float lens;
 const float PI = 3.14159265359;
@@ -20,7 +21,15 @@ void main() {
   float y = angles.x;
   vec3 ray = vec3(pitched.x * cos(y) + pitched.z * sin(y), pitched.y, pitched.z * cos(y) - pitched.x * sin(y));
   vec2 map = vec2(fract(atan(ray.x, ray.z) / (2.0 * PI) + 0.5), 0.5 - asin(clamp(ray.y, -1.0, 1.0)) / PI);
-  gl_FragColor = texture2D(panorama, map);
+  vec3 center = texture2D(panorama, map).rgb;
+  vec3 nearby = (
+    texture2D(panorama, vec2(fract(map.x + texel.x), map.y)).rgb +
+    texture2D(panorama, vec2(fract(map.x - texel.x), map.y)).rgb +
+    texture2D(panorama, map + vec2(0.0, texel.y)).rgb +
+    texture2D(panorama, map - vec2(0.0, texel.y)).rgb
+  ) * .25;
+  vec3 detail = clamp(center - nearby, vec3(-.075), vec3(.075));
+  gl_FragColor = vec4(clamp(center + .9 * detail, 0.0, 1.0), 1.0);
 }
 `;
 
@@ -62,6 +71,7 @@ export function bindPanorama(stage: HTMLElement, canvas: HTMLCanvasElement, onPo
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
   const resolution = gl.getUniformLocation(program, 'resolution');
+  const texel = gl.getUniformLocation(program, 'texel');
   const angles = gl.getUniformLocation(program, 'angles');
   const lens = gl.getUniformLocation(program, 'lens');
   let markers: { node: HTMLElement; point: number; yaw: number; pitch: number }[] = [];
@@ -78,7 +88,7 @@ export function bindPanorama(stage: HTMLElement, canvas: HTMLCanvasElement, onPo
     pending = 0;
     const { clientWidth: width, clientHeight: height } = stage;
     if (!ready || !width || !height) return;
-    const ratio = Math.min(devicePixelRatio || 1, 1.5);
+    const ratio = Math.min(devicePixelRatio || 1, 2, 2560 / Math.max(width, height));
     const pixelWidth = Math.round(width * ratio);
     const pixelHeight = Math.round(height * ratio);
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -116,7 +126,8 @@ export function bindPanorama(stage: HTMLElement, canvas: HTMLCanvasElement, onPo
   function move(x = 0, y = 0, zoom = 1) {
     yaw = (yaw + x) % turn;
     pitch = clamp(pitch + y, -1.35, 1.35);
-    fov = clamp(fov * zoom, .52, 1.58);
+    // Stop before a close-up magnifies the source panorama beyond usable detail.
+    fov = clamp(fov * zoom, .9, 1.58);
     update();
     window.clearTimeout(settled);
     if (x || y) settled = window.setTimeout(findPoint, 220);
@@ -155,6 +166,7 @@ export function bindPanorama(stage: HTMLElement, canvas: HTMLCanvasElement, onPo
     if (signal.aborted) return;
     if (Math.abs(bitmap.naturalWidth / bitmap.naturalHeight - 2) > .025) throw new Error('Invalid panorama ratio');
     gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGBA, gl!.RGBA, gl!.UNSIGNED_BYTE, bitmap);
+    gl!.uniform2f(texel, 1 / bitmap.naturalWidth, 1 / bitmap.naturalHeight);
     if (gl!.getError() !== gl!.NO_ERROR) throw new Error('Panorama texture unavailable');
     markers = [...stage.querySelectorAll<HTMLElement>('[data-panorama-point]')].map((node) => ({
       node, point: Number(node.dataset.panoramaPoint),

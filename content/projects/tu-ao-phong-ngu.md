@@ -7,7 +7,7 @@ imageAlt: Phòng ngủ minh họa có tủ áo kịch trần màu be xám, hộc
 order: 3
 room: Phòng ngủ
 panorama:
-  src: /images/ung-dung/tu-ao-phong-ngu-360.webp
+  src: /images/ung-dung/tu-ao-phong-ngu-360-hd.webp
   heading: 49
   points:
     - section: 1

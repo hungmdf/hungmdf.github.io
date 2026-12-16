@@ -38,7 +38,7 @@ const productCategories = new Set(products.flatMap(({ data }) => data.category ?
   <Hero hasMaterials={guideCategories.length > 0} />
   {guideCategories.length > 0 && <section class="home-light-band" id="vat-lieu"><div class="wrap section material-section">
     <div class="section-head">
-      <div><p class="eyebrow" data-type-reveal><span></span> DANH MỤC SẢN PHẨM</p><h2 data-type-reveal="65">Chạm vào <em>chất liệu.</em></h2></div>
+      <div><p class="eyebrow" data-type-reveal><span></span> Danh mục sản phẩm</p><h2 data-type-reveal="65">Chạm vào <em>chất liệu.</em></h2></div>
       {products.length > 0 && <a class="text-link" href={path('san-pham/')}>Toàn bộ sản phẩm <span aria-hidden="true">↗</span></a>}
     </div>
     <MaterialExplorer categories={guideCategories} projects={projects} productCategories={productCategories} />
@@ -46,7 +46,7 @@ const productCategories = new Set(products.flatMap(({ data }) => data.category ?
   </div></section>}
   <section class="catalogue"><div class="wrap section catalogue-grid">
     <div class="catalogue-intro">
-      <div><p class="eyebrow" data-type-reveal><span></span> THƯ VIỆN TÀI LIỆU</p><h2 data-type-reveal="65">Catalogue <em>Online</em></h2></div>
+      <div><p class="eyebrow" data-type-reveal><span></span> Thư viện tài liệu</p><h2 data-type-reveal="65">Catalogue <em>Online</em></h2></div>
       <div class="catalogue-copy">
         <p data-type-reveal="125">Tra cứu bề mặt, bộ sưu tập và thông tin vật liệu theo từng nhà cung cấp.</p>
         <a class="button catalogue-button" href={path('catalogue/')}>Mở thư viện <span aria-hidden="true">↗</span></a>
@@ -63,7 +63,7 @@ const productCategories = new Set(products.flatMap(({ data }) => data.category ?
   {projects.length > 0 && <section class="home-light-band" id="ung-dung"><div class="wrap section spaces">
     <div class="section-head">
       <div>
-        <p class="eyebrow" data-type-reveal><span></span> ỨNG DỤNG NỘI THẤT</p>
+        <p class="eyebrow" data-type-reveal><span></span> Ứng dụng nội thất</p>
         <h2 data-type-reveal="65">Vật liệu đi vào <em>không gian.</em></h2>
       </div>
       <a class="text-link" href={path('cong-trinh/')}>Xem tất cả ứng dụng <span aria-hidden="true">↗</span></a>

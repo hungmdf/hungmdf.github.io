@@ -7,7 +7,7 @@ imageAlt: Phòng khách minh họa có tủ và vách nan vân sồi sáng cạn
 order: 1
 room: Phòng khách
 panorama:
-  src: /images/ung-dung/phong-khach-soi-360.webp
+  src: /images/ung-dung/phong-khach-soi-360-hd.webp
   heading: 50
   points:
     - section: 1

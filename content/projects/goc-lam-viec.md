@@ -7,7 +7,7 @@ imageAlt: Góc làm việc minh họa cạnh cửa sổ, có mặt bàn vân s�
 order: 4
 room: Góc làm việc
 panorama:
-  src: /images/ung-dung/goc-lam-viec-360.webp
+  src: /images/ung-dung/goc-lam-viec-360-hd.webp
   heading: 54
   points:
     - section: 1

@@ -26,7 +26,7 @@ const organization = Astro.site ? JSON.stringify({
   ...(site.email ? { email: site.email } : {}),
   ...(site.address ? { address: { '@type': 'PostalAddress', streetAddress: site.address } } : {}),
 }).replace(/</g, '\\u003c') : undefined;
-const primary = /^#[a-f0-9]{6}$/i.test(site.primaryColor) ? site.primaryColor : '#006752';
+const primary = /^#[a-f0-9]{6}$/i.test(site.primaryColor) ? site.primaryColor : '#79570e';
 const [products, news] = await Promise.all([published('products'), published('news')]);
 const menu = [
   products.length ? ['san-pham/', 'Sản phẩm'] : ['#vat-lieu', 'Vật liệu'],
@@ -121,7 +121,6 @@ const menuPaths = menu.map(({ href }) => href);
   <div class="utility">
     <div class="wrap utility-inner">
       <span>Cung cấp ván gỗ công nghiệp &amp; Nội thất</span>
-      {site.phone ? <a href={'tel:' + contactPhone(site.phone)}>Hotline {site.phone}</a> : <a href={path('lien-he/')}>Thông tin liên hệ <span aria-hidden="true">↗</span></a>}
     </div>
   </div>
   <header class="header">
@@ -155,6 +154,7 @@ const menuPaths = menu.map(({ href }) => href);
     <div class="wrap footer-inner">
       <div><Brand /><p>Cung cấp ván gỗ công nghiệp &amp; Nội thất</p></div>
       <div><a class="text-link" href={path('lien-he/')}>Thông tin liên hệ <span aria-hidden="true">↗</span></a>
+      {site.phone && <p>Hotline <a class="text-link" href={'tel:' + contactPhone(site.phone)}>{site.phone}</a></p>}
       {site.address && <p>{site.address}</p>}</div>
       <a class="text-link" href="#top">Về đầu trang <span aria-hidden="true">↑</span></a>
     </div>
