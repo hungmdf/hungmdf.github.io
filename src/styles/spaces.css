@@ -13,7 +13,7 @@
 .space-card img{width:100%;height:100%;transition:transform .7s var(--ease-out)}
 .space-card-copy{padding:clamp(13px,1.8vw,23px)}
 .space-card h3{
-  margin-top:5px;color:var(--title-color);font:500 clamp(21px,calc(2.5vw - 2px),34px)/1.12 var(--sans);
+  margin-top:5px;color:var(--title-color);font:500 var(--type-subheading)/1.12 var(--sans);
   text-wrap:balance;
 }
 .space-card h3 a{display:flex;justify-content:space-between;align-items:start;gap:8px}
@@ -32,7 +32,7 @@
 }
 .space-card-feature .space-image{height:100%;min-height:310px;aspect-ratio:1.7}
 .space-card-feature .space-card-copy{align-self:center;padding:clamp(23px,4vw,58px)}
-.space-card-feature h3{font-size:clamp(33px,calc(3.6vw + 3px),55px);margin-block:9px}
+.space-card-feature h3{font-size:var(--type-heading);margin-block:9px}
 .space-card-feature .space-summary{color:#f1e8da;max-width:35ch;margin-top:12px}
 .space-tour-link{
   position:relative;z-index:1;display:inline-flex;align-items:center;
@@ -153,13 +153,13 @@
   .panorama-controls{padding-block:0 max(5px,env(safe-area-inset-bottom));justify-content:center}
   .panorama-controls p{display:none}
   .panorama-header{gap:6px}
-  .panorama-header h2{font-size:clamp(22px,calc(5.1vw + 3px),30px)}
+  .panorama-header h2{font-size:1.25rem}
 }
 @media(prefers-reduced-motion:no-preference){
   .panorama-guide article:not([hidden]){animation:panorama-note-in .24s ease-out both}
   @keyframes panorama-note-in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 }
-.space-guide h2,.space-article h2{font-size:clamp(39px,calc(4vw + 3px),61px);margin:0 0 14px}
+.space-guide h2,.space-article h2{font-size:var(--type-heading);margin:0 0 14px}
 .space-use{padding:13px 14px 15px;border:1px solid var(--edge);border-radius:9px;margin-bottom:9px;background:#fffefa}
 .space-use:target{background:#f1e7d8;border-color:var(--forest)}
 .space-use:focus-visible{outline-offset:2px}
@@ -181,7 +181,7 @@
   .space-card-feature .space-image{height:auto;min-height:0;aspect-ratio:1.55}
 }
 @media(max-width:560px){
-  .space-card:not(.space-card-feature) h3{font-size:clamp(17px,calc(5vw - 2px),25px)}
+  .space-card:not(.space-card-feature) h3{font-size:1.125rem}
   .space-card:not(.space-card-feature) h3 a span{width:22px;height:22px;font-size:15px}
   .space-point{width:40px;height:40px}
 }

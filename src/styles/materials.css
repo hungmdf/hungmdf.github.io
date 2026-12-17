@@ -46,7 +46,7 @@
 .material-visual figcaption{position:absolute;bottom:12px;left:12px;background:var(--hero-ink);color:var(--chalk);
   padding:5px 9px;font-size:13px;letter-spacing:.03em}
 .material-copy{min-width:0;align-self:center;padding:clamp(18px,3.8vw,56px)}
-.material-copy h3{font-size:clamp(33px,calc(4vw + 3px),55px);text-wrap:balance}
+.material-copy h3{font-size:var(--type-heading);text-wrap:balance}
 .material-intro{color:var(--muted);margin:10px 0 16px;max-width:61ch}
 .material-specs{margin:14px 0}
 .material-specs div{display:grid;grid-template-columns:minmax(108px,.42fr) minmax(0,.58fr);gap:12px;
@@ -103,7 +103,7 @@
 .material-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:4px;border:0}
 .material-groups button,.material-groups button:last-child{
   min-height:54px;padding:10px 13px;border:1px solid transparent;border-radius:8px;
-  font-size:clamp(18px,calc(2.25vw - 2px),29px);
+  font-size:var(--type-subheading);
 }
 .material-groups button[aria-pressed=true]{background:var(--hero-ink);box-shadow:none}
 .material-groups button:not([aria-pressed=true]){border-color:#d7cabc;background:rgb(255 255 255 / .56)}
@@ -143,7 +143,7 @@
 .material-copy-feedback:empty{display:none}
 @media(max-width:760px){
   .material-groups{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr))}
-  .material-groups button,.material-groups button:last-child{min-height:46px;padding:8px;font-size:clamp(16px,calc(4.65vw - 2px),22px)}
+  .material-groups button,.material-groups button:last-child{min-height:46px;padding:8px;font-size:var(--type-copy)}
   .material-sheet{grid-template-columns:minmax(0,1fr)}
   .material-visual{aspect-ratio:1.65}
 }
