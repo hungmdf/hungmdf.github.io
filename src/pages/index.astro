@@ -52,7 +52,8 @@ const productCategories = new Set(products.flatMap(({ data }) => data.category ?
         <a class="button catalogue-button" href={path('catalogue/')}>Mở thư viện <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div>
+    <div class="catalogue-shelf">
+      {catalogues.length > 0 && <p class="catalogue-swipe">Vuốt ngang để xem các hãng <span aria-hidden="true">↔</span></p>}
       {catalogues.length ? <EntryGrid entries={catalogues} section="catalogue" groupBySupplier /> :
         <div class="catalogue-awaiting">
           <img src={asset('/images/categories/laminate.webp')} width="504" height="504" loading="lazy" alt="" />

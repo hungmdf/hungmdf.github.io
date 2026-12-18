@@ -62,9 +62,9 @@
   --forest:#79570e;
   --white:#fff;
   --wood:#c8a675;
-  --ink:#2d2c2a;
-  --deep:#302c27;
-  --muted:#565049;
+  --ink:var(--charcoal-surface);
+  --deep:var(--charcoal-surface);
+  --muted:#585b60;
   --paper:#E6D8C3;
   --line:#D3D3D3;
 
@@ -120,7 +120,7 @@ h1 em{color:var(--forest);font-weight:400}
 .button{display:inline-flex;gap:12px;min-height:44px;align-items:center;justify-content:center;border:1px solid transparent;padding:9px 15px;border-radius:4px;font-weight:700;font-size:var(--type-label)}
 .solid{background:var(--forest);color:var(--white)}
 .solid:hover{background:var(--deep)}
-.outline{border-color:#6f918b;color:var(--deep)}
+.outline{border-color:var(--wood);color:var(--deep)}
 .outline:hover{background:var(--white)}
 .hero-media{position:relative;min-width:0;width:100%}
 .hero-media img{width:100%;height:100%;position:absolute;inset:0;object-position:55% 52%}
@@ -165,7 +165,8 @@ footer{border-top:1px solid var(--line)}
 .mobile-nav summary::-webkit-details-marker{display:none}
 .mobile-nav nav{position:absolute;right:0;top:calc(100% + 5px);min-width:185px;display:grid;gap:0;background:var(--white);border:1px solid var(--line);box-shadow:0 7px 20px #24332f20;padding:8px 15px}
 .mobile-nav nav a{padding:9px 0}
-.brand img{object-fit:contain;width:155px;height:40px}
+.brand img{object-fit:contain;width:clamp(140px,15vw,176px);height:auto}
+.header .brand img{width:clamp(155px,16vw,206px)}
 .category{background:var(--paper)}
 .category span{padding:17px 12px}
 .category:hover{color:var(--forest)}
@@ -195,7 +196,7 @@ footer{border-top:1px solid var(--line)}
 .filters{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-bottom:20px}
 .filters label{display:grid;font-weight:650;font-size:16px;gap:4px}
 .filters label:first-child{flex:1;min-width:min(100%,210px)}
-.filters input,.filters select{min-height:44px;width:100%;font:inherit;border:1px solid #84998f;background:var(--white);color:var(--ink);border-radius:4px;padding:8px 10px}
+.filters input,.filters select{min-height:44px;width:100%;font:inherit;border:1px solid var(--wood);background:var(--white);color:var(--ink);border-radius:4px;padding:8px 10px}
 .results-note{color:var(--muted);margin-bottom:8px}
 .results-note:empty{display:none}
 .detail-grid{display:flex;align-items:flex-start;gap:clamp(18px,4vw,56px)}
@@ -230,7 +231,7 @@ footer{border-top:1px solid var(--line)}
 
 .hero-controls{display:flex;align-items:center;gap:7px;margin-top:36px}
 .hero-controls>span{margin-right:7px;font-size:14px;font-weight:750;letter-spacing:.12em}
-.hero-controls .icon-button{width:35px;height:35px;border-color:#a4beb4}
+.hero-controls .icon-button{width:35px;height:35px;border-color:var(--wood)}
 .hero-controls .icon-button:hover{background:var(--white)}
 .category{overflow:hidden}
 .category img{width:100%;height:auto;aspect-ratio:1.26;transition:transform .22s ease}
@@ -267,7 +268,7 @@ footer{border-top:1px solid var(--line)}
 .pdf-toolbar,.pdf-controls,.pdf-toolbar form,.pdf-search form{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
 .pdf-toolbar{padding:10px;border-bottom:1px solid var(--line);justify-content:space-between}
 .pdf-toolbar button{min-height:40px}
-.pdf-toolbar input,.pdf-search input,.pdf-search select{height:40px;border:1px solid #84998f;border-radius:4px;padding:6px;
+.pdf-toolbar input,.pdf-search input,.pdf-search select{height:40px;border:1px solid var(--wood);border-radius:4px;padding:6px;
   font:inherit;color:var(--ink);background:var(--white)}
 .pdf-toolbar input{width:65px}
 .pdf-go{min-height:40px;border:1px solid var(--line);background:var(--white);border-radius:4px;cursor:pointer}
@@ -275,7 +276,7 @@ footer{border-top:1px solid var(--line)}
 .pdf-search{padding:9px 12px;border-bottom:1px solid var(--line)}
 .pdf-search form{margin-top:7px}
 .pdf-search [role=status]{margin:4px 0}
-.pdf-viewport{overflow:auto;height:min(73vh,810px);padding:10px;background:#dae3dc;overscroll-behavior:contain}
+.pdf-viewport{overflow:auto;height:min(73vh,810px);padding:10px;background:var(--line);overscroll-behavior:contain}
 .pdf-workspace:fullscreen .pdf-viewport{height:calc(100vh - 115px)}
 .pdf-viewport canvas{display:block;margin:0 auto;background:var(--white);box-shadow:0 2px 11px #24332f3d}
 @media(max-width:760px){
