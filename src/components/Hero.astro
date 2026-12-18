@@ -31,6 +31,11 @@ const sizes = '100vw';
         <a class="button solid" href={path(hasMaterials ? '#vat-lieu' : 'san-pham/')}>{hasMaterials ? 'Khám phá vật liệu' : 'Khám phá sản phẩm'} <span aria-hidden="true">↗</span></a>
         <a class="button outline" href={path('catalogue/')}><Icon name="book" /> Catalogue Online</a>
       </div>
+      {slides.length > 1 && <div class="hero-position" aria-hidden="true">
+        <span data-slide-number>01</span>
+        <div class="hero-track">{slides.map((_, i) => <i class:list={{current: i === 0}} />)}</div>
+        <span>{String(slides.length).padStart(2, '0')}</span>
+      </div>}
     </div></div>
     {slides.length > 1 && <span class="hero-status" data-hero-count role="status" aria-live="off">Ảnh 01 / {String(slides.length).padStart(2, '0')}</span>}
   </div>

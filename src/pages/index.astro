@@ -44,16 +44,14 @@ const productCategories = new Set(products.flatMap(({ data }) => data.category ?
     <MaterialExplorer categories={guideCategories} projects={projects} productCategories={productCategories} />
     {homeProducts.length > 0 && <div class="home-products"><h2>{featured.length ? 'Sản phẩm nổi bật' : 'Sản phẩm'}</h2><EntryGrid entries={homeProducts} section="san-pham" /></div>}
   </div></section>}
-  <section class="catalogue"><div class="wrap section catalogue-grid">
+  <section class="catalogue home-catalogue" aria-labelledby="home-catalogue-title"><div class="wrap section catalogue-grid">
     <div class="catalogue-intro">
-      <div><p class="eyebrow" data-type-reveal><span></span> Thư viện tài liệu</p><h2 data-type-reveal="65">Catalogue <em>Online</em></h2></div>
+      <div><p class="eyebrow" data-type-reveal><span></span> Thư viện tài liệu</p><h2 id="home-catalogue-title" data-type-reveal="65">Catalogue <em>Online</em></h2></div>
       <div class="catalogue-copy">
-        <p data-type-reveal="125">Tra cứu bề mặt, bộ sưu tập và thông tin vật liệu theo từng nhà cung cấp.</p>
-        <a class="button catalogue-button" href={path('catalogue/')}>Mở thư viện <span aria-hidden="true">↗</span></a>
+        <a class="button catalogue-button" href={path('catalogue/')}>Xem toàn bộ catalogue <span aria-hidden="true">↗</span></a>
       </div>
     </div>
     <div class="catalogue-shelf">
-      {catalogues.length > 0 && <p class="catalogue-swipe">Vuốt ngang để xem các hãng <span aria-hidden="true">↔</span></p>}
       {catalogues.length ? <EntryGrid entries={catalogues} section="catalogue" groupBySupplier /> :
         <div class="catalogue-awaiting">
           <img src={asset('/images/categories/laminate.webp')} width="504" height="504" loading="lazy" alt="" />

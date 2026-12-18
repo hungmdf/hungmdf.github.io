@@ -46,7 +46,7 @@ export function bindHero(hero: HTMLElement) {
     const next = slides[requested];
     const image = new Image();
     image.alt = next.alt;
-    image.sizes = '100vw';
+    image.sizes = initial.sizes;
     image.decoding = 'async';
     if (next.small && next.smallWidth && next.width) {
       image.srcset = next.small + ' ' + next.smallWidth + 'w, ' + next.image + ' ' + next.width + 'w';
@@ -71,6 +71,9 @@ export function bindHero(hero: HTMLElement) {
     background = previous;
     current = image;
     displayed = requested;
+    const number = hero.querySelector('[data-slide-number]');
+    if (number) number.textContent = String(displayed + 1).padStart(2, '0');
+    hero.querySelectorAll('.hero-track i').forEach((bar, i) => bar.classList.toggle('current', i === displayed));
     heading.textContent = next.title;
     accent.textContent = next.accent;
     copy.textContent = next.text;

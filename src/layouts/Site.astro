@@ -126,7 +126,7 @@ const menuPaths = menu.map(({ href }) => href);
   <header class="header">
     <div class="wrap nav-row">
       <Brand />
-      <nav class="desktop-nav" aria-label="Điều hướng chính" data-nav-track data-nav-press>
+      <nav class="desktop-nav" aria-label="Điều hướng chính" data-nav-track>
         <span class="nav-indicator" aria-hidden="true"></span>
         {menu.map(({ href, label, current }) => <a href={href} aria-current={current}>
           <span class="nav-label"><span class="nav-label-track">
@@ -140,7 +140,7 @@ const menuPaths = menu.map(({ href }) => href);
         <a class="contact-link" href={path('lien-he/')}>Liên hệ <span aria-hidden="true">↗</span></a>
         <details class="mobile-nav">
           <summary class="icon-button" aria-label="Menu"><Icon name="menu" /></summary>
-          <nav aria-label="Điều hướng điện thoại" data-nav-press>
+          <nav aria-label="Điều hướng điện thoại">
             {menu.map(({ href, label, current }, index) =>
               <a href={href} aria-current={current} style={`--menu-step:${index}`}>{label}</a>)}
             <a href={path('lien-he/')} style={`--menu-step:${menu.length}`}>Liên hệ</a>
@@ -166,12 +166,11 @@ const menuPaths = menu.map(({ href }) => href);
 </html>
 <script>
   import '../lib/button-sound';
-  import { bindNavIndicator, bindNavPress } from '../lib/navigation';
+  import { bindNavIndicator } from '../lib/navigation';
   import { startReveals } from '../lib/reveal';
 
   const desktopNav = document.querySelector<HTMLElement>('[data-nav-track]');
   if (desktopNav) bindNavIndicator(desktopNav);
-  document.querySelectorAll<HTMLElement>('[data-nav-press]').forEach(bindNavPress);
   startReveals();
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
   menu?.addEventListener('click', (event) => {
