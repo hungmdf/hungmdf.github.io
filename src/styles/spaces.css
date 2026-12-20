@@ -38,10 +38,8 @@
   position:relative;z-index:1;display:inline-flex;align-items:center;
   min-height:44px;margin-top:clamp(15px,2vw,24px);padding:7px 16px;
   border:1px solid var(--turquoise);border-radius:6px;
-  background:var(--turquoise) var(--gradient-gold);color:var(--charcoal-surface);
   font:650 17px/1.2 var(--sans);font-variant-numeric:lining-nums;white-space:nowrap;
 }
-.space-tour-link:is(:hover,:focus-visible){background:var(--pale);color:var(--charcoal-surface);text-decoration:none}
 .space-tour-link:focus-visible{outline:2px solid var(--pale);outline-offset:4px}
 @media(prefers-reduced-motion:no-preference){
   .space-card h3 a span{transition:transform .4s var(--ease-out)}

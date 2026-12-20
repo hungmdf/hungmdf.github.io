@@ -95,8 +95,8 @@ const guideCategories = entry.collection === 'projects'
           </div>
           <figcaption class="space-photo-caption">
             <span>{entry.data.materialUses.some(({ point }) => point) ? 'Phối cảnh minh họa · Chọn số trên ảnh để xem gợi ý vật liệu.' : 'Phối cảnh minh họa'}</span>
-            {entry.data.panorama && <a class="space-tour-link" href={path('cong-trinh/#nhin-quanh/' + entry.id)}>
-              Hùng MDF 360°
+            {entry.data.panorama && <a class="button space-tour-link" href={path('cong-trinh/#nhin-quanh/' + entry.id)}>
+              Hùng MDF 360° <span aria-hidden="true">↗</span>
             </a>}
           </figcaption>
         </figure>}

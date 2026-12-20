@@ -57,6 +57,7 @@ const productCategories = new Set(products.flatMap(({ data }) => data.category ?
           <img src={asset('/images/categories/laminate.webp')} width="504" height="504" loading="lazy" alt="" />
           <div><Icon name="book" /><p>Thư viện catalogue đang được cập nhật.</p></div>
         </div>}
+      {catalogues.length > 0 && <input class="catalogue-scrollbar" type="range" min="0" max="1000" value="0" disabled aria-label="Cuộn ngang kệ catalogue" />}
     </div>
   </div></section>
   {projects.length > 0 && <section class="home-light-band" id="ung-dung"><div class="wrap section spaces">
@@ -71,3 +72,25 @@ const productCategories = new Set(products.flatMap(({ data }) => data.category ?
   </div></section>}
   {news.length > 0 && <section class="wrap section" data-reveal><h2>Tin tức</h2><EntryGrid entries={news.slice(0, 3)} section="tin-tuc" /></section>}
 </Site>
+
+<script>
+  const shelf = document.querySelector('.home-catalogue .catalogue-shelf');
+  const grid = shelf?.querySelector<HTMLElement>('.catalogue-suppliers');
+  const scrollbar = shelf?.querySelector<HTMLInputElement>('.catalogue-scrollbar');
+
+  if (shelf && grid && scrollbar) {
+    const scrollDistance = () => grid.scrollWidth - grid.clientWidth;
+    const updateScrollbar = () => {
+      const distance = scrollDistance();
+      scrollbar.disabled = distance <= 0;
+      scrollbar.valueAsNumber = distance > 0 ? Math.round(grid.scrollLeft / distance * 1000) : 0;
+    };
+    scrollbar.addEventListener('input', () => {
+      grid.scrollLeft = scrollbar.valueAsNumber / 1000 * scrollDistance();
+    });
+    grid.addEventListener('scroll', updateScrollbar, { passive: true });
+    new ResizeObserver(updateScrollbar).observe(grid);
+    shelf.setAttribute('data-scrollbar-ready', '');
+    updateScrollbar();
+  }
+</script>

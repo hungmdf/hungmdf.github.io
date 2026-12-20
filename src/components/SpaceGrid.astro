@@ -23,9 +23,9 @@ const firstRoom = entries.find(({ data }) => data.panorama);
         {data.room && <p class="space-room">{data.room}</p>}
         <h3><a href={path('cong-trinh/' + id + '/')}>{data.title} <span aria-hidden="true">↗</span></a></h3>
         {index === 0 && data.summary && <p class="space-summary">{data.summary}</p>}
-        {index === 0 && firstRoom && <a class="space-tour-link" href={path('cong-trinh/#nhin-quanh/' + firstRoom.id)}
+        {index === 0 && firstRoom && <a class="button space-tour-link" href={path('cong-trinh/#nhin-quanh/' + firstRoom.id)}
           data-open-panorama={showroom ? firstRoom.id : undefined} aria-haspopup={showroom ? 'dialog' : undefined}>
-          Hùng MDF 360°
+          Hùng MDF 360° <span aria-hidden="true">↗</span>
         </a>}
       </div>
     </article>
