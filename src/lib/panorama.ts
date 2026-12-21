@@ -2,6 +2,8 @@ type Point = { x: number; y: number };
 const turn = Math.PI * 2;
 const defaultPitch = -.12;
 const defaultFov = 1.32;
+const maxCanvasSide = 3840;
+const maxCanvasPixels = 3840 * 2160;
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
 const fragment = `
@@ -36,6 +38,8 @@ void main() {
 export function bindPanorama(stage: HTMLElement, canvas: HTMLCanvasElement, onPoint: (point: number) => void) {
   const gl = canvas.getContext('webgl', { alpha: false, depth: false, antialias: false });
   if (!gl) throw new Error('WebGL unavailable');
+  const maxViewportSide = Math.min(maxCanvasSide, gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
+  const maxTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
 
   function compile(type: number, source: string) {
     const shader = gl!.createShader(type);
@@ -88,7 +92,11 @@ export function bindPanorama(stage: HTMLElement, canvas: HTMLCanvasElement, onPo
     pending = 0;
     const { clientWidth: width, clientHeight: height } = stage;
     if (!ready || !width || !height) return;
-    const ratio = Math.min(devicePixelRatio || 1, 2, 2560 / Math.max(width, height));
+    const ratio = Math.min(
+      devicePixelRatio || 1,
+      maxViewportSide / Math.max(width, height),
+      Math.sqrt(maxCanvasPixels / (width * height)),
+    );
     const pixelWidth = Math.round(width * ratio);
     const pixelHeight = Math.round(height * ratio);
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -161,7 +169,8 @@ export function bindPanorama(stage: HTMLElement, canvas: HTMLCanvasElement, onPo
     ready = false;
     reset();
     const bitmap = new Image();
-    bitmap.src = src;
+    const compact = src.replace(/-decor-8192\.webp$/, '-decor-4096.webp');
+    bitmap.src = maxTextureSize < 8192 ? compact : src;
     await bitmap.decode();
     if (signal.aborted) return;
     if (Math.abs(bitmap.naturalWidth / bitmap.naturalHeight - 2) > .025) throw new Error('Invalid panorama ratio');

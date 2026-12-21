@@ -7,7 +7,7 @@ imageAlt: Bếp chữ L minh họa có tủ dưới vân sồi, tủ trên màu 
 order: 2
 room: Phòng bếp
 panorama:
-  src: /images/ung-dung/bep-can-ho-360-hd.webp
+  src: /images/ung-dung/bep-can-ho-decor-8192.webp
   heading: 62
   points:
     - section: 1

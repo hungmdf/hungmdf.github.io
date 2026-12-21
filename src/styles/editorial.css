@@ -454,12 +454,12 @@ h2{font-size:var(--type-heading);text-wrap:balance}
 }
 @supports (animation-timeline: --interior-photo) and (animation-range: cover) {
   @media (prefers-reduced-motion:no-preference){
-    :is(.space-image,.about-photo){
+    .about-photo{
       position:relative;
       overflow:clip;
       view-timeline-name:--interior-photo;
     }
-    :is(.space-image,.about-photo) img{
+    .about-photo img{
       position:absolute;
       inset:-4% 0 auto;
       width:100%;
