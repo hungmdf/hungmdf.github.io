@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import '../styles/editorial-font.css';
 import '../styles/editorial.css';
+import '../styles/refinement.css';
 import buttonSound from '../assets/button-tick.wav?inline';
 import site from '../../content/site.json';
 import Brand from '../components/Brand.astro';
@@ -34,7 +35,7 @@ const menu = [
   ['cong-trinh/', 'Ứng dụng'], ...(news.length ? [['tin-tuc/', 'Tin tức']] : []), ['gioi-thieu/', 'Giới thiệu'],
 ].map(([route, label]) => {
   const href = path(route);
-  return { href, label, current: Astro.url.pathname.startsWith(href) ? 'page' as const : undefined };
+  return { href, label, current: !href.includes('#') && Astro.url.pathname.startsWith(href) ? 'page' as const : undefined };
 });
 const searchPage = products.length ? ['san-pham/#tim-kiem', 'Tìm sản phẩm'] : ['#tim-vat-lieu', 'Tìm vật liệu'];
 const menuPaths = menu.map(({ href }) => href);
@@ -46,6 +47,7 @@ const menuPaths = menu.map(({ href }) => href);
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{pageTitle}</title>
   <meta name="description" content={description} />
+  <meta name="theme-color" content="#303337" />
   {noindex && <meta name="robots" content="noindex" />}
   {canonical && <link rel="canonical" href={canonical} />}
   <meta property="og:title" content={pageTitle} />
@@ -65,15 +67,15 @@ const menuPaths = menu.map(({ href }) => href);
       ::view-transition-group(page-content) { animation: none; }
       ::view-transition-new(root), ::view-transition-new(site-header) { animation: none; }
       ::view-transition-old(root), ::view-transition-old(site-header) { display: none; }
-      ::view-transition-old(page-content) { animation: 190ms ease-out both page-away; }
-      ::view-transition-new(page-content) { animation: 420ms cubic-bezier(.22,1,.36,1) both page-arrive; }
+      ::view-transition-old(page-content) { animation: 130ms ease-out both page-away; }
+      ::view-transition-new(page-content) { animation: 260ms cubic-bezier(.22,1,.36,1) both page-arrive; }
       :root:active-view-transition-type(nav-forward) { --nav-direction: 1; }
       :root:active-view-transition-type(nav-backward) { --nav-direction: -1; }
       :root:active-view-transition-type(nav-forward,nav-backward)::view-transition-old(page-content) {
-        animation: 290ms cubic-bezier(.4,0,.7,1) both nav-page-away;
+        animation: 150ms cubic-bezier(.4,0,.7,1) both nav-page-away;
       }
       :root:active-view-transition-type(nav-forward,nav-backward)::view-transition-new(page-content) {
-        animation: 530ms cubic-bezier(.22,1,.36,1) both nav-page-arrive;
+        animation: 280ms cubic-bezier(.22,1,.36,1) both nav-page-arrive;
       }
       @keyframes page-away { to { opacity: 0; transform: translateY(-9px); } }
       @keyframes page-arrive {
@@ -85,8 +87,8 @@ const menuPaths = menu.map(({ href }) => href);
       }
       @keyframes nav-page-arrive {
         from {
-          opacity: .15;
-          transform: translateX(calc(var(--nav-direction) * clamp(36px,7vw,110px))) scale(.986);
+          opacity: .72;
+          transform: translateX(calc(var(--nav-direction) * clamp(12px,2vw,28px))) scale(.986);
         }
         to { opacity: 1; transform: none; }
       }
@@ -110,19 +112,7 @@ const menuPaths = menu.map(({ href }) => href);
   </script>
 </head>
 <body id="top" style={`--forest:${primary}`}>
-  <svg width="0" height="0" aria-hidden="true" focusable="false" class="image-filter-definitions">
-    <defs>
-      <filter id="catalogue-cover-sharpness" color-interpolation-filters="sRGB">
-        <feConvolveMatrix order="3" kernelMatrix="0 -.12 0 -.12 1.48 -.12 0 -.12 0" edgeMode="duplicate" preserveAlpha="true" />
-      </filter>
-    </defs>
-  </svg>
   <a class="skip" href="#main">Đến nội dung</a>
-  <div class="utility">
-    <div class="wrap utility-inner">
-      <span>Cung cấp ván gỗ công nghiệp &amp; Nội thất</span>
-    </div>
-  </div>
   <header class="header">
     <div class="wrap nav-row">
       <Brand />
@@ -149,10 +139,15 @@ const menuPaths = menu.map(({ href }) => href);
       </div>
     </div>
   </header>
-  <main id="main"><slot /></main>
+  <main id="main" tabindex="-1"><slot /></main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div><Brand /><p>Cung cấp ván gỗ công nghiệp &amp; Nội thất</p></div>
+      <nav class="footer-nav" aria-label="Khám phá website">
+        <a href={path('#tim-vat-lieu')}>Tìm vật liệu</a>
+        <a href={path('catalogue/')}>Catalogue Online</a>
+        <a href={path('cong-trinh/')}>Ứng dụng nội thất</a>
+      </nav>
       <div><a class="text-link" href={path('lien-he/')}>Thông tin liên hệ <span aria-hidden="true">↗</span></a>
       {site.phone && <p>Hotline <a class="text-link" href={'tel:' + contactPhone(site.phone)}>{site.phone}</a></p>}
       {site.address && <p>{site.address}</p>}</div>

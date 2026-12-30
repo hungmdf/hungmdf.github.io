@@ -1,0 +1,60 @@
+/* Shared finishing rules for the Hùng MDF palette and typography. */
+:root {
+  --type-copy: clamp(1rem, .96rem + .18vw, 1.0625rem);
+  --type-heading: clamp(2rem, 1.45rem + 2.1vw, 3.75rem);
+  --surface-warm: color-mix(in srgb, var(--paper) 28%, var(--canvas));
+  --rule-warm: color-mix(in srgb, var(--wood) 39%, var(--canvas));
+}
+
+::selection { background: var(--pale); color: var(--ink); }
+html { accent-color: var(--forest); }
+:where(input, textarea) { caret-color: var(--forest); }
+#main:focus { outline: none; }
+.header { background: var(--charcoal-surface); border-color: rgb(255 255 255 / .15); }
+.header .nav-row { min-height: clamp(64px, 6vw, 84px); }
+.header .desktop-nav a { min-height: 44px; display: grid; align-items: center; }
+.header .icon-button { width: 44px; height: 44px; }
+
+.hero .hero-content h1 { line-height: 1.04; }
+.hero .hero-content > p[data-hero-text] { max-width: 44ch; }
+.hero .hero-content > .eyebrow { font-size: clamp(1.05rem, .86rem + .58vw, 1.65rem); }
+.hero .hero-media::after {
+  background: linear-gradient(90deg, rgb(33 28 23 / .81), rgb(33 28 23 / .67) 34%, rgb(33 28 23 / .25) 64%, transparent 90%);
+}
+.partner-strip { border-block: 1px solid var(--rule-warm); background: var(--canvas); }
+
+.section-summary { max-width: 60ch; color: var(--muted); margin-top: .7rem; }
+.home-catalogue .catalogue-intro { background: transparent; border: 0; padding-inline: 0; }
+.home-catalogue .catalogue-shelf { border: 1px solid var(--rule-warm); }
+.material-search-field input { min-inline-size: 0; }
+.material-search-field:focus-within { outline: 2px solid var(--forest); outline-offset: 2px; }
+.sub-hero:not(.sub-hero-dark) { background: var(--surface-warm); border-color: var(--rule-warm); }
+.sub-hero h1 { text-wrap: balance; }
+.sub-hero .heading-main p { max-width: 62ch; }
+.site-footer { background: var(--charcoal-surface); }
+.footer-inner { align-items: start; }
+.footer-nav { display: grid; gap: .4rem; }
+.footer-nav a { white-space: normal; color: var(--paper); font-weight: 500; }
+.footer-nav a:hover { color: var(--pale); text-decoration: underline; text-underline-offset: .24em; }
+
+.contact-channels a { color: var(--forest); text-decoration: underline; text-underline-offset: .2em; }
+
+@media (max-width: 760px) {
+  .hero .hero-media::after { background: linear-gradient(0deg, rgb(33 28 23 / .92), rgb(33 28 23 / .76) 45%, rgb(33 28 23 / .18) 83%, transparent); }
+  .hero .hero-content h1 { font-size: clamp(2.22rem, 9.6vw, 3.7rem); }
+  .hero .hero-content > p[data-hero-text] { max-width: 42ch; }
+}
+
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .heading-banner img {
+      animation: heading-parallax linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes heading-parallax {
+      from { translate: 0 0; scale: 1.035; }
+      to { translate: 0 2%; scale: 1.035; }
+    }
+  }
+}
