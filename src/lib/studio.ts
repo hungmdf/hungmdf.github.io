@@ -173,6 +173,21 @@ function search() {
         Number(normalize(a.title).includes(normalize(q))),
     );
   const palette = index.find(item => item.title === 'Bảng màu Tuấn Anh');
+  const compact = normalize(q).replace(/[\s-]/g, '');
+  const isKes = /^s[69]/.test(compact) || /^\d{5}/.test(compact);
+  const isAnCuong = /^(mfc)?ms/.test(compact);
+  const brand = isAnCuong ? 'An Cường' : isKes ? 'KES' : 'Ba Thanh';
+  const supplier = index.find(item => item.title === 'Bảng màu '+brand);
+  const prefix = /^\d{5}/.test(compact) ? 's6'+compact : compact.replace(/^mfcms/,'ms');
+  if (supplier && (isKes || isAnCuong || prefix.startsWith('bt')) && prefix.length > 2) {
+    const codes = (isAnCuong ? dialog.dataset.anCuong : isKes ? dialog.dataset.kes : dialog.dataset.baThanh)?.split('|') ?? [];
+    const found = codes.filter(code => normalize(code).replace(/[\s-]/g, '').startsWith(prefix));
+    if (found.length) hits.unshift({
+      title:found.length === 1 ? found[0] : supplier.title,
+      summary:found.length === 1 ? supplier.title : found.length+' mã màu',
+      url:supplier.url+'?ma='+encodeURIComponent(q)
+    });
+  }
   const key = normalize(q).replace(/[\s-]/g, '').replace(/^ta/, '');
   if (palette && key) {
     const code = dialog.dataset.colors?.split(' ').find(c => normalize(c.slice(3)) === key);

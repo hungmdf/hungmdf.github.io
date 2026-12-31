@@ -102,24 +102,25 @@ export function bindSwatchZoom(modal: HTMLDialogElement) {
     zoom(scale*Math.exp(-e.deltaY*.002),e.clientX-box.left-box.width/2,e.clientY-box.top-box.height/2);
   },{passive:false});
   new ResizeObserver(render).observe(stage);
+  img.addEventListener('load', () => {
+    if (!modal.open || !img.naturalHeight) return;
+    aspect = img.naturalWidth / img.naturalHeight;
+    stage.style.setProperty('--aspect', String(aspect));
+    stage.style.aspectRatio = String(aspect);
+    render();
+  });
   modal.addEventListener('close',()=>{version++; fingers.clear(); img.removeAttribute('src')});
-  return (thumb:string) => {
+  return (thumb:string, original?:string) => {
     const request = ++version;
     fingers.clear();
     zoom(1);
     img.src = thumb;
-    aspect = thumb.includes('-768x372.') ? 768/372 : 2;
-    render();
-    stage.style.aspectRatio = thumb.includes('-768x372.') ? '768/372' : '2';
     const full = new Image();
     full.referrerPolicy = 'no-referrer';
     full.onload = () => {
-      if (version!==request || !modal.open || full.naturalWidth<=768) return;
-      aspect = full.naturalWidth/full.naturalHeight;
-      render();
-      stage.style.aspectRatio = full.naturalWidth+'/'+full.naturalHeight;
+      if (version!==request || !modal.open || (!original && full.naturalWidth<=768)) return;
       img.src = full.src;
     };
-    full.src = thumb.replace(/-768x\d+\./,'.');
+    full.src = original ?? thumb.replace(/-768x\d+\./,'.');
   };
 }

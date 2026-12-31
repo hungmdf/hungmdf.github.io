@@ -2,13 +2,21 @@
 import { library } from '../lib/showroom';
 import { path } from '../lib/paths';
 import colors from '../../content/tuan-anh-colors.json';
+import anCuong from '../../content/an-cuong-colors.json';
+import kes6 from '../../content/kes-colors.json';
+import kes9 from '../../content/kes9-colors.json';
+const kes = [...kes6,...kes9];
+import baThanh from '../../content/ba-thanh-colors.json';
 const {materials,stock,documents,pages} = await library();
 const menu = [...new Set(materials.map(m=>m.group))].map(group=>materials.filter(m=>m.group===group));
 const index = [...materials,...stock,...documents,...pages,
+  {title:'Bảng màu An Cường', summary:anCuong.length+' mã màu', url:path('thuong-hieu/sx3/') },
+  {title:'Bảng màu KES', summary:kes.length+' mã màu', url:path('thuong-hieu/sx4/') },
+  {title:'Bảng màu Ba Thanh', summary:baThanh.length+' mã màu', url:path('thuong-hieu/sx1/') },
   {title:'Bảng màu Tuấn Anh', summary:colors.length+' mã màu', url:path('thuong-hieu/sx2/') },
   ...[['Giới thiệu','gioi-thieu/'],['Liên hệ','lien-he/'],['Catalogue Online','catalogue/'],['Ứng dụng nội thất','cong-trinh/']].map(([title,url])=>({title,url:path(url)}))];
 ---
-<dialog class="studio" id="studio" data-colors={colors.map(c=>c.code).join(" ")} aria-labelledby="studio-heading" data-index={JSON.stringify(index)}>
+<dialog class="studio" id="studio" data-an-cuong={anCuong.map(c=>c.code).join('|')} data-kes={kes.map(c=>c.code).join('|')} data-ba-thanh={baThanh.map(c=>c.code).join('|')} data-colors={colors.map(c=>c.code).join(" ")} aria-labelledby="studio-heading" data-index={JSON.stringify(index)}>
   <header><h2 id="studio-heading"></h2><button type="button" data-close aria-label="Đóng">×</button></header>
   <div class="studio-scroll">
     <section data-mode="menu" class="mega">
