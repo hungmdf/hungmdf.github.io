@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { published } from '../lib/content';
-import { asset, path, queryUrl } from '../lib/paths';
+import { asset, path } from '../lib/paths';
 
 interface Props {
   entries: CollectionEntry<'projects'>[];
@@ -62,7 +62,7 @@ const categories = new Map((await published('categories')).filter(({ data }) => 
               <p>{description}</p>
               <ul class="space-material-links">
                 {uses.filter((id) => categories.has(id)).map((id) => <li>
-                  <a href={queryUrl('', 'vat-lieu', id) + '#vat-lieu'}>{categories.get(id)} <span aria-hidden="true">↗</span></a>
+                  <a href={path('vat-lieu/'+id+'/')}>{categories.get(id)} <span aria-hidden="true">↗</span></a>
                 </li>)}
               </ul>
             </article>;

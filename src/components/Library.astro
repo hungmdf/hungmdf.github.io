@@ -1,0 +1,40 @@
+---
+import { library } from '../lib/showroom';
+
+const {materials}=await library();
+const rooms=[...new Set(materials.flatMap(m=>m.uses.map(u=>u.room)))];
+const thickness=[...new Set(materials.flatMap(m=>m.thickness))].sort((a,b)=>Number(a.replace(',','.'))-Number(b.replace(',','.')));
+const groups=[...new Set(materials.map(m=>m.group))];
+---
+<div class="library">
+  <div class="finder">
+    <input id="tim-vat-lieu" type="search" aria-label="Tìm vật liệu" placeholder="Tìm MDF, Laminate, tủ bếp…" />
+    <button class="button outline mobile-filters" aria-expanded="false" aria-controls="facets">Bộ lọc</button>
+    <div id="facets">
+      <select aria-label="Nhóm vật liệu" name="nhom"><option value="">Tất cả nhóm</option>{groups.map(g=><option>{g}</option>)}</select>
+      <select aria-label="Ứng dụng" name="phong"><option value="">Mọi không gian</option>{rooms.map(r=><option>{r}</option>)}</select>
+      <select aria-label="Nhu cầu" name="nhu-cau"><option value="">Mọi nhu cầu</option><option value="am">Chống ẩm</option><option value="phu">Hoàn thiện bề mặt</option><option value="vach">Vách trang trí</option></select>
+      <select aria-label="Độ dày tham khảo" name="day"><option value="">Độ dày</option>{thickness.map(t=><option value={t}>{t} mm</option>)}</select>
+      <button class="text-link" data-reset>Đặt lại</button>
+      <button class="button solid mobile-filters">Xem kết quả</button>
+    </div>
+  </div>
+  <div class="library-actions"><span role="status" id="counts"></span><button class="text-link" data-open="compare">So sánh <span data-total="compare"></span></button><button class="text-link" data-open="quote">Báo giá <span data-total="quote"></span></button></div>
+  <div class="samples">
+    {materials.map(m=><article data-sample={m.id} data-reveal>
+      <a href={m.url}>
+        <figure><img loading="lazy" decoding="async" src={m.image} alt="" width="520" height="370" /></figure>
+        <h3>{m.title}<span aria-hidden="true">↗</span></h3>
+        <p>{m.summary}</p>
+      </a>
+      <p class="reason" hidden></p>
+      <div class="sample-actions">
+        <button data-list="compare" data-id={m.id}>So sánh</button>
+        <button data-list="save" data-id={m.id}>Lưu</button>
+        <button data-list="quote" data-id={m.id}>Báo giá</button>
+      </div>
+    </article>)}
+  </div>
+  <button class="button outline" id="more">Xem tất cả vật liệu</button>
+  <p id="no-material" hidden>Chưa có vật liệu phù hợp. Thử đổi từ khóa hoặc đặt lại bộ lọc.</p>
+</div>

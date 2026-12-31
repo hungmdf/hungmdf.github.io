@@ -3,6 +3,7 @@ title: "Veneer"
 order: 70
 image: "/images/categories/veneer.webp"
 imageAlt: "Lá veneer vân sồi mỏng cuộn nhẹ trên tấm gỗ nền"
+guideThickness: ["0,5", "0,6"]
 group: "be-mat"
 summary: "Lớp gỗ lạng mỏng dùng để phủ cốt ván. Veneer tự nhiên giữ vân riêng của gỗ; veneer kỹ thuật thiên về độ đồng đều khi phối nhiều tấm."
 composition: "Gỗ lạng tự nhiên hoặc veneer kỹ thuật"

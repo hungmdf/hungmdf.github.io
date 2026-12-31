@@ -34,6 +34,7 @@ export function prepareReader(root: HTMLElement) {
   let renderTask: RenderTask | undefined;
   let renderVersion = 0;
   let searchVersion = 0;
+  const key = 'hmdf-page-' + source;
   let page = 1;
   let zoom = 1;
   let width = 0;
@@ -69,7 +70,10 @@ export function prepareReader(root: HTMLElement) {
       });
       renderTask = task;
       await task.promise;
-      if (version === renderVersion) announce('');
+      if (version === renderVersion) {
+        announce('');
+        if(!matchMedia('(prefers-reduced-motion:reduce)').matches) canvas.animate([{opacity:.7,translate:'6px 0'},{opacity:1,translate:'0 0'}],{duration:180});
+      }
     } catch {
       if (version === renderVersion) announce('Không thể hiển thị trang này. Hãy mở PDF trong tab mới để tiếp tục.');
     } finally {
@@ -80,6 +84,7 @@ export function prepareReader(root: HTMLElement) {
   function goTo(value: number) {
     if (!pdf || !Number.isFinite(value)) return;
     page = Math.min(pdf.numPages, Math.max(1, Math.trunc(value)));
+    try { localStorage.setItem(key,String(page)); } catch { /* Private mode */ }
     pageInput.value = String(page);
     previous.disabled = page === 1;
     next.disabled = page === pdf.numPages;
@@ -123,7 +128,10 @@ export function prepareReader(root: HTMLElement) {
       workspace.hidden = false;
       start.hidden = true;
       full.hidden = !document.fullscreenEnabled;
-      goTo(1);
+      let saved = 1;
+      try { saved = Number(localStorage.getItem(key)) || 1; } catch { /* Private mode */ }
+      goTo(saved);
+      workspace.scrollIntoView({block:'start'});
       pageInput.focus();
       if (typeof ResizeObserver !== 'undefined') {
         new ResizeObserver(() => {

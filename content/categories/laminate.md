@@ -3,6 +3,7 @@ title: "Laminate"
 order: 50
 image: "/images/categories/mau-laminate-ro-net.webp"
 imageAlt: "Các tấm phủ Laminate vân gỗ sáng và tối xếp chồng, thấy rõ mặt và cạnh tấm"
+guideThickness: ["0,6", "0,8"]
 group: "be-mat"
 summary: "Tấm laminate áp suất cao (HPL) gồm nhiều lớp giấy tẩm nhựa. HPL mỏng thường được dán lên cốt ván để tạo bề mặt hoàn thiện."
 composition: "Tấm HPL ép từ giấy tẩm nhựa, dán lên lõi phù hợp"

@@ -9,7 +9,9 @@ const { images, title, alt } = Astro.props;
     <img src={asset(image)} alt={index === 0 ? alt || title : title + ' · Ảnh ' + (index + 1)} width="800" height="600" loading={index ? 'lazy' : 'eager'} />
   </a>)}
   <dialog class="image-dialog" aria-label={'Ảnh phóng to của ' + title}>
-    <form method="dialog"><button class="button outline" autofocus aria-label="Đóng ảnh phóng to">Đóng ×</button></form>
+    <form method="dialog" style="gap:8px;position:sticky;top:0">
+      {images.length>1&&<><button type="button" class="button outline" aria-label="Ảnh trước" data-move="-1">←</button><button type="button" class="button outline" aria-label="Ảnh sau" data-move="1">→</button></>}
+      <button type="button" class="button outline" data-scale aria-pressed="false">2×</button><button class="button outline" autofocus aria-label="Đóng ảnh phóng to">Đóng ×</button></form>
     <img alt="" width="800" height="600" />
   </dialog>
 </div>
@@ -18,12 +20,32 @@ const { images, title, alt } = Astro.props;
     const dialog = gallery.querySelector('dialog');
     const image = dialog?.querySelector('img');
     if (!dialog || !image) return;
-    gallery.querySelectorAll<HTMLAnchorElement>('[data-zoom-image]').forEach((link) => {
+    const links = Array.from(gallery.querySelectorAll<HTMLAnchorElement>('[data-zoom-image]'));
+    const scale = dialog.querySelector<HTMLButtonElement>('[data-scale]')!;
+    let current=0, start=0;
+    const zoom=(on:boolean)=>{
+      scale.setAttribute('aria-pressed', String(on));
+      image.style.cssText=on?'width:200%;max-width:none;max-height:none':'';
+      dialog.scrollTo(on?dialog.clientWidth/2:0,0);
+    }
+    const show=(i:number)=>{
+      current=(i+links.length)%links.length;
+      image.src=links[current].href;
+      image.alt=links[current].querySelector('img')?.alt||'';
+      zoom(false);
+    }
+    scale.onclick=()=>zoom(scale.getAttribute('aria-pressed')!=='true');
+    dialog.querySelectorAll<HTMLButtonElement>('[data-move]').forEach(b=>b.onclick=()=>show(current+Number(b.dataset.move)));
+    image.ontouchstart=e=>start=e.touches[0].clientX;
+    image.ontouchend=e=>{
+      const dx=e.changedTouches[0].clientX-start;
+      if(links.length>1&&Math.abs(dx)>60&&scale.getAttribute('aria-pressed')==='false')show(current-Math.sign(dx));
+    };
+    links.forEach((link,i) => {
       link.addEventListener('click', (event) => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        image.src = link.href;
-        image.alt = link.querySelector('img')?.alt || '';
+        show(i);
         dialog.showModal();
       });
     });

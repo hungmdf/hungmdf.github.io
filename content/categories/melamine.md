@@ -3,6 +3,7 @@ title: "Ván phủ Melamine"
 order: 40
 image: "/images/categories/melamine-mep-van.webp"
 imageAlt: "Tấm MDF phủ Melamine vân gỗ, thấy lớp phủ và mép cốt ván"
+guideThickness: ["2,5", "3", "4", "4,5", "4,75", "5,5", "8", "9", "12", "15", "17", "21", "25"]
 group: "be-mat"
 summary: "Giấy trang trí tẩm nhựa melamine được ép lên lõi ván. Lớp phủ tạo màu và vân bề mặt, còn đặc tính của tấm phụ thuộc vào lõi."
 composition: "Giấy trang trí tẩm nhựa melamine ép trên lõi ván"

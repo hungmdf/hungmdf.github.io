@@ -32,6 +32,7 @@ export const collections = {
     schema: common.extend({
       group: z.enum(['loi-van', 'be-mat', 'van-phu-san', 'chi-dan-canh']).optional(),
       showInMaterialGuide: z.boolean().default(true),
+      guideThickness: z.array(z.string()).default([]),
       composition: z.string().trim().optional(),
       specs: z.array(materialRow).default([]),
       application: z.string().trim().optional(),

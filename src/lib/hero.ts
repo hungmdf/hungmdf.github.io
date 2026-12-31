@@ -1,4 +1,4 @@
-import { playPop } from './button-sound';
+
 
 type Slide = {
   title: string; accent: string; text: string;
@@ -31,7 +31,7 @@ export function bindHero(hero: HTMLElement) {
   const schedule = () => {
     window.clearTimeout(timer);
     if (paused || !inView || document.hidden || requested !== displayed) return;
-    timer = window.setTimeout(() => { void select((displayed + 1) % slides.length, 1, true); }, 5000);
+    timer = window.setTimeout(() => { void select((displayed + 1) % slides.length, 1, true); }, 7200);
   };
 
   const select = async (index: number, direction = index > displayed ? 1 : -1, automatic = false) => {
@@ -92,11 +92,11 @@ export function bindHero(hero: HTMLElement) {
     const reveal = image.animate([
       { opacity: 0, transform: `translateX(${direction * 2.5}%) scale(1.07)` },
       { opacity: 1, transform: 'translateX(0) scale(1)' },
-    ], { duration: 760, easing: ease });
+    ], { duration: 950, easing: ease });
     const push = previous.animate([
       { transform: 'translateX(0) scale(1)' },
       { transform: `translateX(${-direction * 1.5}%) scale(1.04)` },
-    ], { duration: 760, easing: ease });
+    ], { duration: 950, easing: ease });
     const cleanup = () => {
       previous.remove();
       if (background === previous) background = undefined;
@@ -129,13 +129,21 @@ export function bindHero(hero: HTMLElement) {
   schedule();
 
   const change = (step: number) => select((requested + step + slides.length) % slides.length, Math.sign(step));
+  const pause = hero.querySelector<HTMLButtonElement>('[data-pause]')!;
+  const sync = () => { hero.classList.toggle('paused',paused); pause.textContent = paused ? 'Phát tiếp' : 'Tạm dừng'; refreshAutoplay(); };
+  sync();
+  pause.onclick = () => { paused = !paused; sync(); };
+  reduced.onchange = () => { if (reduced.matches) { paused = true; sync(); } };
+  hero.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => {
+    button.onclick = () => void change(Number(button.dataset.step));
+  });
   hero.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 || !event.detail ||
       !(event.target instanceof Element) || event.target.closest('a, button')) return;
     const selection = window.getSelection();
     if (selection?.anchorNode && !selection.isCollapsed && hero.contains(selection.anchorNode)) return;
     const bounds = hero.getBoundingClientRect();
-    if (event.isTrusted) void playPop();
+
     void change(event.clientX < bounds.left + bounds.width / 2 ? -1 : 1);
   });
   hero.addEventListener('keydown', (event) => {
@@ -145,7 +153,7 @@ export function bindHero(hero: HTMLElement) {
       void change(event.key === 'ArrowLeft' ? -1 : 1);
     } else if (event.key === ' ' && !event.repeat) {
       event.preventDefault();
-      paused = !paused;
+      paused = !paused; sync();
       count.setAttribute('aria-live', 'polite');
       count.textContent = paused ? 'Đã tạm dừng chuyển ảnh tự động' : 'Đã bật chuyển ảnh tự động';
       refreshAutoplay();

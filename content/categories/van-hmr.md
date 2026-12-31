@@ -3,6 +3,7 @@ title: "Ván HMR"
 order: 25
 image: "/images/categories/mau-hmr-ro-net.webp"
 imageAlt: "Chồng tấm HMR lõi xanh chưa phủ, xếp bậc để thấy mặt và mép tấm"
+guideThickness: ["9", "12", "17"]
 group: "loi-van"
 summary: "HMR ở mục này là dòng HDF chống ẩm có lõi sợi mật độ cao."
 kesFormaldehyde: true

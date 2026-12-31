@@ -3,6 +3,7 @@ title: "Acrylic"
 order: 60
 image: "/images/categories/mau-acrylic-ro-net.webp"
 imageAlt: "Dãy mẫu acrylic bóng xếp cạnh nhau với các màu xanh, đỏ, đen, trắng và kem"
+guideThickness: ["0,8", "1,0", "1,4"]
 group: "be-mat"
 summary: "Acrylic là lớp phủ bề mặt dùng trên cốt ván. Dòng bóng gương phản xạ ánh sáng và tạo mảng màu liền trên mặt đứng."
 composition: "Lớp acrylic phủ trên cốt ván"

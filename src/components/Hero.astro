@@ -29,12 +29,15 @@ const sizes = '100vw';
       <p data-hero-text>{first.text}</p>
       <div class="hero-actions">
         <a class="button solid" href={path(hasMaterials ? '#vat-lieu' : 'san-pham/')}>{hasMaterials ? 'Khám phá vật liệu' : 'Khám phá sản phẩm'} <span aria-hidden="true">↗</span></a>
-        <a class="button outline" href={path('catalogue/')}><Icon name="book" /> Catalogue Online</a>
+        <a class="button outline" href={path('catalogue/')}><Icon name="book" /> Xem catalogue</a>
       </div>
-      {slides.length > 1 && <div class="hero-position" aria-hidden="true">
+      {slides.length > 1 && <div class="hero-position">
+        <button data-step="-1" aria-label="Ảnh trước">←</button>
         <span data-slide-number>01</span>
         <div class="hero-track">{slides.map((_, i) => <i class:list={{current: i === 0}} />)}</div>
         <span>{String(slides.length).padStart(2, '0')}</span>
+        <button data-step="1" aria-label="Ảnh tiếp">→</button>
+        <button data-pause>Tạm dừng</button>
       </div>}
     </div></div>
     {slides.length > 1 && <span class="hero-status" data-hero-count role="status" aria-live="off">Ảnh 01 / {String(slides.length).padStart(2, '0')}</span>}

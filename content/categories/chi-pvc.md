@@ -6,6 +6,7 @@ imageAlt: "Cuộn chỉ PVC vân gỗ, có đoạn chỉ tháo ra trên mẫu v�
 detailImage:
   src: "/images/categories/chi-pvc-mep-van.webp"
   alt: "Mép tấm ván đã dán chỉ PVC vân gỗ đồng màu với mặt tấm"
+guideThickness: ["0,8"]
 group: "chi-dan-canh"
 summary: "Dải PVC dạng cuộn để hoàn thiện mép cắt của tấm ván. Có thể chọn màu và vân phù hợp với lớp phủ mặt."
 composition: "Dải nhựa PVC dán lên mép cắt"
