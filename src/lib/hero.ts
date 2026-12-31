@@ -34,6 +34,8 @@ export function bindHero(hero: HTMLElement) {
     timer = window.setTimeout(() => { void select((displayed + 1) % slides.length, 1, true); }, 7200);
   };
 
+  const scenes = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-scene]'));
+  scenes.forEach((button,i)=>button.onclick=()=>void select(i));
   const select = async (index: number, direction = index > displayed ? 1 : -1, automatic = false) => {
     window.clearTimeout(timer);
     pendingAutomatic = automatic;
@@ -71,6 +73,19 @@ export function bindHero(hero: HTMLElement) {
     background = previous;
     current = image;
     displayed = requested;
+    const origin=scenes[displayed].getBoundingClientRect();
+    const frame=media.getBoundingClientRect();
+    const center=Math.round(origin.left+origin.width/2-frame.left)+'px '+Math.round(origin.top+origin.height/2-frame.top)+'px';
+    scenes.forEach((button,i)=>{
+      let slot=(i-displayed+slides.length)%slides.length;
+      if(slot>slides.length/2)slot-=slides.length;
+      const wraps=Math.abs(Number(button.style.getPropertyValue('--slot'))-slot)>slides.length/2;
+      if(wraps && !reduced.matches){
+        button.animate([{opacity:1},{opacity:0,offset:.08},{opacity:0,offset:.56},{opacity:1}],{duration:760});
+      }
+      button.style.setProperty('--slot',String(slot));
+      button.setAttribute('aria-pressed',String(i===displayed));
+    });
     const number = hero.querySelector('[data-slide-number]');
     if (number) number.textContent = String(displayed + 1).padStart(2, '0');
     hero.querySelectorAll('.hero-track i').forEach((bar, i) => bar.classList.toggle('current', i === displayed));
@@ -90,8 +105,8 @@ export function bindHero(hero: HTMLElement) {
 
     const ease = 'cubic-bezier(.22, 1, .36, 1)';
     const reveal = image.animate([
-      { opacity: 0, transform: `translateX(${direction * 2.5}%) scale(1.07)` },
-      { opacity: 1, transform: 'translateX(0) scale(1)' },
+      { clipPath:'circle(0px at '+center+')', transform:'scale(1.09)' },
+      { clipPath:'circle(155% at '+center+')', transform:'scale(1)' },
     ], { duration: 950, easing: ease });
     const push = previous.animate([
       { transform: 'translateX(0) scale(1)' },
@@ -103,8 +118,8 @@ export function bindHero(hero: HTMLElement) {
     };
     void reveal.finished.then(cleanup, cleanup);
     effects = [reveal, push, ...[heading, accent, copy].map((element, index) => element.animate(
-      [{ opacity: 0, transform: `translateY(${index < 2 ? '.22em' : '.5em'})` }, { opacity: 1, transform: 'translateY(0)' }],
-      { duration: 510, delay: 58 * index, easing: ease, fill: 'backwards' },
+      [{ opacity: 0, transform: `translateY(${index < 2 ? '.78em' : '.55em'})` }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 690, delay: 100 + 85 * index, easing: ease, fill: 'backwards' },
     ))];
   };
 

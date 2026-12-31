@@ -93,6 +93,7 @@ function refresh() {
       id = button.dataset.id!;
     const active = lists[kind].has(kind === 'save' ? favoriteId(id) : id);
     button.setAttribute('aria-pressed', String(active));
+    if (button.classList.contains('bookmark')) continue;
     button.dataset.original ??= button.textContent || '';
     button.textContent = (active ? '✓ ' : '') + button.dataset.original;
   }
@@ -198,7 +199,11 @@ function search() {
 }
 query.oninput = search;
 query.onkeydown = (e) => {
-  if(e.key==='Escape'){e.preventDefault();dialog.close();return}
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    dialog.close();
+    return;
+  }
   if (e.key === 'Enter') get<HTMLAnchorElement>('#results a')?.click();
 };
 function picker(kind: string) {
@@ -394,8 +399,40 @@ if (field) {
   const more = get('#more'),
     drawer = get('#facets'),
     trigger = get('.finder .mobile-filters');
+  // Keep the floating chat shortcut clear of controls at the bottom of the screen.
+  const library = get('.library');
+  const chat = get('.quick-contact');
+  if (chat && 'IntersectionObserver' in window) {
+    const mobile = matchMedia('(max-width: 1050px)');
+    let watcher: IntersectionObserver;
+    const watch = () => {
+      watcher?.disconnect();
+      chat.hidden = false;
+      if (!mobile.matches) return;
+      watcher = new IntersectionObserver(
+        ([entry]) => {
+          chat.hidden = entry.isIntersecting && !chat.matches('[open]');
+        },
+        { rootMargin: '-' + Math.max(0, innerHeight - 82) + 'px 0px 0px 0px' },
+      );
+      watcher.observe(library);
+    };
+    watch();
+    window.addEventListener('resize', watch);
+  }
+  const tabs = all('[data-group]');
+  tabs.forEach(
+    (tab) =>
+      (tab.onclick = () => {
+        group.value = tab.dataset.group || '';
+        changed();
+      }),
+  );
   let expanded = false;
   function update() {
+    for (const tab of tabs) tab.setAttribute('aria-pressed', String(group.value === tab.dataset.group));
+    const active = filters.slice(1).filter((f) => f.value).length;
+    get('#active-count').textContent = active ? ' (' + active + ')' : '';
     let count = 0;
     for (const card of all('[data-sample]')) {
       const m = byId(card.dataset.sample!)!;
@@ -413,14 +450,14 @@ if (field) {
       why.textContent = use ? use.area + ' · ' + use.reason : reason || '';
       why.hidden = !why.textContent;
       if (match) count++;
-      card.hidden = !match || (!expanded && count > 6);
+      card.hidden = !match || (!expanded && count > 8);
     }
     get('#counts').textContent =
       count +
       ' vật liệu' +
       (thickness.value ? ' · Gồm các dòng có dải độ dày phù hợp. Cần xác nhận quy cách khi đặt hàng.' : '');
     get('#no-material').hidden = !!count;
-    more.hidden = count <= 6;
+    more.hidden = count <= 8;
     more.textContent = expanded ? 'Thu gọn' : 'Xem tất cả ' + count + ' vật liệu';
   }
   function getReason(m: Material, need: string) {

@@ -40,7 +40,13 @@ const sizes = '100vw';
         <button data-pause>Tạm dừng</button>
       </div>}
     </div></div>
-    {slides.length > 1 && <span class="hero-status" data-hero-count role="status" aria-live="off">Ảnh 01 / {String(slides.length).padStart(2, '0')}</span>}
+    {slides.length > 1 && <div class="scene-wheel" role="group" aria-label="Chọn phối cảnh">
+      {slides.map((s,i)=><button data-scene={i} aria-pressed={i===0?'true':'false'} aria-label={s.title+' '+s.accent}
+        style={'--slot:'+(i>slides.length/2?i-slides.length:i)}>
+        <img src={asset(s.small||s.image)} alt="" width="100" height="100" fetchpriority="low" />
+      </button>)}
+    </div>}
+    {slides.length > 1 && <span class="hero-status"  data-hero-count role="status" aria-live="off">Ảnh 01 / {String(slides.length).padStart(2, '0')}</span>}
   </div>
 </section>
 <script>

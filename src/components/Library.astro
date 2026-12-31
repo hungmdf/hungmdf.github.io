@@ -1,15 +1,17 @@
 ---
+import Icon from './Icon.astro';
 import { library } from '../lib/showroom';
 
 const {materials}=await library();
 const rooms=[...new Set(materials.flatMap(m=>m.uses.map(u=>u.room)))];
 const thickness=[...new Set(materials.flatMap(m=>m.thickness))].sort((a,b)=>Number(a.replace(',','.'))-Number(b.replace(',','.')));
+const compact:Record<string,string>={'Cốt ván & ván ghép':'Cốt ván','Bề mặt phủ':'Bề mặt','Chỉ dán cạnh':'Chỉ cạnh'};
 const groups=[...new Set(materials.map(m=>m.group))];
 ---
 <div class="library">
   <div class="finder">
-    <input id="tim-vat-lieu" type="search" aria-label="Tìm vật liệu" placeholder="Tìm MDF, Laminate, tủ bếp…" />
-    <button class="button outline mobile-filters" aria-expanded="false" aria-controls="facets">Bộ lọc</button>
+    <Icon name="search" /><input id="tim-vat-lieu" type="search" aria-label="Tìm vật liệu" placeholder="Tìm vật liệu…" />
+    <button class="button outline mobile-filters" aria-expanded="false" aria-controls="facets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Bộ lọc<span id="active-count"></span></button>
     <div id="facets">
       <select aria-label="Nhóm vật liệu" name="nhom"><option value="">Tất cả nhóm</option>{groups.map(g=><option>{g}</option>)}</select>
       <select aria-label="Ứng dụng" name="phong"><option value="">Mọi không gian</option>{rooms.map(r=><option>{r}</option>)}</select>
@@ -19,18 +21,20 @@ const groups=[...new Set(materials.map(m=>m.group))];
       <button class="button solid mobile-filters">Xem kết quả</button>
     </div>
   </div>
+  <div class="material-tabs" role="group" aria-label="Nhóm vật liệu">
+    {['',...groups].map(g=><button data-group={g} aria-label={g||'Tất cả'}><span>{g||'Tất cả'}</span><span>{compact[g]||g||'Tất cả'}</span></button>)}
+  </div>
   <div class="library-actions"><span role="status" id="counts"></span><button class="text-link" data-open="compare">So sánh <span data-total="compare"></span></button><button class="text-link" data-open="quote">Báo giá <span data-total="quote"></span></button></div>
   <div class="samples">
-    {materials.map(m=><article data-sample={m.id} data-reveal>
+    {materials.map((m,i)=><article data-sample={m.id} data-reveal={(i%4)*48}>
       <a href={m.url}>
-        <figure><img loading="lazy" decoding="async" src={m.image} alt="" width="520" height="370" /></figure>
+        <figure><img data-reveal-image loading="lazy" decoding="async" src={m.image} alt="" width="520" height="370" /></figure>
         <h3>{m.title}<span aria-hidden="true">↗</span></h3>
-        <p>{m.summary}</p>
       </a>
       <p class="reason" hidden></p>
       <div class="sample-actions">
         <button data-list="compare" data-id={m.id}>So sánh</button>
-        <button data-list="save" data-id={m.id}>Lưu</button>
+        <button class="bookmark" data-list="save" data-id={m.id} aria-label={'Lưu '+m.title} title="Lưu yêu thích"><Icon name="heart" /></button>
         <button data-list="quote" data-id={m.id}>Báo giá</button>
       </div>
     </article>)}

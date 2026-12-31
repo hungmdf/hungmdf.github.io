@@ -20,10 +20,10 @@ export function startReveals() {
         );
         continue;
       }
-      const delay = Math.min(Number(target.dataset.reveal || 0), 150);
+      const delay = Math.min(Number(target.dataset.reveal || 0), 180);
       target.animate(
-        [{ opacity: .848, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 350, delay, easing, fill: 'backwards' },
+        [{ opacity: .45, transform: 'translateY(22px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 540, delay, easing, fill: 'backwards' },
       );
       const image = target.querySelector<HTMLImageElement>('img[data-reveal-image]');
       if (!image) continue;
@@ -31,9 +31,9 @@ export function startReveals() {
         const bounds = image.getBoundingClientRect();
         if (reduce.matches || bounds.bottom <= 0 || bounds.top >= innerHeight) return;
         image.animate([
-          { opacity: .9, clipPath: 'inset(0 0 5% 0)', scale: 1.025 },
+          { opacity: .9, clipPath: 'inset(0 0 14% 0)', scale: 1.08 },
           { opacity: 1, clipPath: 'inset(0)', scale: 1 },
-        ], { duration: 460, delay, easing, fill: 'backwards' });
+        ], { duration: 680, delay, easing, fill: 'backwards' });
       };
       if (image.complete && image.naturalWidth) revealImage();
       else image.addEventListener('load', revealImage, { once: true });
