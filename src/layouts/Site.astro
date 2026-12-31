@@ -7,6 +7,7 @@ import '../styles/manrope.css';
 import '../styles/showroom.css';
 import '../styles/playfair.css';
 import '../styles/atelier.css';
+import '../styles/champagne.css';
 import site from '../../content/site.json';
 import Brand from '../components/Brand.astro';
 import Icon from '../components/Icon.astro';
@@ -51,7 +52,7 @@ const menuPaths = menu.map(({ href }) => href);
   {Astro.url.pathname===path() && <link rel="preload" as="image" fetchpriority="high" href={asset(site.heroImage)} imagesrcset={site.heroImageSmall?asset(site.heroImageSmall)+' 768w, '+asset(site.heroImage)+' 1440w':undefined} imagesizes="100vw" />}
   <title>{pageTitle}</title>
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#303337" />
+  <meta name="theme-color" content="#fffdf8" />
   {noindex && <meta name="robots" content="noindex" />}
   {canonical && <link rel="canonical" href={canonical} />}
   <meta property="og:title" content={pageTitle} />
@@ -122,11 +123,12 @@ const menuPaths = menu.map(({ href }) => href);
       <Brand />
       <nav class="desktop-nav" aria-label="Điều hướng chính" data-nav-track>
         <span class="nav-indicator" aria-hidden="true"></span>
-        {menu.map(({ href, label, current }) => <a href={href} data-open={label === 'Vật liệu' ? 'menu' : undefined} aria-current={current}>
+        {[menu.slice(0,3 + Number(!!products.length)), menu.slice(3 + Number(!!products.length))].map(group =>
+          <div class="nav-wing">{group.map(({ href, label, current }) => <a href={href} data-open={label === 'Vật liệu' ? 'menu' : undefined} aria-current={current}>
           <span class="nav-label"><span class="nav-label-track">
             <span>{label}</span><span aria-hidden="true">{label}</span>
           </span></span>
-        </a>)}
+        </a>)}</div>)}
       </nav>
       <div class="nav-actions">
         <a class="icon-button" href={path(searchPage[0])} data-open="search" aria-label="Tìm kiếm toàn trang"><Icon name="search" /></a>
@@ -136,7 +138,6 @@ const menuPaths = menu.map(({ href }) => href);
           <summary class="icon-button" aria-label="Menu"><Icon name="menu" /></summary>
           <nav aria-label="Điều hướng điện thoại">
             <a href={path()}>Trang chủ</a>
-            <button data-open="compare">So sánh vật liệu</button>
             {menu.map(({ href, label, current }, index) =>
               <a href={href} data-open={label === 'Vật liệu' ? 'menu' : undefined} aria-current={current} style={`--menu-step:${index}`}>{label}</a>)}
             <a href={path('lien-he/')} style={`--menu-step:${menu.length}`}>Liên hệ</a>
@@ -157,7 +158,6 @@ const menuPaths = menu.map(({ href }) => href);
       <div><a class="text-link" href={path('lien-he/')}>Thông tin liên hệ <span aria-hidden="true">↗</span></a>
       {site.phone && <p>Hotline <a class="text-link" href={'tel:' + contactPhone(site.phone)}>{site.phone}</a></p>}
       {site.zalo && <p><a href={site.zalo}>Nhắn Zalo ↗</a></p>}
-      <button class="text-link" data-open="quote">Yêu cầu báo giá</button>
       {site.address && <p>{site.address}</p>}</div>
       <a class="text-link" href="#top">Về đầu trang <span aria-hidden="true">↑</span></a>
     </div>
