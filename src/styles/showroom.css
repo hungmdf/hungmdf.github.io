@@ -532,74 +532,7 @@ body#top .button:not(:disabled):hover {
   border: 0;
 }
 #history,
-#hits,
-.studio-actions,
-#quote-picks,
-#compare-picks {
-  margin-block: 16px;
-}
-#comparison {
-  overflow: auto;
-}
-#comparison table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 15px;
-}
-#comparison :is(th, td) {
-  text-align: left;
-  vertical-align: top;
-  padding: 12px;
-  min-width: 180px;
-  border: 1px solid var(--line);
-  white-space: pre-line;
-}
-#comparison th:first-child {
-  min-width: 108px;
-}
-#comparison tr.different {
-  background: #f3ece4;
-}
-#order fieldset {
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 16px;
-  margin: 16px 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  min-width: 0;
-}
-#order legend {
-  font-weight: 750;
-  padding-inline: 8px;
-}
-#order label {
-  font-size: 14px;
-  font-weight: 620;
-}
-#order input {
-  display: block;
-  margin-top: 4px;
-}
-.studio-actions {
-  flex-wrap: wrap;
-}
-#live-message {
-  position: fixed;
-  bottom: 16px;
-  left: 16px;
-  max-width: calc(100% - 94px);
-  background: var(--ink);
-  color: white;
-  font-size: 14px;
-  z-index: 4;
-  border-radius: 4px;
-  pointer-events: none;
-}
-#live-message:not(:empty) {
-  padding: 10px;
-}
+#hits { margin-block: 16px; }
 .workbench {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -807,12 +740,6 @@ body#top .button:not(:disabled):hover {
   }
   .sample-actions {
     gap: 4px;
-  }
-  #order fieldset {
-    padding: 10px;
-  }
-  #order label {
-    min-width: 0;
   }
   .book-finder {
     flex-wrap: wrap;

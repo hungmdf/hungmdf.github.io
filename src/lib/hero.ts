@@ -77,7 +77,7 @@ export function bindHero(hero: HTMLElement) {
       let slot=(i-displayed+slides.length)%slides.length;
       if(slot>slides.length/2)slot-=slides.length;
       const wraps=Math.abs(Number(button.style.getPropertyValue('--slot'))-slot)>slides.length/2;
-      if(wraps && !reduced.matches){
+      if(wraps && !reduced.matches && !matchMedia('(max-width:760px)').matches){
         button.animate([{opacity:1},{opacity:0,offset:.08},{opacity:0,offset:.56},{opacity:1}],{duration:760});
       }
       button.style.setProperty('--slot',String(slot));
@@ -112,8 +112,8 @@ export function bindHero(hero: HTMLElement) {
     };
     void reveal.finished.then(cleanup, cleanup);
     effects = [reveal, push, ...[heading, accent, copy].map((element, index) => element.animate(
-      [{ opacity: 0, transform: `translateY(${index < 2 ? '.24em' : '.4em'})` }, { opacity: 1, transform: 'translateY(0)' }],
-      { duration: 690, delay: 55 + 75 * index, easing: ease, fill: 'backwards' },
+      [{ opacity: .75, transform: 'translateY(.1em)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 460, delay: 25 * index, easing: ease, fill: 'backwards' },
     ))];
   };
 

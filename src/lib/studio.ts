@@ -17,8 +17,6 @@ const query = get<HTMLInputElement>('#find-all');
 const titles: Record<string, string> = {
   menu: 'Vật liệu',
   search: 'Tìm kiếm',
-  quote: 'Yêu cầu báo giá',
-  compare: 'So sánh vật liệu',
 };
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, text = '') {
   const el = document.createElement(tag);
@@ -39,15 +37,8 @@ function persist(key: string, value: unknown) {
     feedback.textContent = 'Trình duyệt đang hạn chế lưu dữ liệu.';
   }
 }
-const lists: Record<string, Set<string>> = {
-  save: readFavorites(),
-  compare: new Set(load<string[]>('compare', []).filter(byId).slice(0, 4)),
-  quote: new Set(load<string[]>('quote', []).filter(byId)),
-};
-const fields = ['Số lượng', 'Độ dày', 'Quy cách', 'Ghi chú'];
-const notes = load<Record<string, string[]>>('notes', {});
-const selected = (kind: string) =>
-  items.filter((m) => lists[kind].has(kind === 'save' ? favoriteId(m.id) : m.id));
+let favorites = readFavorites();
+const selected = () => items.filter((m) => favorites.has(favoriteId(m.id)));
 function favoriteId(id: string) {
   return id.startsWith('sku-') ? id.slice(4) : 'material:' + id;
 }
@@ -69,7 +60,7 @@ async function copy(value: string, button: HTMLElement) {
 function renderSaved() {
   const root = get('#saved-materials');
   if (!root) return;
-  const saved = selected('save').filter((m) => !m.id.startsWith('sku-'));
+  const saved = selected().filter((m) => !m.id.startsWith('sku-'));
   root.replaceChildren();
   if (saved.length) {
     const share = node('button', 'Sao chép danh sách vật liệu');
@@ -84,23 +75,18 @@ function renderSaved() {
     }
   }
   const empty = get('#favorites-empty');
-  empty.hidden = selected('save').length > 0;
+  empty.hidden = selected().length > 0;
 }
 function refresh() {
   renderSaved();
   for (const button of all('[data-list]')) {
-    const kind = button.dataset.list!,
-      id = button.dataset.id!;
-    const active = lists[kind].has(kind === 'save' ? favoriteId(id) : id);
+    const active = favorites.has(favoriteId(button.dataset.id!));
     button.setAttribute('aria-pressed', String(active));
     if (button.classList.contains('bookmark')) continue;
     button.dataset.original ??= button.textContent || '';
     button.textContent = (active ? '✓ ' : '') + button.dataset.original;
   }
-  for (const el of all('[data-total]')) {
-    const n = lists[el.dataset.total!].size;
-    el.textContent = n ? '(' + n + ')' : '';
-  }
+
 }
 function action(kind: string, id: string, text: string) {
   const b = node('button', text);
@@ -212,113 +198,6 @@ query.onkeydown = (e) => {
   }
   if (e.key === 'Enter') get<HTMLAnchorElement>('#results a')?.click();
 };
-function picker(kind: string) {
-  const root = get('#' + kind + '-picks');
-  root.replaceChildren();
-  const select = node('select');
-  select.setAttribute('aria-label', 'Thêm vật liệu');
-  select.add(new Option('Thêm vật liệu…', ''));
-  for (const m of items) if (!lists[kind].has(m.id)) select.add(new Option(m.title, m.id));
-  select.disabled = select.length === 1 || (kind === 'compare' && lists.compare.size >= 4);
-  select.onchange = () => {
-    if (select.value) toggle(kind, select.value);
-  };
-  root.append(select);
-}
-function compare() {
-  picker('compare');
-  const root = get('#comparison'),
-    chosen = selected('compare');
-  root.replaceChildren();
-  const table = node('table'),
-    head = table.createTHead().insertRow();
-  head.append(node('th', 'Vật liệu'));
-  for (const m of chosen) {
-    const cell = node('th', m.title);
-    cell.append(action('compare', m.id, 'Bỏ'));
-    head.append(cell);
-  }
-  if (!chosen.length) return;
-  const body = table.createTBody();
-  function row(label: string, values: (string | undefined)[]) {
-    if (!values.some(Boolean)) return;
-    const tr = body.insertRow();
-    tr.append(node('th', label));
-    if (label !== 'Quy cách từng mẫu' && values.every(Boolean) && new Set(values).size > 1)
-      tr.className = 'different';
-    for (const v of values) tr.insertCell().textContent = v || '—';
-  }
-  row(
-    'Nhóm',
-    chosen.map((m) => m.group),
-  );
-  row(
-    'Cấu tạo',
-    chosen.map((m) => m.composition),
-  );
-  row(
-    'Ứng dụng',
-    chosen.map((m) => m.application),
-  );
-  row(
-    'Đặc điểm',
-    chosen.map((m) => m.benefit),
-  );
-  // Keep measurements with different test conditions in their original text.
-  row(
-    'Quy cách từng mẫu',
-    chosen.map((m) =>
-      m.specs
-        .filter((s) => s.value)
-        .map((s) => s.label + ': ' + s.value)
-        .join('\n'),
-    ),
-  );
-
-  root.append(table);
-}
-function quote() {
-  picker('quote');
-  const root = get('#order');
-  root.replaceChildren();
-  for (const m of selected('quote')) {
-    const row = node('fieldset');
-    row.append(node('legend', m.title));
-    const values = (notes[m.id] ??= []);
-    fields.forEach((field, i) => {
-      const label = node('label', field),
-        input = node('input');
-      input.value = values[i] || '';
-      input.maxLength = 200;
-      input.oninput = () => {
-        values[i] = input.value;
-        persist('notes', notes);
-        manual.hidden = true;
-        get('#copy-order').textContent = 'Sao chép yêu cầu';
-      };
-      label.append(input);
-      row.append(label);
-    });
-    row.append(action('quote', m.id, 'Bỏ khỏi danh sách'));
-    root.append(row);
-  }
-  const button = get<HTMLButtonElement>('#copy-order');
-  button.disabled = !lists.quote.size;
-  button.textContent = 'Sao chép yêu cầu';
-  button.onclick = () =>
-    copy(
-      [
-        'Chào Hùng MDF, cho mình xin báo giá:',
-        ...selected('quote').map((m) =>
-          [
-            m.title,
-            ...fields.flatMap((f, i) => (notes[m.id]?.[i] ? [f + ': ' + notes[m.id][i]] : [])),
-          ].join(' · '),
-        ),
-      ].join('\n'),
-      button,
-    );
-}
 function openMode(kind: string) {
   feedback.textContent = '';
   manual.hidden = true;
@@ -328,42 +207,20 @@ function openMode(kind: string) {
     query.value = '';
     search();
   }
-  if (kind === 'quote') quote();
-  if (kind === 'compare') compare();
   if (!dialog.open) dialog.showModal();
   get('.studio-scroll').scrollTop = 0;
   if (kind === 'search') query.focus();
 }
-function toggle(kind: string, id: string) {
-  if (kind === 'save') lists.save = readFavorites();
-  const list = lists[kind],
-    key = kind === 'save' ? favoriteId(id) : id;
-  if (!list.has(key) && kind === 'compare' && list.size >= 4) {
-    openMode(kind);
-    feedback.textContent = 'Đã chọn 4 mẫu. Bỏ một mẫu để thêm mẫu khác.';
-    return;
+function toggleSaved(id: string) {
+  favorites = readFavorites();
+  const key = favoriteId(id);
+  if (favorites.has(key)) favorites.delete(key);
+  else favorites.add(key);
+  if (!saveFavorites(favorites)) {
+    window.alert('Trình duyệt đang chặn lưu yêu thích.');
+    favorites = readFavorites();
   }
-  if (list.has(key)) {
-    list.delete(key);
-    if (kind === 'quote') {
-      delete notes[id];
-      persist('notes', notes);
-    }
-  } else list.add(key);
-  if (kind === 'save') {
-    if (!saveFavorites(list)) {
-      window.alert('Trình duyệt đang chặn lưu yêu thích.');
-      lists.save = readFavorites();
-    }
-  } else persist(kind, [...list]);
   refresh();
-  if (kind === 'quote' || (kind === 'compare' && (dialog.open || list.size >= 2))) openMode(kind);
-  const message = get('#live-message');
-  message.textContent = '';
-  if (kind === 'compare' && !dialog.open && list.size) {
-    message.textContent = 'Đã chọn một mẫu. Chọn thêm một mẫu để so sánh.';
-    window.setTimeout(() => (message.textContent = ''), 3200);
-  }
 }
 document.addEventListener('click', (e) => {
   if (!(e.target instanceof Element)) return;
@@ -374,7 +231,7 @@ document.addEventListener('click', (e) => {
   }
   e.preventDefault();
   if (b.dataset.open) openMode(b.dataset.open);
-  else if (b.dataset.list) toggle(b.dataset.list, b.dataset.id!);
+  else if (b.dataset.list === 'save') toggleSaved(b.dataset.id!);
   else dialog.close();
 });
 document.addEventListener('keydown', (e) => {
@@ -391,7 +248,7 @@ dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close();
 };
 window.addEventListener('pageshow', () => {
-  lists.save = readFavorites();
+  favorites = readFavorites();
   refresh();
 });
 refresh();

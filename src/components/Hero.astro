@@ -26,13 +26,13 @@ const sizes = '100vw';
   </figure>
   <div class="wrap hero-inner">
     <div class="hero-left"><div class="hero-content">
-      <SupplierLinks />
+      <SupplierLinks monochrome />
       <p class="eyebrow"><span aria-hidden="true"></span> Ván gỗ công nghiệp &amp; nội thất</p>
       <h1><span class="hero-title-line"><span data-hero-title>{first.title}</span></span><span class="hero-title-line"><em data-hero-accent>{first.accent}</em></span></h1>
       <p data-hero-text>{first.text}</p>
       <div class="hero-links">
         <div class="hero-actions">
-        <a class="button solid" href={path(hasMaterials ? '#vat-lieu' : 'san-pham/')}>{hasMaterials ? 'Khám phá vật liệu' : 'Khám phá sản phẩm'} <span aria-hidden="true">↗</span></a>
+        <a class="button solid" href={path(hasMaterials ? '#vat-lieu' : 'san-pham/')}>{hasMaterials ? 'Khám phá vật liệu' : 'Khám phá sản phẩm'} <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
         <a class="button outline" href={path('catalogue/')}><Icon name="book" /> Xem catalogue</a>
         </div>
       </div>

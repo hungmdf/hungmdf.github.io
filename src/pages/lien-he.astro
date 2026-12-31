@@ -17,6 +17,5 @@ const hasContact = site.phone || site.email || site.zalo || site.address || site
       {site.hours && <div><dt>Giờ làm việc</dt><dd>{site.hours}</dd></div>}
       {site.map && <div><dt>Bản đồ</dt><dd><a href={asset(site.map)} rel="noopener">Xem bản đồ</a></dd></div>}
     </dl> : <p class="empty-state">Hotline, Zalo, email và địa chỉ đang được cập nhật.</p>}
-    <button class="button solid" data-open="quote">Yêu cầu báo giá</button>
   </section>
 </Site>

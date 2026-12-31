@@ -24,12 +24,9 @@ const images=[data.image,data.detailImage?.src].filter((s):s is string=>!!s);
    <div>
     <h1>{data.title}</h1><p>{data.summary}</p>
     <div class="sample-actions">
-     <button data-list="quote" data-id={id}>Báo giá</button>
      <button data-list="save" data-id={id}>Lưu</button>
-     <button data-list="compare" data-id={id}>So sánh</button>
      <ShareButton title={data.title}/>
     </div>
-    <button class="text-link" data-open="compare">Bảng so sánh <span data-total="compare"></span></button>
     <details open><summary>Thông số kỹ thuật</summary>
       <dl class="specs">
        {data.composition&&<div><dt>Cấu tạo</dt><dd>{data.composition}</dd></div>}

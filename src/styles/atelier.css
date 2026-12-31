@@ -505,11 +505,10 @@ body#top .card-body h3 {
   font-family: var(--sans);
   font-size: 1rem;
 }
-#top :is(.specs, #comparison, .panorama-guide, .hero-position, .pdf-workspace) {
+#top :is(.specs, .panorama-guide, .hero-position, .pdf-workspace) {
   font-variant-numeric: lining-nums tabular-nums;
 }
 #top .specs :is(dt, dd),
-#comparison table,
 #top .panorama-guide article p {
   font-size: clamp(0.9375rem, 0.875rem + 0.25vw, 1.0625rem);
   line-height: 1.55;

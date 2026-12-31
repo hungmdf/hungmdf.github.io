@@ -24,7 +24,7 @@ const groups=[...new Set(materials.map(m=>m.group))];
   <div class="material-tabs" role="group" aria-label="Nhóm vật liệu">
     {['',...groups].map(g=><button data-group={g} aria-label={g||'Tất cả'}><span>{g||'Tất cả'}</span><span>{compact[g]||g||'Tất cả'}</span></button>)}
   </div>
-  <div class="library-actions"><span role="status" id="counts"></span><button class="text-link" data-open="compare">So sánh <span data-total="compare"></span></button><button class="text-link" data-open="quote">Báo giá <span data-total="quote"></span></button></div>
+  <div class="library-actions"><span role="status" id="counts"></span></div>
   <div class="samples">
     {materials.map((m,i)=><article data-sample={m.id} data-reveal={(i%4)*48}>
       <a href={m.url}>

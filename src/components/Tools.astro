@@ -2,7 +2,6 @@
 import { library } from '../lib/showroom';
 import { path } from '../lib/paths';
 import colors from '../../content/tuan-anh-colors.json';
-import site from '../../content/site.json';
 const {materials,stock,documents,pages} = await library();
 const menu = [...new Set(materials.map(m=>m.group))].map(group=>materials.filter(m=>m.group===group));
 const index = [...materials,...stock,...documents,...pages,
@@ -24,19 +23,6 @@ const index = [...materials,...stock,...documents,...pages,
     <section data-mode="search">
       <input type="search" id="find-all" aria-label="Tìm toàn website" placeholder="Tên vật liệu, nhà cung cấp, catalogue, phòng…" />
       <div id="history"></div><p id="hits" role="status"></p><div id="results"></div>
-    </section>
-    <section data-mode="compare">
-      <p>Chọn từ 2 đến 4 mẫu. Các dòng khác nhau được tô nền.</p>
-      <div id="compare-picks"></div><div id="comparison" tabindex="0"></div>
-    </section>
-    <section data-mode="quote">
-      <p>Chọn vật liệu và ghi quy cách cần hỏi. Sao chép danh sách rồi dán vào cuộc trò chuyện với Hùng MDF.</p>
-      <div id="quote-picks"></div><div id="order"></div>
-      <div class="studio-actions">
-        <button class="button solid" id="copy-order">Sao chép yêu cầu</button>
-        {site.zalo && <a class="button outline" href={site.zalo} target="_blank" rel="noopener">Mở Zalo ↗</a>}
-        {site.phone && <a class="text-link" href={'tel:'+site.phone}>Gọi {site.phone}</a>}
-      </div>
     </section>
     <p id="tool-feedback" role="status"></p>
     <textarea id="tool-manual" aria-label="Nội dung để sao chép" readonly hidden></textarea>

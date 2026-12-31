@@ -82,7 +82,7 @@ const guideCategories = entry.collection === 'projects'
             ['Độ dày', data.thickness], ['Kích thước', data.size], ['Bộ sưu tập', data.collection], ...Object.entries(data.specs)] as [string, string | undefined][])
             .filter(([, value]) => value).map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
-        <div class="detail-actions"><SaveButton id={entry.id} /><button class="button solid" data-list="quote" data-id={'sku-'+entry.id}>Báo giá</button><button class="button outline" data-list="compare" data-id={'sku-'+entry.id}>So sánh</button><ShareButton title={data.title} /></div>
+        <div class="detail-actions"><SaveButton id={entry.id} /><ShareButton title={data.title} /></div>
         <Content />
       </div>
     </div> : entry.collection === 'projects' ? <>
