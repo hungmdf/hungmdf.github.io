@@ -1,4 +1,6 @@
 ---
+import hongNghi from '../../content/hong-nghi-colors.json';
+import acc from '../../content/acc-colors.json';
 import baThanhColors from '../../content/ba-thanh-colors.json';
 import tuanAnhColors from '../../content/tuan-anh-colors.json';
 import anCuongColors from '../../content/an-cuong-colors.json';
@@ -8,11 +10,17 @@ import { asset, path } from '../lib/paths';
 interface Props { supplier: string }
 const { supplier } = Astro.props;
 const baThanh = supplier === 'sx1';
-const brands: Record<string,string> = {sx1:'Ba Thanh',sx2:'Tuấn Anh',sx3:'An Cường',sx4:'KES'};
+const brands: Record<string,string> = {sx1:'Ba Thanh',sx2:'Tuấn Anh',sx3:'An Cường',sx4:'KES',sx5:'Hồng Nghi',sx6:'ACC Panel'};
 const brand = brands[supplier];
 const catalogue = 'cung-cap-'+supplier.slice(2);
 const base = 'https://www.bathanhtaybac.com/assets/catalogue/';
 function getColors() {
+  if (supplier === 'sx5' || supplier === 'sx6') {
+    const samples = supplier === 'sx5' ? hongNghi : acc;
+    return samples.map(({file,thumb,...item}) => ({
+      ...item, thumb:asset(thumb), full:asset(file), rooms:[]
+    }));
+  }
   if (supplier === 'sx3') return anCuongColors.map(({file,thumb,...item})=>({
     ...item, thumb:asset(thumb), full:file, rooms:[]
   }));

@@ -176,11 +176,19 @@ function search() {
   const compact = normalize(q).replace(/[\s-]/g, '');
   const isKes = /^s[69]/.test(compact) || /^\d{5}/.test(compact);
   const isAnCuong = /^(mfc)?ms/.test(compact);
-  const brand = isAnCuong ? 'An Cường' : isKes ? 'KES' : 'Ba Thanh';
+  const palettes = [
+    {brand:'An Cường', match:isAnCuong, codes:dialog.dataset.anCuong},
+    {brand:'KES', match:isKes, codes:dialog.dataset.kes},
+    {brand:'Ba Thanh', match:compact.startsWith('bt'), codes:dialog.dataset.baThanh},
+    {brand:'Hồng Nghi', match:compact.startsWith('hn'), codes:dialog.dataset.hongNghi},
+    {brand:'ACC Panel', match:compact.startsWith('acc'), codes:dialog.dataset.acc}
+  ];
+  const selected = palettes.find(item => item.match);
+  const brand = selected?.brand;
   const supplier = index.find(item => item.title === 'Bảng màu '+brand);
   const prefix = /^\d{5}/.test(compact) ? 's6'+compact : compact.replace(/^mfcms/,'ms');
-  if (supplier && (isKes || isAnCuong || prefix.startsWith('bt')) && prefix.length > 2) {
-    const codes = (isAnCuong ? dialog.dataset.anCuong : isKes ? dialog.dataset.kes : dialog.dataset.baThanh)?.split('|') ?? [];
+  if (supplier && selected && prefix.length > 2) {
+    const codes = selected.codes?.split('|') ?? [];
     const found = codes.filter(code => normalize(code).replace(/[\s-]/g, '').startsWith(prefix));
     if (found.length) hits.unshift({
       title:found.length === 1 ? found[0] : supplier.title,

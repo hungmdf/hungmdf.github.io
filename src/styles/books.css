@@ -165,3 +165,5 @@ body#top .home-catalogue .catalogue-card .card-body {
   body#top .home-catalogue .catalogue-card .card-body {padding-top:12px}
   #top .home-catalogue .catalogue-card .card-arrow {display:none}
 }
+#top .home-catalogue [data-brand="sx5"] {--binding:#804221;--ratio:790 / 1124}
+#top .home-catalogue [data-brand="sx6"] {--binding:#a12026;--ratio:714 / 978}

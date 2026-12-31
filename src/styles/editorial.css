@@ -706,3 +706,13 @@ h2{font-size:var(--type-heading);text-wrap:balance}
     scrollbar-width:thin;
   }
 }
+[data-logo-art=sx5] {--logo-width:53%;mix-blend-mode:multiply}
+@media(min-width:761px){
+  .catalogue-suppliers.entry-grid,.supplier-directory .entry-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1280px){
+  .catalogue-suppliers.entry-grid {grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(min-width:601px) and (max-width:760px){
+  .catalogue-suppliers.entry-grid {grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:38%;overflow-x:auto}
+}

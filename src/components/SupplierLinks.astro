@@ -11,16 +11,16 @@ const { monochrome = false } = Astro.props as { monochrome?: boolean };
     const logo = partnerLogos.get(id);
     return <a data-logo={id} href={path('thuong-hieu/'+id+'/')} aria-label={data.title}>
       {data.image ? <img src={asset(data.image)} alt="" width="100" height="40" /> :
-        monochrome && logo && id !== 'sx1' ?
+        monochrome && logo && id !== 'sx1' && id !== 'sx6' ?
         <span class="partner-logo">
-          <svg class="light-mark" viewBox="0 0 400 400" aria-hidden="true">
+          <svg class="light-mark" viewBox={id === 'sx5' ? '0 0 340 240' : '0 0 400 400'} aria-hidden="true">
             <defs>
               <filter id={'white-'+id} color-interpolation-filters="sRGB">
                 <!-- Convert luminance to opacity inside the SVG, independent of the banner backdrop. -->
                 <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -.47 -1.57 -.16 0 2.2"/>
               </filter>
             </defs>
-            <image href={logo.src} width="400" height="400" filter={'url(#white-'+id+')'} />
+            <image href={logo.src} width="100%" height="100%" filter={'url(#white-'+id+')'} />
           </svg>
         </span> :
         logo ? <PartnerLogo image={logo} brandId={id} eager={monochrome}/> : data.title}
@@ -66,4 +66,16 @@ const { monochrome = false } = Astro.props as { monochrome?: boolean };
 :global(.hero-inner) [data-logo=sx2] :global(.partner-logo){--logo-width:20cqw;--art-bottom:-73.25%}
 :global(.hero-inner) [data-logo=sx3] :global(.partner-logo){--logo-width:38.5cqw;--art-bottom:-59.75%}
 :global(.hero-inner) [data-logo=sx4] :global(.partner-logo){--logo-width:19.5cqw;--art-bottom:-71%}
+
+:global(.hero-inner) [data-logo=sx4] .light-mark {clip-path:inset(1px)}
+:global(.hero-inner) [data-logo=sx5] {grid-column:2}
+:global(.hero-inner) [data-logo=sx6] {grid-column:3}
+:global(.hero-inner) [data-logo=sx5] :global(.partner-logo) {--logo-width:13cqw;--art-bottom:-100%}
+:global(.hero-inner) [data-logo=sx6] :global(.partner-logo) {--logo-width:24cqw;--art-bottom:-100%}
+:global(.hero-inner) [data-logo=sx6] :global(img) {filter:brightness(0) invert(1)}
+:global(.hero-inner) .supplier-links a:nth-child(n+5) {min-height:40px}
+:global(.hero-inner) .supplier-links {margin-inline:0;row-gap:2px}
+@media(max-width:760px){
+  :global(.hero-inner) .supplier-links {margin-inline:auto}
+}
 </style>

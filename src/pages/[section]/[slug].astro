@@ -49,14 +49,15 @@ const gallery = 'gallery' in data ? [...new Set([data.image, ...data.gallery].fi
 const guideCategories = entry.collection === 'projects'
   ? new Map((await published('categories')).filter(({ data }) => data.showInMaterialGuide).map(({ id, data }) => [id, data.title]))
   : new Map<string, string>();
+const hasPalette = ['sx1', 'sx2', 'sx3', 'sx4', 'sx5', 'sx6'].includes(entry.id);
 ---
 <Site title={data.seoTitle || data.title} description={data.seoDescription || data.summary} image={data.image}>
   {entry.collection === 'brands' ? <div class="supplier-page" id="catalogue">
-    <div class="wrap section supplier-content" style={['sx1', 'sx2', 'sx3', 'sx4'].includes(entry.id) ? 'max-width:1200px' : undefined}>
-      {['sx1', 'sx2', 'sx3', 'sx4'].includes(entry.id) && <SupplierColors supplier={entry.id} />}
+    <div class="wrap section supplier-content" style="max-width:1200px">
+      {hasPalette && <SupplierColors supplier={entry.id} />}
       <section class="supplier-library" aria-labelledby="supplier-catalogue-heading">
         <div class="supplier-library-head">
-          {['sx1', 'sx2', 'sx3', 'sx4'].includes(entry.id) ? <h2 id="supplier-catalogue-heading">Catalogue {data.title}</h2> : <h1 id="supplier-catalogue-heading" aria-label={'Catalogue ' + data.title} data-type-reveal>Catalogue {data.title}</h1>}
+          {hasPalette ? <h2 id="supplier-catalogue-heading">Catalogue {data.title}</h2> : <h1 id="supplier-catalogue-heading" aria-label={'Catalogue ' + data.title} data-type-reveal>Catalogue {data.title}</h1>}
           <a class="text-link" href={path('catalogue/')}>Tất cả catalogue <span aria-hidden="true">↗</span></a>
         </div>
         <EntryGrid entries={relatedCatalogues} section="catalogue" hideBrandLabel empty="Catalogue của nhà cung cấp đang được cập nhật." />
@@ -122,7 +123,7 @@ const guideCategories = entry.collection === 'projects'
       <div class="catalogue-detail-info">
         {brand && <p>Nhà cung cấp <a class="text-link" href={path('thuong-hieu/' + brand.id + '/')}>{brand.data.title}</a></p>}
         {(entry.data.edition || entry.data.year) && <p>Ấn bản {entry.data.edition || entry.data.year}</p>}
-        {brand && ['sx1','sx2','sx3','sx4'].includes(brand.id) && <p><a class="text-link" href={path('thuong-hieu/'+brand.id+'/'+(entry.id === 'kes-series-9' ? '?series=9' : ''))}>Tra bảng màu {brand.data.title} ↗</a></p>}
+        {brand && ['sx1','sx2','sx3','sx4','sx5','sx6'].includes(brand.id) && <p><a class="text-link" href={path('thuong-hieu/'+brand.id+'/'+(entry.id === 'kes-series-9' ? '?series=9' : ''))}>Tra bảng màu {brand.data.title} ↗</a></p>}
         {catalogueUrl ? (
           <a class="button solid" href={catalogueUrl} target="_blank" rel="noopener">
             {flipbook ? 'Xem catalogue online' : 'Mở PDF trong tab mới'} <span aria-hidden="true">↗</span>
