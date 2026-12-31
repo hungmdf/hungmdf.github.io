@@ -73,9 +73,6 @@ export function bindHero(hero: HTMLElement) {
     background = previous;
     current = image;
     displayed = requested;
-    const origin=scenes[displayed].getBoundingClientRect();
-    const frame=media.getBoundingClientRect();
-    const center=Math.round(origin.left+origin.width/2-frame.left)+'px '+Math.round(origin.top+origin.height/2-frame.top)+'px';
     scenes.forEach((button,i)=>{
       let slot=(i-displayed+slides.length)%slides.length;
       if(slot>slides.length/2)slot-=slides.length;
@@ -105,21 +102,21 @@ export function bindHero(hero: HTMLElement) {
 
     const ease = 'cubic-bezier(.22, 1, .36, 1)';
     const reveal = image.animate([
-      { clipPath:'circle(0px at '+center+')', transform:'scale(1.09)' },
-      { clipPath:'circle(155% at '+center+')', transform:'scale(1)' },
-    ], { duration: 950, easing: ease });
+      { opacity: 0, transform:'scale(1.028)' },
+      { opacity: 1, transform:'scale(1)' },
+    ], { duration: 1100, easing: ease });
     const push = previous.animate([
       { transform: 'translateX(0) scale(1)' },
-      { transform: `translateX(${-direction * 1.5}%) scale(1.04)` },
-    ], { duration: 950, easing: ease });
+      { transform: `translateX(${-direction * .5}%) scale(1.014)` },
+    ], { duration: 1100, easing: ease });
     const cleanup = () => {
       previous.remove();
       if (background === previous) background = undefined;
     };
     void reveal.finished.then(cleanup, cleanup);
     effects = [reveal, push, ...[heading, accent, copy].map((element, index) => element.animate(
-      [{ opacity: 0, transform: `translateY(${index < 2 ? '.78em' : '.55em'})` }, { opacity: 1, transform: 'translateY(0)' }],
-      { duration: 690, delay: 100 + 85 * index, easing: ease, fill: 'backwards' },
+      [{ opacity: 0, transform: `translateY(${index < 2 ? '.24em' : '.4em'})` }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 690, delay: 55 + 75 * index, easing: ease, fill: 'backwards' },
     ))];
   };
 

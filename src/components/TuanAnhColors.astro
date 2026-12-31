@@ -1,0 +1,154 @@
+---
+import colors from '../../content/tuan-anh-colors.json';
+import { path } from '../lib/paths';
+const source = 'https://xuanhuudantinh.365studio.vn/';
+const groups = ['Tất cả','Vân gỗ','Đơn sắc','Vân đá','Vải – họa tiết'];
+---
+<section id="ta" aria-labelledby="ta-title">
+  <div class="line">
+    <h1 id="ta-title" data-type-reveal>Bảng màu <em>Tuấn Anh</em></h1>
+    <a class="text-link" href={path('catalogue/cung-cap-2/')}>Catalogue 2027 ↗</a>
+  </div>
+  <div class="line toolbar">
+    <div role="group" aria-label="Nhóm màu">
+      {groups.map((g,i)=><button aria-pressed={i===0?'true':'false'} data-type={i?g:''}>{g}</button>)}
+    </div>
+    <input type="search" placeholder="Tìm mã, ví dụ TA-020PL" aria-label="Tìm mã màu Tuấn Anh"/>
+  </div>
+  <div class="line meta">
+    <span role="status">{colors.length} mã màu</span>
+    <a href={source+'map-mau/'} target="_blank" rel="noopener">Bảng màu gốc ↗</a>
+  </div>
+  <div class="samples">
+    {colors.map(({code,group,file,slug})=>
+      <button class="sample" data-group={group} data-code={code} data-url={source+slug+'/'} aria-haspopup="dialog">
+        <span class="texture"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src={source+'wp-content/uploads/2026/11/tav-sw-'+file} alt=""/></span>
+        <strong>{code}</strong><small>{group}</small>
+      </button>)}
+  </div>
+  <button class="reset" hidden>Xem lại tất cả</button>
+  <dialog aria-labelledby="sample-name">
+    <div class="line">
+      <strong id="sample-name" aria-live="polite"></strong>
+      <button class="close" aria-label="Đóng mẫu">×</button>
+    </div>
+    <img class="preview" referrerpolicy="no-referrer" alt="Bề mặt vật liệu"/>
+    <div class="line">
+      <button class="prev" aria-label="Mẫu trước">←</button>
+      <button class="copy">Sao chép mã</button>
+      <a target="_blank" rel="noopener">Mẫu gốc ↗</a>
+      <button class="next" aria-label="Mẫu sau">→</button>
+    </div>
+    <p>Màu trên màn hình có thể khác mẫu vật liệu thực tế.</p>
+  </dialog>
+</section>
+<script>
+  import { normalize } from '../lib/search';
+  const root = document.querySelector<HTMLElement>('#ta');
+  if (root) {
+    const input = root.querySelector('input')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-type]')];
+    const cards = [...root.querySelectorAll<HTMLButtonElement>('.sample')];
+    const reset = root.querySelector<HTMLButtonElement>('.reset')!;
+    const modal = root.querySelector('dialog')!;
+    const copy = modal.querySelector<HTMLButtonElement>('.copy')!;
+    let group = '', shown = cards, current = 0;
+    const key = (s:string) => normalize(s).replace(/[\s-]/g,'');
+    const update = () => {
+      const q = key(input.value);
+      const exact = cards.find(c => key(c.dataset.code!) === q);
+      shown = cards.filter(c => {
+        c.hidden = !!((group && c.dataset.group !== group) || (exact ? c !== exact : !key(c.dataset.code!).includes(q)));
+        return !c.hidden;
+      });
+      reset.hidden = !!shown.length;
+      root.querySelector('[role=status]')!.textContent = shown.length ? shown.length+' mã màu' : 'Không tìm thấy mã';
+      tabs.forEach(t => t.setAttribute('aria-pressed',String(t.dataset.type === group)));
+      const url = new URL(location.href);
+      if (q) url.searchParams.set('ma',input.value);
+      else url.searchParams.delete('ma');
+      if (url.href !== location.href) history.replaceState(history.state,'',url);
+    };
+    for (const img of root.querySelectorAll('img')) {
+      const failed = () => { img.alt = 'Ảnh chưa tải được' };
+      img.addEventListener('error',failed);
+      img.addEventListener('load',() => { img.alt = '' });
+      if (img.hasAttribute('src') && img.complete && !img.naturalWidth) failed();
+    }
+    input.value = new URLSearchParams(location.search).get('ma') || '';
+    input.oninput = update;
+    tabs.forEach(t => t.onclick = () => {group = t.dataset.type!; update()});
+    reset.onclick = () => {group = input.value = ''; update(); input.focus()};
+    update();
+    const show = (n:number) => {
+      current = (n+shown.length)%shown.length;
+      const c = shown[current];
+      modal.querySelector('strong')!.textContent = c.dataset.code+' · '+c.dataset.group;
+      modal.querySelector('img')!.src = c.querySelector('img')!.src;
+      modal.querySelector('a')!.href = c.dataset.url!;
+      modal.querySelectorAll<HTMLButtonElement>('.prev,.next').forEach(b => b.disabled = shown.length===1);
+      copy.textContent = 'Sao chép mã';
+      if (!modal.open) modal.showModal();
+    };
+    cards.forEach(c => c.onclick = () => show(shown.indexOf(c)));
+    modal.querySelector<HTMLButtonElement>('.close')!.onclick = () => modal.close();
+    modal.querySelector<HTMLButtonElement>('.prev')!.onclick = () => show(current-1);
+    modal.querySelector<HTMLButtonElement>('.next')!.onclick = () => show(current+1);
+    modal.onkeydown = e => {
+      if (e.key==='ArrowLeft') show(current-1);
+      if (e.key==='ArrowRight') show(current+1);
+    };
+    copy.onclick = async () => {
+      const code = shown[current].dataset.code!;
+      try { await navigator.clipboard.writeText(code); copy.textContent = 'Đã sao chép' }
+      catch { window.prompt('Sao chép mã màu',code) }
+    };
+  }
+</script>
+<style>
+#ta{color:#302c28;border-bottom:1px solid #ded7cc;margin-bottom:3rem;padding-bottom:3rem}
+#ta h1{font:500 clamp(2rem,4vw,3.6rem)/1.25 var(--display);letter-spacing:-.035em;margin:0}
+#ta em{color:#885f29}
+.line,.toolbar div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#ta button,#ta input{color:inherit;font:inherit;border:0;background:none;padding:0}
+#ta button{cursor:pointer}
+#ta [hidden]{display:none}
+.toolbar{margin-top:30px;border-block:1px solid #ded7cc;padding:12px 0}
+#ta .toolbar div{gap:4px;justify-content:flex-start}
+#ta .toolbar button,#ta input,#ta .reset,#ta dialog button{font-size:14px;font-weight:600;padding:10px 15px;border-radius:22px;min-height:42px}
+#ta input{background:white;border:1px solid #d8cdbd;width:min(100%,270px)}
+#ta [aria-pressed=true],#ta .reset,#ta .copy{background:#342f29;color:white}
+.meta,#ta dialog p{font-size:14px;color:#695f53;margin:16px 0}
+.meta a,#ta dialog a{text-decoration:underline;text-underline-offset:4px}
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:26px 18px}
+#ta .sample{text-align:left;max-width:340px;width:100%}
+.texture{display:block;overflow:hidden;border-radius:7px;background:#eeeae2;box-shadow:0 0 0 1px #372e2617}
+#ta img{display:block;width:100%;aspect-ratio:2;height:auto;object-fit:cover;font-size:13px}
+#ta .sample strong,#ta small{display:block;font-size:16px;margin-top:10px}
+#ta small{font-size:13px;margin-top:2px;color:#695f53}
+#ta dialog{margin:auto;width:min(820px,95vw);max-height:90dvh;background:#fffdf9;padding:clamp(12px,3vw,26px);border:none;border-radius:14px;color:inherit}
+#ta dialog::backdrop{background:#211c17ab;backdrop-filter:blur(5px)}
+#ta .preview{margin:12px 0;object-fit:contain;max-height:55dvh}
+#ta dialog .line{font-size:14px;gap:4px}
+#ta dialog button:not(.copy){font-size:22px;background:#f2ede5;padding:4px;width:42px}
+#ta dialog button:disabled{opacity:.4}
+#ta dialog p{margin-bottom:0}
+@media(max-width:700px){
+  .samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  #ta input{width:100%;order:-1;font-size:16px}
+  #ta .toolbar div{display:grid;grid-template-columns:repeat(6,1fr);width:100%}
+  #ta .toolbar button{grid-column:span 2;background:#f6f3ed}
+  #ta .toolbar button:nth-last-child(-n+2){grid-column:span 3}
+  #ta .toolbar button[aria-pressed=true]{background:#342f29}
+  #ta .toolbar button,#ta .copy{padding:6px 9px;font-size:13px}
+  #ta dialog .line{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .texture img{transition:transform .7s cubic-bezier(.2,.65,.32,1)}
+  #ta .sample:hover img,#ta .sample:focus-visible img{transform:scale(1.045)}
+  #ta .sample:active img{transform:scale(1.015)}
+  #ta .toolbar button{transition:color .3s,background .3s}
+  #ta .sample:nth-child(-n+15),#ta dialog[open]{animation:appear .55s ease-out backwards}
+  @keyframes appear{from{opacity:0;translate:0 8px}}
+}
+</style>

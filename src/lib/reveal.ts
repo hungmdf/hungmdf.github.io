@@ -12,18 +12,18 @@ export function startReveals() {
         const delay = Number(target.dataset.typeReveal || 0);
         target.animate(
           [{ opacity: .84, translate: '0 .22em' }, { opacity: 1, translate: '0 0' }],
-          { duration: 360, delay, easing, fill: 'backwards' },
+          { duration: 580, delay, easing, fill: 'backwards' },
         );
         target.querySelector('em')?.animate(
           [{ opacity: .86, translate: '0 .23em' }, { opacity: 1, translate: '0 0' }],
-          { duration: 400, delay: delay + 95, easing, fill: 'backwards' },
+          { duration: 650, delay: delay + 95, easing, fill: 'backwards' },
         );
         continue;
       }
       const delay = Math.min(Number(target.dataset.reveal || 0), 180);
       target.animate(
-        [{ opacity: .45, transform: 'translateY(22px)' }, { opacity: 1, transform: 'translateY(0)' }],
-        { duration: 540, delay, easing, fill: 'backwards' },
+        [{ opacity: .45, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 680, delay, easing, fill: 'backwards' },
       );
       const image = target.querySelector<HTMLImageElement>('img[data-reveal-image]');
       if (!image) continue;
@@ -31,9 +31,9 @@ export function startReveals() {
         const bounds = image.getBoundingClientRect();
         if (reduce.matches || bounds.bottom <= 0 || bounds.top >= innerHeight) return;
         image.animate([
-          { opacity: .9, clipPath: 'inset(0 0 14% 0)', scale: 1.08 },
-          { opacity: 1, clipPath: 'inset(0)', scale: 1 },
-        ], { duration: 680, delay, easing, fill: 'backwards' });
+          { opacity: .78, scale: 1.025 },
+          { opacity: 1, scale: 1 },
+        ], { duration: 920, delay, easing, fill: 'backwards' });
       };
       if (image.complete && image.naturalWidth) revealImage();
       else image.addEventListener('load', revealImage, { once: true });

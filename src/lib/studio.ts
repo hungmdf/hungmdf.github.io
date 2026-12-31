@@ -186,6 +186,12 @@ function search() {
         Number(normalize(b.title).includes(normalize(q))) -
         Number(normalize(a.title).includes(normalize(q))),
     );
+  const palette = index.find(item => item.title === 'Bảng màu Tuấn Anh');
+  const key = normalize(q).replace(/[\s-]/g, '').replace(/^ta/, '');
+  if (palette && key) {
+    const code = dialog.dataset.colors?.split(' ').find(c => normalize(c.slice(3)) === key);
+    if (code) hits.unshift({ title: code, summary: palette.title, url: palette.url + '?ma=' + encodeURIComponent(code) });
+  }
   get('#hits').textContent = hits.length
     ? hits.length + ' kết quả'
     : 'Không tìm thấy. Thử tên khác hoặc bỏ bớt từ khóa.';
