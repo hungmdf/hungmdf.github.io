@@ -1,0 +1,35 @@
+@import './editorial-font.css';
+
+@font-face {
+  font-family:'Great Vibes';
+  src:url('./assets/great-vibes-latin-400-normal.woff2') format('woff2');
+  font-display:swap;
+}
+@font-face {
+  font-family:'Great Vibes';
+  src:url('./assets/great-vibes-vietnamese-400-normal.woff2') format('woff2');
+  unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+329,U+1EA0-1EF9;
+  font-display:swap;
+}
+
+body#top .hero .hero-content h1 {
+  font: 425 clamp(2.25rem,4.65vw,5.25rem)/1.23 var(--display);
+  letter-spacing:-.032em;
+  margin-block: .25em .42em;
+  color:#fffdf7;
+}
+body#top .hero .hero-content h1 em {
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  font: italic 435 1.02em/1.24 var(--display);
+  letter-spacing:-.035em;
+  color:#ffe6b5;
+  margin: .02em 0 0 0;
+  padding-right:.12em;
+  text-shadow:0 2px 16px #44270740;
+}
+@media(max-width:760px){
+  body#top .hero .hero-content h1 {font-size:clamp(1.8rem,9.45vw,3.5rem)}
+  body#top .hero .hero-content h1 em {margin-inline-start:0}
+}

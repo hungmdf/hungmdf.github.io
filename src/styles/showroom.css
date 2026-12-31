@@ -91,11 +91,6 @@ body#top :is(.hero-actions .solid, .space-tour-link, .catalogue-button) {
   background: white;
   border: 1px solid white;
 }
-body#top .quick-contact :is(summary, .quick-contact-zalo) {
-  background: var(--ink);
-  border-color: var(--silver);
-  color: white;
-}
 #tim-vat-lieu {
   scroll-margin-top: 110px;
 }

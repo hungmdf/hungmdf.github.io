@@ -34,6 +34,7 @@ const searchable = normalize([data.title, data.summary, data.code, data.brand, b
   data-title={data.title} data-collection={data.collection?.trim()} data-color={data.color?.trim()}
   data-surface={data.surface?.trim()} data-material={data.material?.trim()} data-thickness={data.thickness?.trim()}>
   <a class:list={['card-media', logo && 'supplier-card-media']} href={link} {...linkAttrs} tabindex="-1" aria-hidden="true">
+    {catalogueGroup && data.image && <span class="book-pages" aria-hidden="true"></span>}
     {data.image ? <img src={asset(data.image)} alt="" width="640" height="480" loading="lazy" /> :
       logo ? <PartnerLogo image={logo} brandId={id} /> :
       <span class="card-placeholder">{section === 'catalogue' ? <Icon name="book" /> : data.code || data.title}</span>}

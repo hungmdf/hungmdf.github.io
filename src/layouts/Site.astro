@@ -9,6 +9,7 @@ import '../styles/playfair.css';
 import '../styles/atelier.css';
 import '../styles/champagne.css';
 import site from '../../content/site.json';
+import SupplierLinks from '../components/SupplierLinks.astro';
 import Brand from '../components/Brand.astro';
 import Icon from '../components/Icon.astro';
 import QuickContact from '../components/QuickContact.astro';
@@ -124,7 +125,14 @@ const menuPaths = menu.map(({ href }) => href);
       <nav class="desktop-nav" aria-label="Điều hướng chính" data-nav-track>
         <span class="nav-indicator" aria-hidden="true"></span>
         {[menu.slice(0,3 + Number(!!products.length)), menu.slice(3 + Number(!!products.length))].map(group =>
-          <div class="nav-wing">{group.map(({ href, label, current }) => <a href={href} data-open={label === 'Vật liệu' ? 'menu' : undefined} aria-current={current}>
+          <div class="nav-wing">{group.map(({ href, label, current }) => label === 'Nhà cung cấp' ?
+            <div class="supplier-switch">
+              <a href={href} aria-current={current}><span class="nav-label">{label}</span></a>
+              <button type="button" aria-label="Chọn nhà cung cấp" aria-expanded="false" aria-controls="supplier-panel">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg>
+              </button>
+              <div id="supplier-panel" hidden><SupplierLinks /></div>
+            </div> : <a href={href} data-open={label === 'Vật liệu' ? 'menu' : undefined} aria-current={current}>
           <span class="nav-label"><span class="nav-label-track">
             <span>{label}</span><span aria-hidden="true">{label}</span>
           </span></span>
@@ -138,8 +146,10 @@ const menuPaths = menu.map(({ href }) => href);
           <summary class="icon-button" aria-label="Menu"><Icon name="menu" /></summary>
           <nav aria-label="Điều hướng điện thoại">
             <a href={path()}>Trang chủ</a>
-            {menu.map(({ href, label, current }, index) =>
-              <a href={href} data-open={label === 'Vật liệu' ? 'menu' : undefined} aria-current={current} style={`--menu-step:${index}`}>{label}</a>)}
+            {menu.map(({ href, label, current }, index) => <>
+              <a href={href} data-open={label === 'Vật liệu' ? 'menu' : undefined} aria-current={current} style={`--menu-step:${index}`}>{label}</a>
+              {label === 'Nhà cung cấp' && <SupplierLinks />}
+            </>)}
             <a href={path('lien-he/')} style={`--menu-step:${menu.length}`}>Liên hệ</a>
           </nav>
         </details>
@@ -176,6 +186,30 @@ const menuPaths = menu.map(({ href }) => href);
   const desktopNav = document.querySelector<HTMLElement>('[data-nav-track]');
   if (desktopNav) bindNavIndicator(desktopNav);
   startReveals();
+  const picker = document.querySelector<HTMLElement>('.supplier-switch');
+  if (picker) {
+    const toggle = picker.querySelector('button')!;
+    const panel = picker.querySelector<HTMLElement>('#supplier-panel')!;
+    let timer: number;
+    const open = (visible: boolean) => {
+      clearTimeout(timer);
+      panel.hidden = !visible;
+      toggle.setAttribute('aria-expanded',String(visible));
+    };
+    picker.onpointerenter = e => { if (e.pointerType === 'mouse') {clearTimeout(timer); timer = window.setTimeout(()=>open(true),160)} };
+    picker.onpointerleave = () => {
+      clearTimeout(timer);
+      if (!panel.contains(document.activeElement)) timer = window.setTimeout(()=>open(false),170);
+    };
+    toggle.onclick = () => open(Boolean(panel.hidden));
+    picker.onkeydown = e => {
+      if (e.key === 'Escape') { open(false); toggle.focus() }
+      if (e.key === 'ArrowDown') { e.preventDefault(); open(true); panel.querySelector('a')?.focus() }
+    };
+    picker.addEventListener('focusout',e => { if (!picker.contains(e.relatedTarget as Node)) open(false) });
+    document.addEventListener('pointerdown',e => { if (!picker.contains(e.target as Node)) open(false) });
+    window.addEventListener('pageshow',()=>open(false));
+  }
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
   menu?.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;

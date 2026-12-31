@@ -1,12 +1,12 @@
 ---
 import { asset } from '../lib/paths';
-interface Props { images: string[]; title: string; alt?: string }
-const { images, title, alt } = Astro.props;
+interface Props { images: string[]; title: string; alt?: string; detailAlt?: string }
+const { images, title, alt, detailAlt } = Astro.props;
 ---
 <div class="detail-gallery" aria-label="Ảnh sản phẩm">
   {images.map((image, index) => <a href={asset(image)} data-zoom-image
     aria-label={'Phóng to ảnh ' + (index + 1) + ' của ' + title}>
-    <img src={asset(image)} alt={index === 0 ? alt || title : title + ' · Ảnh ' + (index + 1)} width="800" height="600" loading={index ? 'lazy' : 'eager'} />
+    <img src={asset(image)} alt={index === 0 ? alt || title : detailAlt || title + ' · Ảnh ' + (index + 1)} width="800" height="600" loading={index ? 'lazy' : 'eager'} />
   </a>)}
   <dialog class="image-dialog" aria-label={'Ảnh phóng to của ' + title}>
     <form method="dialog" style="gap:8px;position:sticky;top:0">
@@ -15,6 +15,59 @@ const { images, title, alt } = Astro.props;
     <img alt="" width="800" height="600" />
   </dialog>
 </div>
+<style>
+  :global(.workbench) .detail-gallery {
+    grid-template-columns: minmax(0,1fr);
+    gap: clamp(6px, .65vw, 12px);
+    aspect-ratio: 5/4;
+    max-height: 580px;
+    width: 100%;
+  }
+  :global(.workbench) .detail-gallery:has(> a:nth-child(2)) {
+    grid-template-columns: 43fr 57fr;
+    aspect-ratio: 4/3;
+  }
+  :global(.workbench) .detail-gallery > a {
+    position: relative;
+    grid-column: auto;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: zoom-in;
+    background: var(--surface-warm);
+  }
+  :global(.workbench) .detail-gallery > a > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    border-radius: 0;
+  }
+  :global(.workbench) .detail-gallery > a::after {
+    content: "";
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    width: 32px;
+    height: 32px;
+    background: #fffefae8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23353539' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6M7 10h6M10 7v6'/%3E%3C/svg%3E") center / 18px no-repeat;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px #35230e24;
+  }
+  :global(.workbench) .detail-gallery + :global(small) {
+    display: block;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: .875rem;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    :global(.workbench) .detail-gallery > a > img {transition: transform .6s ease}
+    :global(.workbench) .detail-gallery > a:is(:hover,:focus-visible) > img {transform:scale(1.035)}
+  }
+</style>
 <script>
   document.querySelectorAll<HTMLElement>('.detail-gallery').forEach((gallery) => {
     const dialog = gallery.querySelector('dialog');

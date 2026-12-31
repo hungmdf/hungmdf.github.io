@@ -20,7 +20,7 @@ const images=[data.image,data.detailImage?.src].filter((s):s is string=>!!s);
  <div class="wrap section product-view">
  <nav class="breadcrumbs"><a href={path()}>Trang chủ</a> / <a href={path('#vat-lieu')}>Vật liệu</a></nav>
  <div class="workbench">
-   <div><ProductGallery images={images} title={data.title} alt={data.imageAlt}/><small>{data.imageCaption||'Ảnh minh họa'} · Chọn ảnh để phóng to</small></div>
+   <div><ProductGallery images={images} title={data.title} alt={data.imageAlt} detailAlt={data.detailImage?.alt}/><small>{data.imageCaption||'Ảnh minh họa'} · Chọn ảnh để phóng to</small></div>
    <div>
     <h1>{data.title}</h1><p>{data.summary}</p>
     <div class="sample-actions">

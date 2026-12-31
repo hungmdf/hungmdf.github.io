@@ -17,32 +17,46 @@ const groups = ['Tất cả','Vân gỗ','Đơn sắc','Vân đá','Vải – h�
   </div>
   <div class="line meta">
     <span role="status">{colors.length} mã màu</span>
-    <a href={source+'map-mau/'} target="_blank" rel="noopener">Bảng màu gốc ↗</a>
+    <span>Chọn mẫu để xem chi tiết</span>
   </div>
   <div class="samples">
-    {colors.map(({code,group,file,slug})=>
-      <button class="sample" data-group={group} data-code={code} data-url={source+slug+'/'} aria-haspopup="dialog">
+    {colors.map(({code,group,file})=>
+      <button class="sample" data-group={group} data-code={code} aria-haspopup="dialog">
         <span class="texture"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src={source+'wp-content/uploads/2026/11/tav-sw-'+file} alt=""/></span>
         <strong>{code}</strong><small>{group}</small>
       </button>)}
   </div>
   <button class="reset" hidden>Xem lại tất cả</button>
   <dialog aria-labelledby="sample-name">
+    <div class="viewer">
     <div class="line">
       <strong id="sample-name" aria-live="polite"></strong>
+      <button class="expand" aria-label="Toàn màn hình" title="Toàn màn hình">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+        </svg>
+      </button>
       <button class="close" aria-label="Đóng mẫu">×</button>
     </div>
-    <img class="preview" referrerpolicy="no-referrer" alt="Bề mặt vật liệu"/>
+    <div class="lens">
+      <img class="preview" draggable="false" referrerpolicy="no-referrer" alt="Bề mặt vật liệu"/>
+    </div>
+    <div class="zoom-tools">
+      <button class="minus" aria-label="Thu nhỏ">−</button>
+      <button class="ratio" aria-label="Về kích thước ban đầu">1×</button>
+      <button class="plus" aria-label="Phóng to">+</button>
+    </div>
     <div class="line">
       <button class="prev" aria-label="Mẫu trước">←</button>
       <button class="copy">Sao chép mã</button>
-      <a target="_blank" rel="noopener">Mẫu gốc ↗</a>
       <button class="next" aria-label="Mẫu sau">→</button>
     </div>
     <p>Màu trên màn hình có thể khác mẫu vật liệu thực tế.</p>
+    </div>
   </dialog>
 </section>
 <script>
+  import { bindSwatchZoom } from '../lib/swatchZoom';
   import { normalize } from '../lib/search';
   const root = document.querySelector<HTMLElement>('#ta');
   if (root) {
@@ -51,6 +65,7 @@ const groups = ['Tất cả','Vân gỗ','Đơn sắc','Vân đá','Vải – h�
     const cards = [...root.querySelectorAll<HTMLButtonElement>('.sample')];
     const reset = root.querySelector<HTMLButtonElement>('.reset')!;
     const modal = root.querySelector('dialog')!;
+    const loadPreview = bindSwatchZoom(modal);
     const copy = modal.querySelector<HTMLButtonElement>('.copy')!;
     let group = '', shown = cards, current = 0;
     const key = (s:string) => normalize(s).replace(/[\s-]/g,'');
@@ -84,11 +99,11 @@ const groups = ['Tất cả','Vân gỗ','Đơn sắc','Vân đá','Vải – h�
       current = (n+shown.length)%shown.length;
       const c = shown[current];
       modal.querySelector('strong')!.textContent = c.dataset.code+' · '+c.dataset.group;
-      modal.querySelector('img')!.src = c.querySelector('img')!.src;
-      modal.querySelector('a')!.href = c.dataset.url!;
+
       modal.querySelectorAll<HTMLButtonElement>('.prev,.next').forEach(b => b.disabled = shown.length===1);
       copy.textContent = 'Sao chép mã';
       if (!modal.open) modal.showModal();
+      loadPreview(c.querySelector('img')!.src);
     };
     cards.forEach(c => c.onclick = () => show(shown.indexOf(c)));
     modal.querySelector<HTMLButtonElement>('.close')!.onclick = () => modal.close();
@@ -119,20 +134,42 @@ const groups = ['Tất cả','Vân gỗ','Đơn sắc','Vân đá','Vải – h�
 #ta input{background:white;border:1px solid #d8cdbd;width:min(100%,270px)}
 #ta [aria-pressed=true],#ta .reset,#ta .copy{background:#342f29;color:white}
 .meta,#ta dialog p{font-size:14px;color:#695f53;margin:16px 0}
-.meta a,#ta dialog a{text-decoration:underline;text-underline-offset:4px}
+.meta{gap:4px}
 .samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:26px 18px}
 #ta .sample{text-align:left;max-width:340px;width:100%}
 .texture{display:block;overflow:hidden;border-radius:7px;background:#eeeae2;box-shadow:0 0 0 1px #372e2617}
 #ta img{display:block;width:100%;aspect-ratio:2;height:auto;object-fit:cover;font-size:13px}
 #ta .sample strong,#ta small{display:block;font-size:16px;margin-top:10px}
 #ta small{font-size:13px;margin-top:2px;color:#695f53}
-#ta dialog{margin:auto;width:min(820px,95vw);max-height:90dvh;background:#fffdf9;padding:clamp(12px,3vw,26px);border:none;border-radius:14px;color:inherit}
+#ta dialog{margin:auto;width:min(1100px,95vw);max-height:90dvh;background:#fffdf9;padding:clamp(12px,3vw,26px);border:none;border-radius:14px;color:inherit}
 #ta dialog::backdrop{background:#211c17ab;backdrop-filter:blur(5px)}
-#ta .preview{margin:12px 0;object-fit:contain;max-height:55dvh}
+#ta .lens{margin:12px auto;width:min(100%,108dvh);aspect-ratio:2;overflow:hidden;touch-action:none;user-select:none;cursor:zoom-in;background:var(--linen);border-radius:8px}
+#ta .lens.enlarged{cursor:grab}
+#ta .lens.enlarged:active{cursor:grabbing}
+#ta .preview{height:100%;object-fit:fill}
+#ta .zoom-tools{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:12px}
+#ta dialog .zoom-tools .ratio{font-size:15px;width:65px;background:none;font-variant-numeric:tabular-nums}
 #ta dialog .line{font-size:14px;gap:4px}
 #ta dialog button:not(.copy){font-size:22px;background:#f2ede5;padding:4px;width:42px}
 #ta dialog button:disabled{opacity:.4}
 #ta dialog p{margin-bottom:0}
+#sample-name{margin-right:auto;flex:1}
+#ta dialog .expand{display:grid;place-items:center}
+#ta dialog.expanded{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;overflow:hidden;animation:none}
+#ta .expanded .viewer{position:relative;width:100%;height:100%;isolation:isolate;background:var(--linen)}
+#ta .expanded .lens{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#ta .expanded .preview{max-width:none;max-height:none}
+#ta .expanded .line,#ta .expanded .zoom-tools{position:absolute;z-index:1;left:50%;translate:-50% 0;flex-wrap:nowrap;box-shadow:0 3px 18px #211c1726;background:#fffdf9ed;border-radius:30px;padding:4px;margin:0}
+#ta .expanded .line:first-child{top:max(12px,env(safe-area-inset-top));width:min(440px,96%);padding-left:16px}
+#ta .expanded .line:not(:first-child){bottom:max(12px,env(safe-area-inset-bottom));gap:10px}
+#ta .expanded .zoom-tools{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 60px)}
+#ta .expanded .copy{white-space:nowrap}
+#ta .expanded .expand svg{transform:rotate(180deg)}
+#ta .expanded p{display:none}
+@media(min-width:680px){
+  #ta .expanded .zoom-tools{bottom:max(12px,env(safe-area-inset-bottom));margin-left:-132px}
+  #ta .expanded .line:not(:first-child){margin-left:101px}
+}
 @media(max-width:700px){
   .samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
   #ta input{width:100%;order:-1;font-size:16px}

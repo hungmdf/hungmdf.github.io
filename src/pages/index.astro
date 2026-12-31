@@ -3,17 +3,15 @@ import Site from '../layouts/Site.astro';
 import EntryGrid from '../components/EntryGrid.astro';
 import Hero from '../components/Hero.astro';
 import Library from '../components/Library.astro';
-import site from '../../content/site.json';
-import PartnerLogo from '../components/PartnerLogo.astro';
 import SpaceGrid from '../components/SpaceGrid.astro';
 import '../styles/materials.css';
+import '../styles/books.css';
 import Icon from '../components/Icon.astro';
 import { published } from '../lib/content';
-import { partnerLogos } from '../lib/partner-logos';
 import { asset, path } from '../lib/paths';
 
-const [brands, categories, products, catalogues, projects, news] = await Promise.all([
-  published('brands'), published('categories'), published('products'),
+const [categories, products, catalogues, projects, news] = await Promise.all([
+  published('categories'), published('products'),
   published('catalogues'), published('projects'), published('news'),
 ]);
 const guideCategories = categories.filter(({ data }) => data.showInMaterialGuide);
@@ -22,21 +20,6 @@ const homeProducts = (featured.length ? featured : products).slice(0, 4);
 
 ---
 <Site>
-  {brands.length > 0 && <section class="partner-strip" aria-label="Nhà cung cấp">
-    <div class="wrap partners">
-      <a class="partner-index" href={path('thuong-hieu/')}>Nhà cung cấp <span aria-hidden="true">↗</span></a>
-      {brands.map((brand) => {
-        const logo = brand.data.image ? undefined : partnerLogos.get(brand.id);
-        return <a class="wordmark" data-logo={logo ? brand.id : undefined} href={path('thuong-hieu/' + brand.id + '/')} aria-label={brand.data.title}>
-          {brand.data.image ? <img src={asset(brand.data.image)} alt="" width="112" height="42" /> : logo ? (
-            <PartnerLogo image={logo} brandId={brand.id} eager />
-          ) : <span class="partner-name">{brand.data.title}</span>}
-          <span aria-hidden="true">↗</span>
-        </a>;
-      })}
-    </div>
-  </section>}
-
   <Hero hasMaterials={guideCategories.length > 0} />
   {guideCategories.length > 0 && <section class="home-light-band" id="vat-lieu"><div class="wrap section material-section">
     <div class="section-head">
@@ -72,11 +55,6 @@ const homeProducts = (featured.length ? featured : products).slice(0, 4);
     <SpaceGrid entries={projects.slice(0, 4)} />
   </div></section>}
   {news.length > 0 && <section class="wrap section" data-reveal><h2>Tin tức</h2><EntryGrid entries={news.slice(0, 3)} section="tin-tuc" /></section>}
-  <section class="wrap section introduction">
-    <h2>Hùng MDF</h2>
-    <div><p>{site.about}</p><a class="text-link" href={path('gioi-thieu/')}>Về chúng tôi ↗</a>
-    <a class="text-link" href={path('lien-he/')}>Liên hệ tư vấn ↗</a></div>
-  </section>
 </Site>
 
 <script>

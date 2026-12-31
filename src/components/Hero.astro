@@ -1,4 +1,6 @@
 ---
+import '../styles/signature.css';
+import SupplierLinks from './SupplierLinks.astro';
 import Icon from './Icon.astro';
 import site from '../../content/site.json';
 import { asset, path } from '../lib/paths';
@@ -24,21 +26,16 @@ const sizes = '100vw';
   </figure>
   <div class="wrap hero-inner">
     <div class="hero-left"><div class="hero-content">
+      <SupplierLinks />
       <p class="eyebrow"><span aria-hidden="true"></span> Ván gỗ công nghiệp &amp; nội thất</p>
       <h1><span class="hero-title-line"><span data-hero-title>{first.title}</span></span><span class="hero-title-line"><em data-hero-accent>{first.accent}</em></span></h1>
       <p data-hero-text>{first.text}</p>
-      <div class="hero-actions">
+      <div class="hero-links">
+        <div class="hero-actions">
         <a class="button solid" href={path(hasMaterials ? '#vat-lieu' : 'san-pham/')}>{hasMaterials ? 'Khám phá vật liệu' : 'Khám phá sản phẩm'} <span aria-hidden="true">↗</span></a>
         <a class="button outline" href={path('catalogue/')}><Icon name="book" /> Xem catalogue</a>
+        </div>
       </div>
-      {slides.length > 1 && <div class="hero-position">
-        <button data-step="-1" aria-label="Ảnh trước">←</button>
-        <span data-slide-number>01</span>
-        <div class="hero-track">{slides.map((_, i) => <i class:list={{current: i === 0}} />)}</div>
-        <span>{String(slides.length).padStart(2, '0')}</span>
-        <button data-step="1" aria-label="Ảnh tiếp">→</button>
-        <button data-pause>Tạm dừng</button>
-      </div>}
     </div></div>
     {slides.length > 1 && <div class="scene-wheel" role="group" aria-label="Chọn phối cảnh">
       {slides.map((s,i)=><button data-scene={i} aria-pressed={i===0?'true':'false'} aria-label={s.title+' '+s.accent}

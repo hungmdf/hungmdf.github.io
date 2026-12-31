@@ -83,9 +83,6 @@ export function bindHero(hero: HTMLElement) {
       button.style.setProperty('--slot',String(slot));
       button.setAttribute('aria-pressed',String(i===displayed));
     });
-    const number = hero.querySelector('[data-slide-number]');
-    if (number) number.textContent = String(displayed + 1).padStart(2, '0');
-    hero.querySelectorAll('.hero-track i').forEach((bar, i) => bar.classList.toggle('current', i === displayed));
     heading.textContent = next.title;
     accent.textContent = next.accent;
     copy.textContent = next.text;
@@ -141,14 +138,12 @@ export function bindHero(hero: HTMLElement) {
   schedule();
 
   const change = (step: number) => select((requested + step + slides.length) % slides.length, Math.sign(step));
-  const pause = hero.querySelector<HTMLButtonElement>('[data-pause]')!;
-  const sync = () => { hero.classList.toggle('paused',paused); pause.textContent = paused ? 'Phát tiếp' : 'Tạm dừng'; refreshAutoplay(); };
+  const sync = () => {
+    hero.classList.toggle('paused', paused);
+    refreshAutoplay();
+  };
   sync();
-  pause.onclick = () => { paused = !paused; sync(); };
   reduced.onchange = () => { if (reduced.matches) { paused = true; sync(); } };
-  hero.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => {
-    button.onclick = () => void change(Number(button.dataset.step));
-  });
   hero.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0 || !event.detail ||
       !(event.target instanceof Element) || event.target.closest('a, button')) return;
@@ -168,7 +163,6 @@ export function bindHero(hero: HTMLElement) {
       paused = !paused; sync();
       count.setAttribute('aria-live', 'polite');
       count.textContent = paused ? 'Đã tạm dừng chuyển ảnh tự động' : 'Đã bật chuyển ảnh tự động';
-      refreshAutoplay();
     }
   });
   hero.addEventListener('touchstart', (event) => {
