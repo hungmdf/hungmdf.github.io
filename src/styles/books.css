@@ -131,7 +131,23 @@ body#top .home-catalogue .catalogue-card .card-body {
     }
   }
 }
+.shelf-dots {display:none}
 @media(max-width:760px) {
+  .shelf-dots:not([hidden]) {
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-top:8px;
+  }
+  .shelf-dots span {
+    width:6px;height:6px;border-radius:50%;
+    background:transparent;
+    box-shadow:inset 0 0 0 1px #c2b7a4;
+  }
+  .shelf-dots .in-view {background:var(--turquoise);box-shadow:none}
+  @media(prefers-reduced-motion:no-preference) {
+    .shelf-dots span {transition:background-color .2s ease,box-shadow .2s ease}
+  }
   #top .home-catalogue .catalogue-intro {align-items:start}
   #top .home-catalogue .catalogue-suppliers {
     grid-auto-columns:calc(50% - 8px);

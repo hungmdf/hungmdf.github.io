@@ -147,16 +147,6 @@ body#top .section-head h2 em {color:var(--forest)}
   #top .sub-hero-with-banner::after {background:linear-gradient(90deg,#fffdf7f7,#fcf8eee6 61%,#fcf8ee88)}
   #top .hero .hero-media::after {background:linear-gradient(0deg,#281e15de,#34271d94 53%,#38291a15)}
 }
-.supplier-switch {position:relative;display:flex;align-items:center}
-#top .header .supplier-switch > a {padding-right:0}
-.supplier-switch button {display:grid;place-items:center;width:28px;height:44px;background:none;border:0;color:var(--forest);cursor:pointer}
-.supplier-switch button[aria-expanded=true] svg {transform:rotate(180deg)}
-#supplier-panel {position:absolute;top:100%;left:50%;translate:-50% 0;width:310px;padding:8px;background:var(--canvas);border:1px solid var(--line);border-radius:17px;box-shadow:0 14px 42px #49321126;z-index:2}
-@media(prefers-reduced-motion:no-preference){
-  .supplier-switch button svg {transition:transform .25s}
-  #supplier-panel:not([hidden]) {animation:suppliers-in .24s ease-out}
-  @keyframes suppliers-in {from{opacity:0;transform:translateY(-5px)}}
-}
 
 /* Keep the two calls to action and the four makers on the same axis. */
 #top .hero-links {width:min(100%,410px)}
