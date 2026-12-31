@@ -1,8 +1,7 @@
 ---
 title: Bề mặt sồi trong phòng khách
 summary: Phối vân sồi sáng với cánh tủ màu kem cho mảng TV, tủ âm tường và vách nan phòng khách.
-image: /images/ung-dung-soi-1200.webp
-cardImage: /images/ung-dung-soi-720.webp
+image: /images/ung-dung/noi-that-go-soi-ac.webp
 imageAlt: Phòng khách minh họa có tủ và vách nan vân sồi sáng cạnh sofa màu kem
 order: 1
 room: Phòng khách
@@ -18,17 +17,20 @@ panorama:
       position: [32, 43]
 materialUses:
   - area: Mảng TV và hậu kệ ở giữa
-    point: [57, 40]
-    description: Phối MDF phủ Melamine vân sồi sáng. Dùng cùng màu vân cho hậu kệ và phần tủ thấp để mảng TV liền mạch.
+    point: [63, 37]
+    surfaceCode: MS 626 EV
+    description: Vân sồi Colorado nối liền hậu kệ với tủ thấp. Đặt vân dọc ở mảng TV để tôn chiều cao của kệ.
     categories: [van-mdf, melamine]
   - area: Cánh tủ màu kem phía trên
-    point: [64, 15]
-    description: Dùng cốt MDF trong khu vực khô và chọn bề mặt kem mờ. Dán chỉ tiệp màu ở các cạnh lộ để cánh tủ trông gọn khi mở.
+    point: [65, 18]
+    surfaceCode: MS 274 SH
+    description: Cánh tủ màu kem bắt sáng nhẹ, giúp mảng tủ sát trần trông thanh thoát. Chọn chỉ cạnh cùng tông.
     categories: [van-mdf, chi-pvc]
   - area: Vách nan cạnh sofa
-    point: [15, 32]
-    description: Chọn veneer vân sồi nếu muốn giữ sắc độ gỗ tự nhiên. So mẫu bên cạnh mặt tủ vì nan và mặt phẳng bắt sáng khác nhau.
-    categories: [veneer]
+    point: [16, 41]
+    surfaceCode: MS 424 RM
+    description: Sồi Coburg đậm hơn hậu kệ một chút, tạo chiều sâu cho vách nan cạnh sofa. Chạy vân theo chiều dài từng nan.
+    categories: [melamine, chi-pvc]
 ---
 
 ## Áp dụng vào phòng khách nhà mình

@@ -1,4 +1,5 @@
 ---
+import SurfaceChip from './SurfaceChip.astro';
 import type { CollectionEntry } from 'astro:content';
 import { asset, path } from '../lib/paths';
 import SpacePanorama from './SpacePanorama.astro';
@@ -23,6 +24,10 @@ const firstRoom = entries.find(({ data }) => data.panorama);
         {data.room && <p class="space-room">{data.room}</p>}
         <h3><a href={path('cong-trinh/' + id + '/')}>{data.title} <span aria-hidden="true">↗</span></a></h3>
         {index === 0 && data.summary && <p class="space-summary">{data.summary}</p>}
+        {data.materialUses.some(use => use.surfaceCode) && <div class="surface-pair" aria-label="Phối màu An Cường gợi ý">
+          <span>An Cường</span>
+          {[...new Set(data.materialUses.map(use => use.surfaceCode))].map(code => code && <SurfaceChip code={code} compact />)}
+        </div>}
         {index === 0 && firstRoom && <a class="button space-tour-link" href={path('cong-trinh/#nhin-quanh/' + firstRoom.id)}
           data-open-panorama={showroom ? firstRoom.id : undefined} aria-haspopup={showroom ? 'dialog' : undefined}>
           Hùng MDF 360° <span aria-hidden="true">↗</span>

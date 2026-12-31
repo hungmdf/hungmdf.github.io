@@ -1,0 +1,27 @@
+---
+import colors from '../../content/an-cuong-colors.json';
+import { asset, queryUrl } from '../lib/paths';
+
+interface Props { code: string; compact?: boolean }
+const { code, compact } = Astro.props;
+const sample = colors.find(color => color.code === code);
+if (!sample) throw new Error('Thiếu mã An Cường ' + code);
+---
+<a class="surface-chip" class:list={{compact}}
+  href={queryUrl('thuong-hieu/sx3/', 'ma', code) + '#palette'}
+  aria-label={'Xem mẫu An Cường ' + code + ' · ' + sample.name}>
+  <img src={asset(sample.thumb)} alt="" width="40" height="40" loading="lazy" />
+  <span>{!compact && <small>An Cường · {sample.name}</small>}{code}</span>
+  {!compact && <span aria-hidden="true">↗</span>}
+</a>
+<style>
+  .surface-chip {
+    position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;
+    margin:5px 0 8px;color:inherit;font:650 14px/1.35 var(--sans);text-decoration:none;
+  }
+  .surface-chip img {width:40px;height:40px;object-fit:cover;border-radius:6px;border:1px solid #59402128}
+  .surface-chip small {display:block;font:500 13px/1.45 var(--sans)}
+  .surface-chip.compact {margin:0;min-height:34px;font-size:13px;gap:6px;white-space:nowrap}
+  .compact img {width:24px;height:24px;border-radius:50%}
+  .surface-chip:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:3px}
+</style>

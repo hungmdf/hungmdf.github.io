@@ -1,0 +1,1282 @@
+{
+  "MS 213 ZN": {
+    "path": "/images/an-cuong/rooms/303003334",
+    "alternate": false
+  },
+  "MS LUX529 MTQ": {
+    "path": "/images/an-cuong/rooms/303003530",
+    "alternate": false
+  },
+  "MS LUX521 MTQ": {
+    "path": "/images/an-cuong/rooms/303003522",
+    "alternate": false
+  },
+  "MS LUX522 MTQ": {
+    "path": "/images/an-cuong/rooms/303003523",
+    "alternate": false
+  },
+  "MS LUX523 MTQ": {
+    "path": "/images/an-cuong/rooms/303003524",
+    "alternate": true
+  },
+  "MS LUX524 MTQ": {
+    "path": "/images/an-cuong/rooms/303003525",
+    "alternate": true
+  },
+  "MS LUX525 MTQ": {
+    "path": "/images/an-cuong/rooms/303003526",
+    "alternate": true
+  },
+  "MS LUX526 MTQ": {
+    "path": "/images/an-cuong/rooms/303003527",
+    "alternate": false
+  },
+  "MS LUX527 MTQ": {
+    "path": "/images/an-cuong/rooms/303003528",
+    "alternate": true
+  },
+  "MS LUX528 MTQ": {
+    "path": "/images/an-cuong/rooms/303003529",
+    "alternate": false
+  },
+  "MS LUX530 MTQ": {
+    "path": "/images/an-cuong/rooms/303003531",
+    "alternate": true
+  },
+  "MS LUX531 MTQ": {
+    "path": "/images/an-cuong/rooms/303003532",
+    "alternate": true
+  },
+  "MS LUX532 MTQ": {
+    "path": "/images/an-cuong/rooms/303003533",
+    "alternate": true
+  },
+  "MS LUX533 MTQ": {
+    "path": "/images/an-cuong/rooms/303003534",
+    "alternate": true
+  },
+  "MS LUX534 MTQ": {
+    "path": "/images/an-cuong/rooms/303003535",
+    "alternate": true
+  },
+  "MS 521 NWM": {
+    "path": "/images/an-cuong/rooms/303003536",
+    "alternate": false
+  },
+  "MS 522 NWM": {
+    "path": "/images/an-cuong/rooms/303003537",
+    "alternate": true
+  },
+  "MS 523 NWM": {
+    "path": "/images/an-cuong/rooms/303003538",
+    "alternate": true
+  },
+  "MS 524 NWM": {
+    "path": "/images/an-cuong/rooms/303003539",
+    "alternate": true
+  },
+  "MS 525 NWM": {
+    "path": "/images/an-cuong/rooms/303003540",
+    "alternate": false
+  },
+  "MS 526 NWM": {
+    "path": "/images/an-cuong/rooms/303003541",
+    "alternate": true
+  },
+  "MS 527 NWM": {
+    "path": "/images/an-cuong/rooms/303003542",
+    "alternate": true
+  },
+  "MS 528 NWM": {
+    "path": "/images/an-cuong/rooms/303003543",
+    "alternate": true
+  },
+  "MS 529 NWM": {
+    "path": "/images/an-cuong/rooms/303003544",
+    "alternate": true
+  },
+  "MS 530 NWM": {
+    "path": "/images/an-cuong/rooms/303003545",
+    "alternate": true
+  },
+  "MS 531 NWM": {
+    "path": "/images/an-cuong/rooms/303003546",
+    "alternate": true
+  },
+  "MS 532 NWM": {
+    "path": "/images/an-cuong/rooms/303003547",
+    "alternate": true
+  },
+  "MS 533 NWM": {
+    "path": "/images/an-cuong/rooms/303003548",
+    "alternate": true
+  },
+  "MS 534 NWM": {
+    "path": "/images/an-cuong/rooms/303003549",
+    "alternate": true
+  },
+  "MS 461 SC01": {
+    "path": "/images/an-cuong/rooms/303003307",
+    "alternate": false
+  },
+  "MS 462 SC01": {
+    "path": "/images/an-cuong/rooms/303003308",
+    "alternate": true
+  },
+  "MS 463 SC01": {
+    "path": "/images/an-cuong/rooms/303003309",
+    "alternate": false
+  },
+  "MS 464 SC01": {
+    "path": "/images/an-cuong/rooms/303003310",
+    "alternate": true
+  },
+  "MS 471 SC03": {
+    "path": "/images/an-cuong/rooms/303003314",
+    "alternate": false
+  },
+  "MS 472 SC03": {
+    "path": "/images/an-cuong/rooms/303003315",
+    "alternate": false
+  },
+  "MS 473 SC03": {
+    "path": "/images/an-cuong/rooms/303003316",
+    "alternate": false
+  },
+  "MS 474 SC03": {
+    "path": "/images/an-cuong/rooms/303003317",
+    "alternate": false
+  },
+  "MS 489 SC06": {
+    "path": "/images/an-cuong/rooms/303003456",
+    "alternate": false
+  },
+  "MS 487 SC05": {
+    "path": "/images/an-cuong/rooms/303003454",
+    "alternate": false
+  },
+  "MS 488 SC05": {
+    "path": "/images/an-cuong/rooms/303003455",
+    "alternate": false
+  },
+  "MS 490 SC06": {
+    "path": "/images/an-cuong/rooms/303003457",
+    "alternate": false
+  },
+  "MS 333 SC": {
+    "path": "/images/an-cuong/rooms/303000118",
+    "alternate": false
+  },
+  "MS 426 SC": {
+    "path": "/images/an-cuong/rooms/303000169",
+    "alternate": false
+  },
+  "MS 432 SC": {
+    "path": "/images/an-cuong/rooms/303000175",
+    "alternate": false
+  },
+  "MS 465 SC04": {
+    "path": "/images/an-cuong/rooms/303003318",
+    "alternate": false
+  },
+  "MS 466 SC04": {
+    "path": "/images/an-cuong/rooms/303003319",
+    "alternate": false
+  },
+  "MS 491 SC07": {
+    "path": "/images/an-cuong/rooms/303003458",
+    "alternate": false
+  },
+  "MS 492 SC07": {
+    "path": "/images/an-cuong/rooms/303003459",
+    "alternate": false
+  },
+  "MS 493 SC07": {
+    "path": "/images/an-cuong/rooms/303003460",
+    "alternate": false
+  },
+  "MS 467 SC04": {
+    "path": "/images/an-cuong/rooms/303003320",
+    "alternate": true
+  },
+  "MS 468 SC02": {
+    "path": "/images/an-cuong/rooms/303003311",
+    "alternate": false
+  },
+  "MS 469 SC02": {
+    "path": "/images/an-cuong/rooms/303003312",
+    "alternate": false
+  },
+  "MS 470 SC02": {
+    "path": "/images/an-cuong/rooms/303003313",
+    "alternate": false
+  },
+  "MS 452 SMM": {
+    "path": "/images/an-cuong/rooms/303003322",
+    "alternate": false
+  },
+  "MS 324 T": {
+    "path": "/images/an-cuong/rooms/303000113",
+    "alternate": false
+  },
+  "MS 453 SMM": {
+    "path": "/images/an-cuong/rooms/303003323",
+    "alternate": false
+  },
+  "MS 607 MM": {
+    "path": "/images/an-cuong/rooms/303000221",
+    "alternate": false
+  },
+  "MS 608 EV": {
+    "path": "/images/an-cuong/rooms/303000222",
+    "alternate": true
+  },
+  "MS 609 EV": {
+    "path": "/images/an-cuong/rooms/303000223",
+    "alternate": false
+  },
+  "MS 601 MM": {
+    "path": "/images/an-cuong/rooms/303000215",
+    "alternate": true
+  },
+  "MS 604 RM": {
+    "path": "/images/an-cuong/rooms/303000218",
+    "alternate": false
+  },
+  "MS 605 RM": {
+    "path": "/images/an-cuong/rooms/303000219",
+    "alternate": false
+  },
+  "MS 384 T": {
+    "path": "/images/an-cuong/rooms/303000138",
+    "alternate": false
+  },
+  "MS 476 SHG": {
+    "path": "/images/an-cuong/rooms/303003360",
+    "alternate": false
+  },
+  "MS 770 SH": {
+    "path": "/images/an-cuong/rooms/303000253",
+    "alternate": true
+  },
+  "MS 771 EV": {
+    "path": "/images/an-cuong/rooms/303000254",
+    "alternate": true
+  },
+  "MS 436 SMM": {
+    "path": "/images/an-cuong/rooms/303000179",
+    "alternate": false
+  },
+  "MS 434 SMM": {
+    "path": "/images/an-cuong/rooms/303000177",
+    "alternate": false
+  },
+  "MS 483 SHG": {
+    "path": "/images/an-cuong/rooms/303003370",
+    "alternate": true
+  },
+  "MS 4009 RL": {
+    "path": "/images/an-cuong/rooms/303003451",
+    "alternate": false
+  },
+  "MS 4016 RL": {
+    "path": "/images/an-cuong/rooms/303003453",
+    "alternate": true
+  },
+  "MS 23029 NV": {
+    "path": "/images/an-cuong/rooms/303000100",
+    "alternate": false
+  },
+  "MS 433 SMM": {
+    "path": "/images/an-cuong/rooms/303000176",
+    "alternate": false
+  },
+  "MS 435 SMM": {
+    "path": "/images/an-cuong/rooms/303000178",
+    "alternate": false
+  },
+  "MS 401 PL": {
+    "path": "/images/an-cuong/rooms/303000144",
+    "alternate": true
+  },
+  "MS 402 PL": {
+    "path": "/images/an-cuong/rooms/303000145",
+    "alternate": false
+  },
+  "MS 403 PL": {
+    "path": "/images/an-cuong/rooms/303000146",
+    "alternate": false
+  },
+  "MS 404 PL": {
+    "path": "/images/an-cuong/rooms/303000147",
+    "alternate": false
+  },
+  "MS 405 PL": {
+    "path": "/images/an-cuong/rooms/303000148",
+    "alternate": false
+  },
+  "MS 406 PL": {
+    "path": "/images/an-cuong/rooms/303000149",
+    "alternate": false
+  },
+  "MS 407 PL": {
+    "path": "/images/an-cuong/rooms/303000150",
+    "alternate": false
+  },
+  "MS 408 PL": {
+    "path": "/images/an-cuong/rooms/303000151",
+    "alternate": false
+  },
+  "MS 23015 T": {
+    "path": "/images/an-cuong/rooms/303000098",
+    "alternate": false
+  },
+  "MS 501 MM": {
+    "path": "/images/an-cuong/rooms/303000195",
+    "alternate": false
+  },
+  "MS 502 MM": {
+    "path": "/images/an-cuong/rooms/303000196",
+    "alternate": false
+  },
+  "MS 503 MM": {
+    "path": "/images/an-cuong/rooms/303000197",
+    "alternate": false
+  },
+  "MS 504 MM": {
+    "path": "/images/an-cuong/rooms/303000198",
+    "alternate": false
+  },
+  "MS 325 T": {
+    "path": "/images/an-cuong/rooms/303000114",
+    "alternate": false
+  },
+  "MS 2165 T": {
+    "path": "/images/an-cuong/rooms/303000094",
+    "alternate": true
+  },
+  "MS 328 WG": {
+    "path": "/images/an-cuong/rooms/303000115",
+    "alternate": false
+  },
+  "MS 425 RL": {
+    "path": "/images/an-cuong/rooms/303000168",
+    "alternate": false
+  },
+  "MS 428 RL": {
+    "path": "/images/an-cuong/rooms/303000171",
+    "alternate": false
+  },
+  "MS 437 SMM": {
+    "path": "/images/an-cuong/rooms/303000180",
+    "alternate": false
+  },
+  "MS 443 RL": {
+    "path": "/images/an-cuong/rooms/303000185",
+    "alternate": false
+  },
+  "MS 444 RL": {
+    "path": "/images/an-cuong/rooms/303000186",
+    "alternate": false
+  },
+  "MS 445 RL": {
+    "path": "/images/an-cuong/rooms/303000187",
+    "alternate": false
+  },
+  "MS 439 RL": {
+    "path": "/images/an-cuong/rooms/303000181",
+    "alternate": false
+  },
+  "MS 415 EV": {
+    "path": "/images/an-cuong/rooms/303000158",
+    "alternate": false
+  },
+  "MS 416 EV": {
+    "path": "/images/an-cuong/rooms/303000159",
+    "alternate": false
+  },
+  "MS 417 EV": {
+    "path": "/images/an-cuong/rooms/303000160",
+    "alternate": false
+  },
+  "MS 418 EV": {
+    "path": "/images/an-cuong/rooms/303000161",
+    "alternate": false
+  },
+  "MS 423 RM": {
+    "path": "/images/an-cuong/rooms/303000166",
+    "alternate": false
+  },
+  "MS 424 RM": {
+    "path": "/images/an-cuong/rooms/303000167",
+    "alternate": false
+  },
+  "MS 10083 T": {
+    "path": "/images/an-cuong/rooms/303000072",
+    "alternate": false
+  },
+  "MS 611 EV": {
+    "path": "/images/an-cuong/rooms/303000225",
+    "alternate": false
+  },
+  "MS 626 EV": {
+    "path": "/images/an-cuong/rooms/303000234",
+    "alternate": false
+  },
+  "MS 627 EV": {
+    "path": "/images/an-cuong/rooms/303000235",
+    "alternate": false
+  },
+  "MS 631 EV": {
+    "path": "/images/an-cuong/rooms/303000238",
+    "alternate": true
+  },
+  "MS 10084 T": {
+    "path": "/images/an-cuong/rooms/303000073",
+    "alternate": false
+  },
+  "MS 419 RM": {
+    "path": "/images/an-cuong/rooms/303000162",
+    "alternate": false
+  },
+  "MS 420 RM": {
+    "path": "/images/an-cuong/rooms/303000163",
+    "alternate": true
+  },
+  "MS 421 RM": {
+    "path": "/images/an-cuong/rooms/303000164",
+    "alternate": false
+  },
+  "MS 422 RM": {
+    "path": "/images/an-cuong/rooms/303000165",
+    "alternate": true
+  },
+  "MS 484 RL": {
+    "path": "/images/an-cuong/rooms/303003384",
+    "alternate": false
+  },
+  "MS 485 RL": {
+    "path": "/images/an-cuong/rooms/303003385",
+    "alternate": false
+  },
+  "MS 427 RL": {
+    "path": "/images/an-cuong/rooms/303000170",
+    "alternate": false
+  },
+  "MS 495 EL": {
+    "path": "/images/an-cuong/rooms/303003448",
+    "alternate": false
+  },
+  "MS 518 MM": {
+    "path": "/images/an-cuong/rooms/303000212",
+    "alternate": false
+  },
+  "MS 441 RL": {
+    "path": "/images/an-cuong/rooms/303000183",
+    "alternate": false
+  },
+  "MS 475 NWM": {
+    "path": "/images/an-cuong/rooms/303003356",
+    "alternate": false
+  },
+  "MS 479 NWM": {
+    "path": "/images/an-cuong/rooms/303003357",
+    "alternate": false
+  },
+  "MS 455 NWG": {
+    "path": "/images/an-cuong/rooms/303003329",
+    "alternate": false
+  },
+  "MS 477 NWM": {
+    "path": "/images/an-cuong/rooms/303003358",
+    "alternate": false
+  },
+  "MS 513 MM": {
+    "path": "/images/an-cuong/rooms/303000207",
+    "alternate": false
+  },
+  "MS 623 EV": {
+    "path": "/images/an-cuong/rooms/303000232",
+    "alternate": false
+  },
+  "MS 388 EV": {
+    "path": "/images/an-cuong/rooms/303000141",
+    "alternate": false
+  },
+  "MS 390 EV": {
+    "path": "/images/an-cuong/rooms/303000143",
+    "alternate": true
+  },
+  "MS 619 EV": {
+    "path": "/images/an-cuong/rooms/303000229",
+    "alternate": true
+  },
+  "MS 624 EV": {
+    "path": "/images/an-cuong/rooms/303000233",
+    "alternate": true
+  },
+  "MS 442 RL": {
+    "path": "/images/an-cuong/rooms/303000184",
+    "alternate": false
+  },
+  "MS 4013 RL": {
+    "path": "/images/an-cuong/rooms/303003452",
+    "alternate": false
+  },
+  "MS 4025 RL": {
+    "path": "/images/an-cuong/rooms/303003450",
+    "alternate": true
+  },
+  "MS 4006 RL": {
+    "path": "/images/an-cuong/rooms/303003449",
+    "alternate": true
+  },
+  "MS 620 WN": {
+    "path": "/images/an-cuong/rooms/303000230",
+    "alternate": false
+  },
+  "MS 630 WN": {
+    "path": "/images/an-cuong/rooms/303000237",
+    "alternate": false
+  },
+  "MS 640 WN": {
+    "path": "/images/an-cuong/rooms/303000240",
+    "alternate": false
+  },
+  "MS 650 WN": {
+    "path": "/images/an-cuong/rooms/303000246",
+    "alternate": true
+  },
+  "MS 610 RM": {
+    "path": "/images/an-cuong/rooms/303000224",
+    "alternate": true
+  },
+  "MS 622 RM": {
+    "path": "/images/an-cuong/rooms/303000231",
+    "alternate": true
+  },
+  "MS 4012 NWM": {
+    "path": "/images/an-cuong/rooms/303003364",
+    "alternate": false
+  },
+  "MS 481 NWM": {
+    "path": "/images/an-cuong/rooms/303003359",
+    "alternate": false
+  },
+  "MS 482 NWM": {
+    "path": "/images/an-cuong/rooms/303003369",
+    "alternate": true
+  },
+  "MS 386 T": {
+    "path": "/images/an-cuong/rooms/303000140",
+    "alternate": false
+  },
+  "MS 642 T": {
+    "path": "/images/an-cuong/rooms/303000242",
+    "alternate": true
+  },
+  "MS 2340 T": {
+    "path": "/images/an-cuong/rooms/303000102",
+    "alternate": false
+  },
+  "MS 389 SL": {
+    "path": "/images/an-cuong/rooms/303000142",
+    "alternate": false
+  },
+  "MS 447 SL": {
+    "path": "/images/an-cuong/rooms/303000189",
+    "alternate": false
+  },
+  "MS 347 PL": {
+    "path": "/images/an-cuong/rooms/303000129",
+    "alternate": true
+  },
+  "MS 9223 NV": {
+    "path": "/images/an-cuong/rooms/303000260",
+    "alternate": false
+  },
+  "MS 457 NV": {
+    "path": "/images/an-cuong/rooms/303003328",
+    "alternate": false
+  },
+  "MS 031 WN": {
+    "path": "/images/an-cuong/rooms/303000061",
+    "alternate": false
+  },
+  "MS 4038 NWM": {
+    "path": "/images/an-cuong/rooms/303003365",
+    "alternate": false
+  },
+  "MS 410 MM": {
+    "path": "/images/an-cuong/rooms/303000153",
+    "alternate": false
+  },
+  "MS 411 MM": {
+    "path": "/images/an-cuong/rooms/303000154",
+    "alternate": false
+  },
+  "MS 412 MM": {
+    "path": "/images/an-cuong/rooms/303000155",
+    "alternate": false
+  },
+  "MS 413 MM": {
+    "path": "/images/an-cuong/rooms/303000156",
+    "alternate": false
+  },
+  "MS 414 MM": {
+    "path": "/images/an-cuong/rooms/303000157",
+    "alternate": true
+  },
+  "MS 4002 SHG": {
+    "path": "/images/an-cuong/rooms/303003363",
+    "alternate": true
+  },
+  "MS 4030 NWM": {
+    "path": "/images/an-cuong/rooms/303003368",
+    "alternate": false
+  },
+  "MS 4028 NWM": {
+    "path": "/images/an-cuong/rooms/303003366",
+    "alternate": false
+  },
+  "MS 614 EV": {
+    "path": "/images/an-cuong/rooms/303000228",
+    "alternate": false
+  },
+  "MS 4029 NWM": {
+    "path": "/images/an-cuong/rooms/303003367",
+    "alternate": false
+  },
+  "MS 440 NWG": {
+    "path": "/images/an-cuong/rooms/303000182",
+    "alternate": false
+  },
+  "MS 448 NWG": {
+    "path": "/images/an-cuong/rooms/303000190",
+    "alternate": false
+  },
+  "MS 612 EV": {
+    "path": "/images/an-cuong/rooms/303000226",
+    "alternate": false
+  },
+  "MS 613 EV": {
+    "path": "/images/an-cuong/rooms/303000227",
+    "alternate": false
+  },
+  "MS 336 WG": {
+    "path": "/images/an-cuong/rooms/303000124",
+    "alternate": false
+  },
+  "MS 329 EV": {
+    "path": "/images/an-cuong/rooms/303000116",
+    "alternate": false
+  },
+  "MS 494 NWG": {
+    "path": "/images/an-cuong/rooms/303003447",
+    "alternate": false
+  },
+  "MS 330 PL": {
+    "path": "/images/an-cuong/rooms/303000117",
+    "alternate": true
+  },
+  "MS 338 T": {
+    "path": "/images/an-cuong/rooms/303000126",
+    "alternate": false
+  },
+  "MS 338 RM": {
+    "path": "/images/an-cuong/rooms/303000290",
+    "alternate": true
+  },
+  "MS 334 NV": {
+    "path": "/images/an-cuong/rooms/303000122",
+    "alternate": true
+  },
+  "MS 335 WG": {
+    "path": "/images/an-cuong/rooms/303000123",
+    "alternate": true
+  },
+  "MS 331 EV": {
+    "path": "/images/an-cuong/rooms/303000119",
+    "alternate": false
+  },
+  "MS 333 PL": {
+    "path": "/images/an-cuong/rooms/303000121",
+    "alternate": false
+  },
+  "MS 429 RL": {
+    "path": "/images/an-cuong/rooms/303000172",
+    "alternate": false
+  },
+  "MS 426 PL": {
+    "path": "/images/an-cuong/rooms/303003471",
+    "alternate": false
+  },
+  "MS 432 PL": {
+    "path": "/images/an-cuong/rooms/303003472",
+    "alternate": false
+  },
+  "MS 332 RM": {
+    "path": "/images/an-cuong/rooms/303000120",
+    "alternate": true
+  },
+  "MS 456 RM": {
+    "path": "/images/an-cuong/rooms/303003330",
+    "alternate": false
+  },
+  "MS 454 RL": {
+    "path": "/images/an-cuong/rooms/303003327",
+    "alternate": false
+  },
+  "MS 4601 T": {
+    "path": "/images/an-cuong/rooms/303000193",
+    "alternate": false
+  },
+  "MS 625 T": {
+    "path": "/images/an-cuong/rooms/303000289",
+    "alternate": false
+  },
+  "MS 9206 T": {
+    "path": "/images/an-cuong/rooms/303003465",
+    "alternate": false
+  },
+  "MS 01012 T": {
+    "path": "/images/an-cuong/rooms/303000054",
+    "alternate": false
+  },
+  "MS 478 SHG": {
+    "path": "/images/an-cuong/rooms/303003362",
+    "alternate": false
+  },
+  "MS 24006 NV": {
+    "path": "/images/an-cuong/rooms/303000105",
+    "alternate": false
+  },
+  "MS 480 SHG": {
+    "path": "/images/an-cuong/rooms/303003361",
+    "alternate": false
+  },
+  "MS LUX024 AZN": {
+    "path": "/images/an-cuong/rooms/303003483",
+    "alternate": false
+  },
+  "MS LUX025 AZN": {
+    "path": "/images/an-cuong/rooms/303003484",
+    "alternate": false
+  },
+  "MS LUX230 AZN": {
+    "path": "/images/an-cuong/rooms/303003485",
+    "alternate": false
+  },
+  "MS LUX231 AZN": {
+    "path": "/images/an-cuong/rooms/303003486",
+    "alternate": true
+  },
+  "MS LUX232 AZN": {
+    "path": "/images/an-cuong/rooms/303003487",
+    "alternate": true
+  },
+  "MS LUX233 AZN": {
+    "path": "/images/an-cuong/rooms/303003488",
+    "alternate": false
+  },
+  "MS LUX234 AZN": {
+    "path": "/images/an-cuong/rooms/303003489",
+    "alternate": false
+  },
+  "MS LUX235 AZN": {
+    "path": "/images/an-cuong/rooms/303003490",
+    "alternate": true
+  },
+  "MS LUX236 AZN": {
+    "path": "/images/an-cuong/rooms/303003491",
+    "alternate": true
+  },
+  "MS LUX024 MTD": {
+    "path": "/images/an-cuong/rooms/303003492",
+    "alternate": false
+  },
+  "MS LUX025 MTD": {
+    "path": "/images/an-cuong/rooms/303003493",
+    "alternate": true
+  },
+  "MS LUX230 MTD": {
+    "path": "/images/an-cuong/rooms/303003494",
+    "alternate": false
+  },
+  "MS LUX233 MTD": {
+    "path": "/images/an-cuong/rooms/303003497",
+    "alternate": true
+  },
+  "MS LUX231 MTD": {
+    "path": "/images/an-cuong/rooms/303003495",
+    "alternate": false
+  },
+  "MS LUX232 MTD": {
+    "path": "/images/an-cuong/rooms/303003496",
+    "alternate": false
+  },
+  "MS LUX234 MTD": {
+    "path": "/images/an-cuong/rooms/303003498",
+    "alternate": true
+  },
+  "MS LUX235 MTD": {
+    "path": "/images/an-cuong/rooms/303003499",
+    "alternate": true
+  },
+  "MS LUX236 MTD": {
+    "path": "/images/an-cuong/rooms/303003500",
+    "alternate": true
+  },
+  "MS 101 LU": {
+    "path": "/images/an-cuong/rooms/303003344",
+    "alternate": true
+  },
+  "MS 104 LU": {
+    "path": "/images/an-cuong/rooms/303003374",
+    "alternate": false
+  },
+  "MS 203 LU": {
+    "path": "/images/an-cuong/rooms/303003376",
+    "alternate": false
+  },
+  "MS 233 LU": {
+    "path": "/images/an-cuong/rooms/303003479",
+    "alternate": false
+  },
+  "MS 234 LU": {
+    "path": "/images/an-cuong/rooms/303003480",
+    "alternate": false
+  },
+  "MS 235 LU": {
+    "path": "/images/an-cuong/rooms/303003481",
+    "alternate": false
+  },
+  "MS 236 LU": {
+    "path": "/images/an-cuong/rooms/303003482",
+    "alternate": false
+  },
+  "MS 231 LU": {
+    "path": "/images/an-cuong/rooms/303003477",
+    "alternate": false
+  },
+  "MS 232 LU": {
+    "path": "/images/an-cuong/rooms/303003478",
+    "alternate": true
+  },
+  "MS 446 FR": {
+    "path": "/images/an-cuong/rooms/303000188",
+    "alternate": false
+  },
+  "MS 449 FR": {
+    "path": "/images/an-cuong/rooms/303000191",
+    "alternate": false
+  },
+  "MS 450 FR": {
+    "path": "/images/an-cuong/rooms/303000192",
+    "alternate": false
+  },
+  "MS 999 FR": {
+    "path": "/images/an-cuong/rooms/303003521",
+    "alternate": true
+  },
+  "MS 996 FR": {
+    "path": "/images/an-cuong/rooms/303003519",
+    "alternate": false
+  },
+  "MS 998 FR": {
+    "path": "/images/an-cuong/rooms/303003520",
+    "alternate": true
+  },
+  "MS 486 FR": {
+    "path": "/images/an-cuong/rooms/303003386",
+    "alternate": false
+  },
+  "MS 9326 FR": {
+    "path": "/images/an-cuong/rooms/303003387",
+    "alternate": true
+  },
+  "MS 991 FR": {
+    "path": "/images/an-cuong/rooms/303003608",
+    "alternate": true
+  },
+  "MS 992 FR": {
+    "path": "/images/an-cuong/rooms/303003609",
+    "alternate": false
+  },
+  "MS 250 SH": {
+    "path": "/images/an-cuong/rooms/303003571",
+    "alternate": true
+  },
+  "MS 253 SH": {
+    "path": "/images/an-cuong/rooms/303003572",
+    "alternate": false
+  },
+  "MS 275 SH": {
+    "path": "/images/an-cuong/rooms/303003589",
+    "alternate": true
+  },
+  "MS 274 SH": {
+    "path": "/images/an-cuong/rooms/303003579",
+    "alternate": true
+  },
+  "MS 258 SH": {
+    "path": "/images/an-cuong/rooms/303003575",
+    "alternate": false
+  },
+  "MS 254 SH": {
+    "path": "/images/an-cuong/rooms/303003573",
+    "alternate": true
+  },
+  "MS 256 SH": {
+    "path": "/images/an-cuong/rooms/303003574",
+    "alternate": false
+  },
+  "MS 259 SH": {
+    "path": "/images/an-cuong/rooms/303003576",
+    "alternate": true
+  },
+  "MS 262 SH": {
+    "path": "/images/an-cuong/rooms/303003577",
+    "alternate": true
+  },
+  "MS 263 SH": {
+    "path": "/images/an-cuong/rooms/303003578",
+    "alternate": true
+  },
+  "MS 279 SMM": {
+    "path": "/images/an-cuong/rooms/303003593",
+    "alternate": true
+  },
+  "MS 280 SMM": {
+    "path": "/images/an-cuong/rooms/303003594",
+    "alternate": true
+  },
+  "MS 281 SMM": {
+    "path": "/images/an-cuong/rooms/303003595",
+    "alternate": true
+  },
+  "MS 276 SMM": {
+    "path": "/images/an-cuong/rooms/303003590",
+    "alternate": true
+  },
+  "MS 277 SMM": {
+    "path": "/images/an-cuong/rooms/303003591",
+    "alternate": true
+  },
+  "MS 278 SMM": {
+    "path": "/images/an-cuong/rooms/303003592",
+    "alternate": true
+  },
+  "MS 212 ZN": {
+    "path": "/images/an-cuong/rooms/303003333",
+    "alternate": false
+  },
+  "MS 214 ZN": {
+    "path": "/images/an-cuong/rooms/303003335",
+    "alternate": false
+  },
+  "MS 222 ZN": {
+    "path": "/images/an-cuong/rooms/303003341",
+    "alternate": false
+  },
+  "MS 217 ZN": {
+    "path": "/images/an-cuong/rooms/303003338",
+    "alternate": false
+  },
+  "MS 215 ZN": {
+    "path": "/images/an-cuong/rooms/303003336",
+    "alternate": false
+  },
+  "MS 216 ZN": {
+    "path": "/images/an-cuong/rooms/303003337",
+    "alternate": false
+  },
+  "MS 083 T": {
+    "path": "/images/an-cuong/rooms/303000070",
+    "alternate": false
+  },
+  "MS 021 T": {
+    "path": "/images/an-cuong/rooms/303000055",
+    "alternate": false
+  },
+  "MS 220-1 T": {
+    "path": "/images/an-cuong/rooms/303000095",
+    "alternate": false
+  },
+  "MS 050 T": {
+    "path": "/images/an-cuong/rooms/303000066",
+    "alternate": false
+  },
+  "MS 032 T": {
+    "path": "/images/an-cuong/rooms/303000062",
+    "alternate": true
+  },
+  "MS 030 SH": {
+    "path": "/images/an-cuong/rooms/303000060",
+    "alternate": false
+  },
+  "MS 103 MM": {
+    "path": "/images/an-cuong/rooms/303000322",
+    "alternate": false
+  },
+  "MS 104 MM": {
+    "path": "/images/an-cuong/rooms/303000321",
+    "alternate": false
+  },
+  "MS 106 MM": {
+    "path": "/images/an-cuong/rooms/303000323",
+    "alternate": false
+  },
+  "MS 024 MM": {
+    "path": "/images/an-cuong/rooms/303000056",
+    "alternate": false
+  },
+  "MS 202 MM": {
+    "path": "/images/an-cuong/rooms/303000325",
+    "alternate": false
+  },
+  "MS 025 MM": {
+    "path": "/images/an-cuong/rooms/303000057",
+    "alternate": false
+  },
+  "MS 101 MM": {
+    "path": "/images/an-cuong/rooms/303000324",
+    "alternate": false
+  },
+  "MS 220-1 MM": {
+    "path": "/images/an-cuong/rooms/303000330",
+    "alternate": true
+  },
+  "MS 025 SMM": {
+    "path": "/images/an-cuong/rooms/303000316",
+    "alternate": false
+  },
+  "MS 220-1 SMM": {
+    "path": "/images/an-cuong/rooms/303000320",
+    "alternate": true
+  },
+  "MS 024 SMM": {
+    "path": "/images/an-cuong/rooms/303000312",
+    "alternate": false
+  },
+  "MS 106 SMM": {
+    "path": "/images/an-cuong/rooms/303000309",
+    "alternate": true
+  },
+  "MS 203 SMM": {
+    "path": "/images/an-cuong/rooms/303000315",
+    "alternate": true
+  },
+  "MS 202 SMM": {
+    "path": "/images/an-cuong/rooms/303000313",
+    "alternate": false
+  },
+  "MS 205 SMM": {
+    "path": "/images/an-cuong/rooms/303000314",
+    "alternate": false
+  },
+  "MS 101 SMM": {
+    "path": "/images/an-cuong/rooms/303000311",
+    "alternate": false
+  },
+  "MS 104 SMM": {
+    "path": "/images/an-cuong/rooms/303000307",
+    "alternate": false
+  },
+  "MS 103 SMM": {
+    "path": "/images/an-cuong/rooms/303000308",
+    "alternate": false
+  },
+  "MS 107 SMM": {
+    "path": "/images/an-cuong/rooms/303000310",
+    "alternate": false
+  },
+  "MS 101 T": {
+    "path": "/images/an-cuong/rooms/303000074",
+    "alternate": false
+  },
+  "MS 104 T": {
+    "path": "/images/an-cuong/rooms/303000076",
+    "alternate": false
+  },
+  "MS 104 SH": {
+    "path": "/images/an-cuong/rooms/303000298",
+    "alternate": true
+  },
+  "MS 104 PL": {
+    "path": "/images/an-cuong/rooms/303000299",
+    "alternate": false
+  },
+  "MS 101 FL": {
+    "path": "/images/an-cuong/rooms/303000296",
+    "alternate": false
+  },
+  "MS 101 PL": {
+    "path": "/images/an-cuong/rooms/303000293",
+    "alternate": false
+  },
+  "MS 101 S": {
+    "path": "/images/an-cuong/rooms/303000295",
+    "alternate": true
+  },
+  "MS 101 SH": {
+    "path": "/images/an-cuong/rooms/303000294",
+    "alternate": true
+  },
+  "MS 103 T": {
+    "path": "/images/an-cuong/rooms/303000075",
+    "alternate": false
+  },
+  "MS 105 G": {
+    "path": "/images/an-cuong/rooms/303000077",
+    "alternate": false
+  },
+  "MS 106 SH": {
+    "path": "/images/an-cuong/rooms/303000078",
+    "alternate": true
+  },
+  "MS 120 PL": {
+    "path": "/images/an-cuong/rooms/303000305",
+    "alternate": false
+  },
+  "MS 221 PL": {
+    "path": "/images/an-cuong/rooms/303000303",
+    "alternate": false
+  },
+  "MS 9205 S": {
+    "path": "/images/an-cuong/rooms/303000257",
+    "alternate": false
+  },
+  "MS 203 T": {
+    "path": "/images/an-cuong/rooms/303000090",
+    "alternate": false
+  },
+  "MS 202 S": {
+    "path": "/images/an-cuong/rooms/303000089",
+    "alternate": false
+  },
+  "MS 205 SH": {
+    "path": "/images/an-cuong/rooms/303000092",
+    "alternate": false
+  },
+  "MS 206 SH": {
+    "path": "/images/an-cuong/rooms/303000093",
+    "alternate": false
+  },
+  "MS 200 T": {
+    "path": "/images/an-cuong/rooms/303000331",
+    "alternate": false
+  },
+  "MS 200 NV": {
+    "path": "/images/an-cuong/rooms/303000087",
+    "alternate": false
+  },
+  "MS 201 S": {
+    "path": "/images/an-cuong/rooms/303000088",
+    "alternate": false
+  },
+  "MS 204 SH": {
+    "path": "/images/an-cuong/rooms/303000091",
+    "alternate": false
+  },
+  "MS 460 XM": {
+    "path": "/images/an-cuong/rooms/303003326",
+    "alternate": false
+  },
+  "MS LUX458 MTL": {
+    "path": "/images/an-cuong/rooms/303003503",
+    "alternate": false
+  },
+  "MS LUX460 MTL": {
+    "path": "/images/an-cuong/rooms/303003505",
+    "alternate": false
+  },
+  "MS 459 XM": {
+    "path": "/images/an-cuong/rooms/303003325",
+    "alternate": false
+  },
+  "MS LUX459 MTL": {
+    "path": "/images/an-cuong/rooms/303003504",
+    "alternate": false
+  },
+  "MS 458 XM": {
+    "path": "/images/an-cuong/rooms/303003324",
+    "alternate": false
+  },
+  "MS LUX431 MTL": {
+    "path": "/images/an-cuong/rooms/303003501",
+    "alternate": false
+  },
+  "MS LUX430 MTL": {
+    "path": "/images/an-cuong/rooms/303003502",
+    "alternate": false
+  },
+  "MS 430 BT": {
+    "path": "/images/an-cuong/rooms/303000173",
+    "alternate": false
+  },
+  "MS 431 BT": {
+    "path": "/images/an-cuong/rooms/303000174",
+    "alternate": false
+  },
+  "MS 5011 SMM": {
+    "path": "/images/an-cuong/rooms/303003461",
+    "alternate": false
+  },
+  "MS 5001 SMM": {
+    "path": "/images/an-cuong/rooms/303003299",
+    "alternate": false
+  },
+  "MS 5007 SMM": {
+    "path": "/images/an-cuong/rooms/303003303",
+    "alternate": false
+  },
+  "MS LUX5010 SLT": {
+    "path": "/images/an-cuong/rooms/303003510",
+    "alternate": true
+  },
+  "MS LUX5009 SLT": {
+    "path": "/images/an-cuong/rooms/303003509",
+    "alternate": true
+  },
+  "MS 5009 SMM": {
+    "path": "/images/an-cuong/rooms/303003305",
+    "alternate": false
+  },
+  "MS 5013 SMM": {
+    "path": "/images/an-cuong/rooms/303003463",
+    "alternate": false
+  },
+  "MS 5010 SMM": {
+    "path": "/images/an-cuong/rooms/303003306",
+    "alternate": false
+  },
+  "MS 5012 SMM": {
+    "path": "/images/an-cuong/rooms/303003462",
+    "alternate": false
+  },
+  "MS 5004 SMM": {
+    "path": "/images/an-cuong/rooms/303003301",
+    "alternate": false
+  },
+  "MS LUX5004 SLT": {
+    "path": "/images/an-cuong/rooms/303003507",
+    "alternate": false
+  },
+  "MS 5014 SMM": {
+    "path": "/images/an-cuong/rooms/303003464",
+    "alternate": false
+  },
+  "MS 230 PL": {
+    "path": "/images/an-cuong/rooms/303000306",
+    "alternate": false
+  },
+  "MS 230 S": {
+    "path": "/images/an-cuong/rooms/303000097",
+    "alternate": false
+  },
+  "MS 230 LU": {
+    "path": "/images/an-cuong/rooms/303003383",
+    "alternate": false
+  }
+}

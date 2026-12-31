@@ -1,8 +1,7 @@
 ---
 title: Tủ bếp chữ L vân sồi và màu kem
 summary: Dùng vân gỗ cho tủ dưới và màu kem cho tủ trên để bếp căn hộ sáng mà vẫn có điểm nhấn.
-image: /images/ung-dung/bep-can-ho.webp
-cardImage: /images/ung-dung/bep-can-ho-nho.webp
+image: /images/ung-dung/bep-can-ho-ac.webp
 imageAlt: Bếp chữ L minh họa có tủ dưới vân sồi, tủ trên màu kem và chậu rửa trên mặt bàn sáng
 order: 2
 room: Phòng bếp
@@ -18,16 +17,19 @@ panorama:
       position: [73, 70]
 materialUses:
   - area: Cánh tủ dưới vân gỗ
-    point: [19, 70]
-    description: Tham khảo cốt ván chống ẩm phủ Laminate vân sồi mờ. Chọn và so chỉ PVC tiệp vân dọc cạnh cánh thường xuyên cầm nắm.
-    categories: [van-lmr, laminate, chi-pvc]
+    point: [20, 77]
+    surfaceCode: MS 626 EV
+    description: Sồi Colorado ấm màu ở dãy tủ dưới, hợp với mặt bếp sáng. Dùng chỉ đồng màu ở mép cánh.
+    categories: [van-lmr, melamine, chi-pvc]
   - area: Cánh tủ trên màu kem
-    point: [52, 18]
-    description: Dùng Melamine kem mờ cho mặt nhìn nhẹ. Nếu thích hiệu ứng phản sáng, xem thử Acrylic màu kem dưới đèn bếp.
-    categories: [melamine, acrylic]
+    point: [49, 21]
+    surfaceCode: MS 274 SH
+    description: Màu kem Crema dịu dưới đèn bếp và cân bằng sắc gỗ của dãy tủ dưới.
+    categories: [melamine]
   - area: Khoang chậu rửa ở góc bếp
-    point: [76, 58]
-    description: Chọn cốt riêng theo điều kiện ẩm và bàn với thợ về mép cắt quanh đường ống, vị trí có thể bị nước đọng và cách hoàn thiện góc tủ.
+    point: [66, 77]
+    surfaceCode: MS 626 EV
+    description: Giữ cùng vân sồi trên cánh khoang chậu. Chọn cốt phù hợp với độ ẩm và bịt kín các mép cắt quanh đường ống.
     categories: [van-lmr, plywood]
 ---
 

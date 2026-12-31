@@ -15,6 +15,13 @@
   transition:transform .7s var(--ease-out)
 }
 .space-card-copy{padding:clamp(13px,1.8vw,23px)}
+.surface-pair{display:flex;align-items:center;flex-wrap:wrap;gap:2px 14px;margin-top:12px}
+.surface-pair>span{flex-basis:100%;font:500 13px/1.4 var(--sans)}
+@media(min-width:761px){
+  .spaces-grid .space-card:not(.space-card-feature){display:flex;flex-direction:column}
+  .space-card:not(.space-card-feature) .space-card-copy{display:flex;flex-direction:column;flex:1}
+  .space-card:not(.space-card-feature) .surface-pair{margin-top:auto;padding-top:12px}
+}
 .space-card h3{
   margin-top:5px;color:var(--title-color);font:500 var(--type-subheading)/1.12 var(--sans);
   text-wrap:balance;
@@ -186,4 +193,12 @@
   .space-card:not(.space-card-feature) h3{font-size:1.125rem}
   .space-card:not(.space-card-feature) h3 a span{width:22px;height:22px;font-size:15px}
   .space-point{width:40px;height:40px}
+}
+
+@media(max-width:760px){
+  .spaces-grid .space-card:not(.space-card-feature) {
+    grid-column:1/-1;display:grid;grid-template-columns:34% minmax(0,1fr);
+  }
+  .spaces-grid .space-card:not(.space-card-feature) .space-image {aspect-ratio:auto;height:100%}
+  .space-card:not(.space-card-feature) .surface-pair {gap:2px 10px}
 }

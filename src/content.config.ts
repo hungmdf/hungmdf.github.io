@@ -85,6 +85,7 @@ export const collections = {
       }).optional(),
       materialUses: z.array(z.object({
         area: z.string().trim().min(1),
+        surfaceCode: z.string().trim().optional(),
         description: z.string().trim().min(1),
         categories: z.array(slug).default([]),
         point: z.tuple([z.number().min(5).max(95), z.number().min(5).max(95)]).optional(),

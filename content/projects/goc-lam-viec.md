@@ -1,8 +1,7 @@
 ---
 title: Bàn làm việc và kệ ở góc cửa sổ
 summary: Tận dụng góc sáng với mặt bàn vân gỗ, hộc kéo màu nhạt và kệ mở cùng tông.
-image: /images/ung-dung/goc-lam-viec.webp
-cardImage: /images/ung-dung/goc-lam-viec-nho.webp
+image: /images/ung-dung/goc-lam-viec-ac.webp
 imageAlt: Góc làm việc minh họa cạnh cửa sổ, có mặt bàn vân sồi, hộc kéo sáng màu và hai kệ mở
 order: 4
 room: Góc làm việc
@@ -18,17 +17,20 @@ panorama:
       position: [49, 44]
 materialUses:
   - area: Mặt bàn và cạnh phía trước
-    point: [48, 53]
-    description: Dùng Laminate vân sồi nếu muốn phối cùng kệ, hoặc chọn ván cao su ghép nếu thích vân gỗ thật. Chốt kiểu hoàn thiện cạnh theo vật liệu đã chọn.
-    categories: [laminate, van-cao-su-ghep, chi-pvc]
+    point: [50, 59]
+    surfaceCode: MS 475 NWM
+    description: Sồi Princess sáng màu đón ánh sáng cửa sổ. Chạy vân dọc chiều dài bàn và chọn chỉ cạnh cùng tông.
+    categories: [melamine, chi-pvc]
   - area: Hộc kéo sáng dưới bàn
-    point: [72, 71]
-    description: Phối MDF phủ Melamine màu sáng để cân bằng mặt bàn vân gỗ. Chọn chỉ cạnh cùng màu với mặt hộc.
+    point: [78, 76]
+    surfaceCode: MS 9205 S
+    description: Màu trắng ngà làm nhẹ phần hộc kéo và giữ sự tập trung vào mặt bàn.
     categories: [van-mdf, melamine, chi-pvc]
   - area: Kệ mở phía trên
-    point: [57, 29]
-    description: Dùng cùng vân với mặt bàn. Chọn chiều sâu theo sách và vật dụng cần đặt, rồi xác định vị trí đỡ theo tải dự kiến và loại tường.
-    categories: [laminate, plywood]
+    point: [55, 33]
+    surfaceCode: MS 475 NWM
+    description: Dùng cùng vân sồi với mặt bàn để nối hai tầng kệ. Chọn vị trí giá đỡ theo tải sách và loại tường.
+    categories: [melamine, plywood]
 ---
 
 ## Áp dụng vào góc nhỏ nhà mình

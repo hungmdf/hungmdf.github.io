@@ -1,6 +1,6 @@
+import { surfaceLoader, surfaceShader } from './panoramaSurfaces';
 type Point = { x: number; y: number };
 const turn = Math.PI * 2;
-const defaultPitch = -.12;
 const defaultFov = 1.32;
 const maxCanvasSide = 3840;
 const maxCanvasPixels = 3840 * 2160;
@@ -14,6 +14,7 @@ uniform vec2 texel;
 uniform vec2 angles;
 uniform float lens;
 const float PI = 3.14159265359;
+${surfaceShader}
 
 void main() {
   vec2 uv = (gl_FragCoord.xy * 2.0 - resolution) / resolution.y;
@@ -31,7 +32,8 @@ void main() {
     texture2D(panorama, map - vec2(0.0, texel.y)).rgb
   ) * .25;
   vec3 detail = clamp(center - nearby, vec3(-.075), vec3(.075));
-  gl_FragColor = vec4(clamp(center + .9 * detail, 0.0, 1.0), 1.0);
+  vec3 surface = finish(center,map,detail);
+  gl_FragColor = vec4(clamp(surface + .9 * detail, 0.0, 1.0), 1.0);
 }
 `;
 
@@ -61,6 +63,7 @@ export function bindPanorama(stage: HTMLElement, canvas: HTMLCanvasElement, onPo
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error('Invalid panorama program');
   gl.useProgram(program);
+  const loadSurfaces = surfaceLoader(gl, program);
   gl.deleteShader(vs);
   gl.deleteShader(fs);
   gl.bindBuffer(gl.ARRAY_BUFFER, frame);
@@ -80,6 +83,7 @@ export function bindPanorama(stage: HTMLElement, canvas: HTMLCanvasElement, onPo
   const lens = gl.getUniformLocation(program, 'lens');
   let markers: { node: HTMLElement; point: number; yaw: number; pitch: number }[] = [];
   let startYaw = 0;
+  let defaultPitch = -.12;
   let yaw = 0;
   let pitch = defaultPitch;
   let fov = defaultFov;
@@ -165,13 +169,13 @@ export function bindPanorama(stage: HTMLElement, canvas: HTMLCanvasElement, onPo
     update();
   }
 
-  async function load(src: string, heading: number, signal: AbortSignal) {
+  async function load(src: string, heading: number, signal: AbortSignal, room: string, sheets: string[]) {
     ready = false;
     reset();
     const bitmap = new Image();
     const compact = src.replace(/-decor-8192\.webp$/, '-decor-4096.webp');
     bitmap.src = maxTextureSize < 8192 ? compact : src;
-    await bitmap.decode();
+    await Promise.all([bitmap.decode(), loadSurfaces(room,sheets,signal,bitmap).catch(error => console.warn('Surface preview unavailable',error))]);
     if (signal.aborted) return;
     if (Math.abs(bitmap.naturalWidth / bitmap.naturalHeight - 2) > .025) throw new Error('Invalid panorama ratio');
     gl!.texImage2D(gl!.TEXTURE_2D, 0, gl!.RGBA, gl!.RGBA, gl!.UNSIGNED_BYTE, bitmap);
@@ -182,6 +186,7 @@ export function bindPanorama(stage: HTMLElement, canvas: HTMLCanvasElement, onPo
       yaw: (Number(node.dataset.yaw) / 100 - .5) * turn, pitch: (.5 - Number(node.dataset.pitch) / 100) * Math.PI,
     }));
     ready = true;
+    defaultPitch = room === 'goc-lam-viec' ? -.26 : -.12;
     startYaw = (heading / 100 - .5) * turn;
     reset();
   }

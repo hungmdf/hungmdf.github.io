@@ -1,9 +1,13 @@
+import type { scenes } from './materialScenes';
 export function bindSwatchZoom(modal: HTMLDialogElement) {
   const stage = modal.querySelector<HTMLElement>('.lens')!;
   const viewer = modal.querySelector<HTMLElement>('.viewer')!;
   const expand = modal.querySelector<HTMLButtonElement>('.expand')!;
   let expanded = false, aspect = 2;
-  const img = stage.querySelector('img')!;
+  const surface = stage.querySelector<HTMLElement>('.zoom-surface')!;
+  const img = surface.querySelector('img')!;
+  const doors = surface.querySelector<HTMLElement>('.doors')!;
+  const material = doors.querySelector('img')!;
   const minus = modal.querySelector<HTMLButtonElement>('.minus')!;
   const plus = modal.querySelector<HTMLButtonElement>('.plus')!;
   const ratio = modal.querySelector<HTMLButtonElement>('.ratio')!;
@@ -14,11 +18,11 @@ export function bindSwatchZoom(modal: HTMLDialogElement) {
     const w = stage.clientWidth, h = stage.clientHeight;
     const width = expanded ? Math.max(w, h*aspect) : w;
     const height = expanded ? Math.max(h, w/aspect) : h;
-    img.style.width = width+'px';
-    img.style.height = height+'px';
+    surface.style.width = width+'px';
+    surface.style.height = height+'px';
     x = clamp(x, (width*scale-w)/2);
     y = clamp(y, (height*scale-h)/2);
-    img.style.transform = 'translate('+x+'px,'+y+'px) scale('+scale+')';
+    surface.style.transform = 'translate('+x+'px,'+y+'px) scale('+scale+')';
     stage.classList.toggle('enlarged',expanded || scale>1);
     ratio.textContent = Number(scale.toFixed(1))+'×';
     minus.disabled = scale<=1;
@@ -110,16 +114,24 @@ export function bindSwatchZoom(modal: HTMLDialogElement) {
     render();
   });
   modal.addEventListener('close',()=>{version++; fingers.clear(); img.removeAttribute('src')});
-  return (thumb:string, original?:string) => {
+  return (thumb:string, original?:string, room?:typeof scenes[number]) => {
     const request = ++version;
     fingers.clear();
     zoom(1);
-    img.src = thumb;
+    doors.hidden = !room;
+    img.alt = room ? 'Mô phỏng bề mặt nội thất' : 'Ảnh mẫu vật liệu';
+    const target = room ? material : img;
+    if (room) {
+      doors.style.clipPath = room.mask;
+      img.src = room.url+'-1600.webp';
+      doors.style.setProperty('--light', 'url('+img.src+')');
+    }
+    target.src = thumb;
     const full = new Image();
     full.referrerPolicy = 'no-referrer';
     full.onload = () => {
       if (version!==request || !modal.open || (!original && full.naturalWidth<=768)) return;
-      img.src = full.src;
+      target.src = full.src;
     };
     full.src = original ?? thumb.replace(/-768x\d+\./,'.');
   };

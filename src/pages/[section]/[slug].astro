@@ -1,4 +1,5 @@
 ---
+import SurfaceChip from '../../components/SurfaceChip.astro';
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import SupplierColors from '../../components/SupplierColors.astro';
@@ -106,8 +107,9 @@ const hasPalette = ['sx1', 'sx2', 'sx3', 'sx4', 'sx5', 'sx6'].includes(entry.id)
         </figure>}
         {entry.data.materialUses.length > 0 && <section class="space-guide">
           <h2 data-type-reveal>Vật liệu theo từng <em>vị trí</em></h2>
-          {entry.data.materialUses.map(({ area, description, categories, point }, index) => <div class="space-use" id={'vi-tri-' + (index + 1)} tabindex="-1">
+          {entry.data.materialUses.map(({ area, description, surfaceCode, categories, point }, index) => <div class="space-use" id={'vi-tri-' + (index + 1)} tabindex="-1">
             <h3>{entry.data.image && point && <span class="space-use-number" aria-hidden="true">{index + 1}</span>}{area}</h3>
+            {surfaceCode && <SurfaceChip code={surfaceCode} />}
             <p>{description}</p>
             {categories.some((id) => guideCategories.has(id)) && <ul class="space-material-links">
               {categories.filter((id) => guideCategories.has(id)).map((id) => <li>

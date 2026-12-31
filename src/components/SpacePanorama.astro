@@ -1,4 +1,6 @@
 ---
+import SurfaceChip from './SurfaceChip.astro';
+import colors from '../../content/an-cuong-colors.json';
 import type { CollectionEntry } from 'astro:content';
 import { published } from '../lib/content';
 import { asset, path } from '../lib/paths';
@@ -42,6 +44,10 @@ const categories = new Map((await published('categories')).filter(({ data }) => 
       {rooms.map((room) => {
         const points = room.panorama.points.filter(({ section }) => room.materialUses[section - 1]);
         return <section class="panorama-room-guide" data-room-guide={room.id} data-title={room.title}
+          data-sheets={JSON.stringify(room.materialUses.map(use => {
+            const sample = colors.find(color => color.code === use.surfaceCode);
+            return sample && asset(sample.thumb.replace('/an-cuong/', '/an-cuong/sheets/'));
+          }))}
           data-src={asset(room.panorama.src)} data-heading={room.panorama.heading} data-fallback={room.image && asset(room.image)}
           data-alt={room.imageAlt || room.title} hidden>
           <template>
@@ -56,9 +62,10 @@ const categories = new Map((await published('categories')).filter(({ data }) => 
             </div>
           </div>
           {points.map(({ section }) => {
-            const { area, description, categories: uses } = room.materialUses[section - 1];
+            const { area, description, surfaceCode, categories: uses } = room.materialUses[section - 1];
             return <article data-point-description={section} hidden>
               <h3>{area}</h3>
+              {surfaceCode && <SurfaceChip code={surfaceCode} />}
               <p>{description}</p>
               <ul class="space-material-links">
                 {uses.filter((id) => categories.has(id)).map((id) => <li>
@@ -160,7 +167,8 @@ const categories = new Map((await published('categories')).filter(({ data }) => 
           if (signal.aborted) return;
           renderer ??= bindPanorama(stage!, canvas!, (point) => selectPoint(point));
         }
-        await renderer.load(room.dataset.src ?? '', Number(room.dataset.heading), signal);
+        await renderer.load(room.dataset.src ?? '', Number(room.dataset.heading), signal,
+          room.dataset.roomGuide ?? '', JSON.parse(room.dataset.sheets ?? '[]'));
         if (signal.aborted) return;
         stage!.setAttribute('data-ready', '');
         status!.textContent = '';
