@@ -19,7 +19,10 @@
   --space: 8px;
   --pad: clamp(20px, 6vw, 128px);
   --gap: clamp(16px, 2vw, 32px);
-  --type-heading: clamp(2rem, 1.2rem + 2.4vw, 3.75rem);
+  --type-heading: clamp(1.875rem, 1.38rem + 2.15vw, 3.45rem);
+  --type-subheading: clamp(1.125rem, 1rem + 0.55vw, 1.625rem);
+  --type-label: clamp(0.875rem, 0.83rem + 0.2vw, 1rem);
+  --type-page: clamp(2rem, 1.55rem + 2.5vw, 4rem);
   --type-copy: clamp(1rem, 0.96rem + 0.12vw, 1.1rem);
   --snap: 160ms ease-out;
   --glide: 320ms var(--ease-out);
@@ -28,7 +31,9 @@ body#top {
   --forest: #755331;
   --deep: #171a1d;
   --ink: #171a1d;
-  font-weight: 480;
+  font-weight: 470;
+  line-height: 1.65;
+  font-kerning: normal;
 }
 body#top .wrap:not(.partners) {
   width: min(calc(100% - var(--pad) * 2), 1536px);
@@ -36,9 +41,10 @@ body#top .wrap:not(.partners) {
 body#top :is(h1, h2, h3, h1 em, h2 em) {
   font-family: var(--sans);
   font-style: normal;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
-  font-weight: 680;
+  letter-spacing: -0.018em;
+  line-height: 1.28;
+  font-weight: 640;
+  text-wrap: balance;
 }
 body#top :is(h1, h2) em {
   font-size: 1em;
@@ -59,7 +65,7 @@ body#top
 }
 body#top .button {
   min-height: 44px;
-  font-weight: 720;
+  font-weight: 670;
   letter-spacing: 0;
   transition:
     background-color var(--snap),
@@ -80,17 +86,19 @@ body#top .space-tour-link {
   background: var(--ink);
   border: 1px solid var(--ink);
 }
-body#top :is(.hero-actions .solid, .quote-link, .space-tour-link, .catalogue-button) {
+body#top :is(.hero-actions .solid, .space-tour-link, .catalogue-button) {
   color: var(--ink);
   background: white;
   border: 1px solid white;
 }
-body#top .quick-contact :is(summary,.quick-contact-zalo) {
+body#top .quick-contact :is(summary, .quick-contact-zalo) {
   background: var(--ink);
   border-color: var(--silver);
   color: white;
 }
-#tim-vat-lieu { scroll-margin-top: 110px; }
+#tim-vat-lieu {
+  scroll-margin-top: 110px;
+}
 body#top .header .contact-link {
   background: none;
   color: white;
@@ -103,7 +111,7 @@ body#top .header .nav-row {
 }
 body#top .desktop-nav a {
   padding-inline: 9px;
-  font-size: clamp(14px, 1.03vw, 17px);
+  font-size: clamp(0.9rem, 0.72rem + 0.35vw, 1.05rem);
   font-weight: 620;
 }
 .header .brand img {
@@ -121,12 +129,6 @@ body#top .desktop-nav a {
   background: var(--turquoise);
   transform-origin: left;
   scale: 0 1;
-}
-.nav-actions .quote-link {
-  padding: 8px 15px;
-  white-space: nowrap;
-  gap: 4px;
-  font-size: 15px;
 }
 .mobile-nav nav button {
   background: none;
@@ -168,7 +170,7 @@ body#top .desktop-nav a {
   text-shadow: none;
 }
 #top .hero .hero-content > .eyebrow {
-  font: 660 clamp(11px, 1vw, 14px)/1.4 var(--sans);
+  font: 650 clamp(0.75rem, 0.66rem + 0.32vw, 0.94rem)/1.5 var(--sans);
   letter-spacing: 0.115em;
   text-transform: uppercase;
   color: #fff;
@@ -312,7 +314,7 @@ body#top .button:not(:disabled):hover {
 }
 #top .sub-hero h1,
 #top .product-view h1 {
-  font-size: clamp(32px, 4vw, 68px);
+  font-size: var(--type-page);
 }
 #top .sub-hero-dark {
   background-color: var(--ink);
@@ -623,7 +625,7 @@ body#top .button:not(:disabled):hover {
 }
 .workbench summary {
   cursor: pointer;
-  font-weight: 720;
+  font-weight: 670;
   min-height: 44px;
 }
 .workbench .specs {
@@ -715,13 +717,6 @@ body#top .button:not(:disabled):hover {
   }
   #top .header .brand img {
     width: clamp(104px, 31vw, 156px);
-  }
-  #top .nav-actions .quote-link {
-    padding: 6px 9px;
-    font-size: 13px;
-  }
-  #top .nav-actions .quote-link span {
-    display: none;
   }
   #top .partners {
     display: grid;

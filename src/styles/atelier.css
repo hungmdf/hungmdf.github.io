@@ -1,7 +1,7 @@
 /* A photographic index with circular scene previews. */
 body#top {
   --linen: #faf8f4;
-  --display: 'Cormorant Garamond', Georgia, serif;
+  --display: 'Playfair Display Variable', Georgia, serif;
 }
 #top .hero-inner {
   position: relative;
@@ -15,14 +15,13 @@ body#top {
     linear-gradient(0deg, #1a161392, transparent 32%);
 }
 #top .hero .hero-content h1 {
-  font-size: clamp(46px, 5.35vw, 100px);
-  font-weight: 640;
-  letter-spacing: -0.055em;
+  font: 490 clamp(2.6rem, 5vw, 5.65rem)/1.16 var(--display);
+  letter-spacing: -0.032em;
 }
 body#top .hero h1 em,
 body#top :is(.section-head, .catalogue-intro) h2 em {
-  font: italic 500 1.14em/1.04 var(--display);
-  letter-spacing: -0.04em;
+  font: italic 465 1em/1.18 var(--display);
+  letter-spacing: -0.025em;
   color: #865e3d;
 }
 body#top .hero h1 em,
@@ -30,8 +29,8 @@ body#top .home-catalogue .catalogue-intro h2 em {
   color: #f7dec1;
 }
 #top :is(.section-head, .catalogue-intro) h2 {
-  font: 500 clamp(42px, 4.4vw, 80px)/1.06 var(--display);
-  letter-spacing: -0.045em;
+  font: 510 var(--type-heading)/1.18 var(--display);
+  letter-spacing: -0.028em;
 }
 #top .hero-actions .button {
   border-radius: 32px;
@@ -265,25 +264,12 @@ body#top .home-catalogue .catalogue-intro h2 em {
 .samples a:hover h3 span {
   translate: 3px -3px;
 }
-.library .sample-actions {
-  border: none;
-  padding: 0;
-  justify-content: space-between;
-  margin: 0;
-}
-#top .library .sample-actions button {
-  padding: 0 4px;
-  font-size: 14px;
-  color: #504a43;
-}
-#top .library .sample-actions button[aria-pressed='true'] {
-  color: white;
-  background: var(--steel);
-  padding-inline: 8px;
-}
-#top .library .sample-actions .bookmark {
+#top .library .bookmark {
   position: absolute;
   top: 10px;
+  padding: 0;
+  border: none;
+  color: var(--ink);
   right: 10px;
   display: grid;
   place-items: center;
@@ -341,7 +327,7 @@ body#top .home-catalogue .catalogue-intro h2 em {
     background: linear-gradient(0deg, #15110eed, #1512109e 55%, #19130f30);
   }
   #top .hero .hero-content h1 {
-    font-size: clamp(33px, 8.5vw, 53px);
+    font-size: clamp(1.95rem, 9.1vw, 3.25rem);
   }
   #top .hero-left {
     padding: 130px 0 92px;
@@ -391,20 +377,13 @@ body#top .home-catalogue .catalogue-intro h2 em {
     aspect-ratio: 0.82;
   }
   .samples article h3 {
-    font-size: 17px;
+    font-size: clamp(1rem, 4.35vw, 1.25rem);
     padding: 38% 10px 14px;
   }
   .samples h3 span {
     display: none;
   }
-  #top .library .sample-actions button {
-    font-size: 12px;
-    padding: 0 2px;
-  }
-  #top .library .sample-actions button[aria-pressed='true'] {
-    padding-inline: 2px;
-  }
-  #top .library .sample-actions .bookmark {
+  #top .library .bookmark {
     top: 4px;
     right: 4px;
     scale: 0.84;
@@ -454,7 +433,7 @@ body:has(#facets.show) .quick-contact {
     padding-bottom: 5px;
     border-top: 1px solid #dfdad3;
   }
-  #top .library .sample-actions .bookmark {
+  #top .library .bookmark {
     scale: 1;
     background: radial-gradient(circle, #fff 53%, transparent 56%);
     backdrop-filter: none;
@@ -471,5 +450,108 @@ body:has(#facets.show) .quick-contact {
 @media (prefers-reduced-motion: no-preference) {
   .scene-wheel button {
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Use display type for editorial copy and sans for controls and measurements. */
+body#top :is(.sub-hero, .product-view, .supplier-library-head) h1,
+body#top :is(.introduction, .about-copy, .related, .prose, .space-guide, .space-article, .home-products) h2,
+body#top .space-card-feature h3 {
+  font-family: var(--display);
+  font-weight: 510;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+body#top .sub-hero h1 em,
+body#top .space-guide h2 em {
+  font: italic 465 1em/1.2 var(--display);
+  letter-spacing: -0.02em;
+}
+body#top .space-card-feature h3 {
+  font-size: clamp(1.68rem, 1.15rem + 1.65vw, 3.15rem);
+}
+body#top .space-card:not(.space-card-feature) h3,
+body#top .card-body h3 {
+  font: 550 var(--type-subheading)/1.27 var(--display);
+}
+#top .samples h3 {
+  font-weight: 610;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+#top .hero-title-line em {
+  padding-right: 0.12em;
+}
+#top .hero .hero-content > p[data-hero-text],
+#top .heading-main p,
+.space-summary,
+.prose p {
+  text-wrap: pretty;
+  line-height: 1.62;
+}
+#top .breadcrumbs,
+#top .breadcrumbs a,
+#top .footer-inner :is(a, p, button),
+#top .card-body :is(small, p),
+#top .panorama-dialog button:not(.space-point),
+#top .space-room {
+  font-size: var(--type-label);
+  line-height: 1.5;
+}
+#top .space-tour-link {
+  font-size: var(--type-label);
+}
+#top :is(input, textarea, select) {
+  font-family: var(--sans);
+  font-size: 1rem;
+}
+#top :is(.specs, #comparison, .panorama-guide, .hero-position, .pdf-workspace) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#top .specs :is(dt, dd),
+#comparison table,
+#top .panorama-guide article p {
+  font-size: clamp(0.9375rem, 0.875rem + 0.25vw, 1.0625rem);
+  line-height: 1.55;
+}
+#top .panorama-header h2 {
+  font-size: clamp(1.125rem, 0.95rem + 1.15vw, 2rem);
+}
+#top .panorama-guide h3,
+#top .studio h2 {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
+  line-height: 1.3;
+}
+#top .studio :is(label, small),
+#top .studio .result small {
+  font-size: var(--type-label);
+  line-height: 1.5;
+}
+@media (max-width: 760px) {
+  #top .header .nav-row {
+    min-height: 64px;
+  }
+  #top .hero .hero-content > .eyebrow {
+    letter-spacing: 0.05em;
+  }
+  #top .hero .hero-content > p[data-hero-text] {
+    font-size: 1rem;
+  }
+  #top .library-actions button,
+  #counts {
+    font-size: 0.875rem;
+  }
+  #top .samples article h3 {
+    padding-inline: 10px;
+  }
+  #top .hero-actions .button {
+    font-size: clamp(0.8125rem, 3.45vw, 0.9375rem);
+  }
+  body#top .space-card:not(.space-card-feature) h3,
+  body#top .card-body h3 {
+    font-size: clamp(1.125rem, 4.5vw, 1.375rem);
+  }
+  #top .space-use h3 {
+    font-size: 1.0625rem;
   }
 }

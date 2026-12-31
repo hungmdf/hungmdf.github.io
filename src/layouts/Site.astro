@@ -5,7 +5,7 @@ import '../styles/editorial.css';
 import '../styles/refinement.css';
 import '../styles/manrope.css';
 import '../styles/showroom.css';
-import '../styles/editorial-font.css';
+import '../styles/playfair.css';
 import '../styles/atelier.css';
 import site from '../../content/site.json';
 import Brand from '../components/Brand.astro';
@@ -131,7 +131,6 @@ const menuPaths = menu.map(({ href }) => href);
       <div class="nav-actions">
         <a class="icon-button" href={path(searchPage[0])} data-open="search" aria-label="Tìm kiếm toàn trang"><Icon name="search" /></a>
         <a class="icon-button" href={path('yeu-thich/')} aria-label="Sản phẩm yêu thích"><Icon name="heart" /></a>
-        <button class="button solid quote-link" data-open="quote">Báo giá <span data-total="quote"></span></button>
         <a class="button contact-link" href={path('lien-he/')}>Liên hệ <span aria-hidden="true">↗</span></a>
         <details class="mobile-nav">
           <summary class="icon-button" aria-label="Menu"><Icon name="menu" /></summary>

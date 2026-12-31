@@ -32,11 +32,7 @@ const groups=[...new Set(materials.map(m=>m.group))];
         <h3>{m.title}<span aria-hidden="true">↗</span></h3>
       </a>
       <p class="reason" hidden></p>
-      <div class="sample-actions">
-        <button data-list="compare" data-id={m.id}>So sánh</button>
-        <button class="bookmark" data-list="save" data-id={m.id} aria-label={'Lưu '+m.title} title="Lưu yêu thích"><Icon name="heart" /></button>
-        <button data-list="quote" data-id={m.id}>Báo giá</button>
-      </div>
+      <button class="bookmark" data-list="save" data-id={m.id} aria-label={'Lưu '+m.title} title="Lưu yêu thích"><Icon name="heart" /></button>
     </article>)}
   </div>
   <button class="button outline" id="more">Xem tất cả vật liệu</button>
