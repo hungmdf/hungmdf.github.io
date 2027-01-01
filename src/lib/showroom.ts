@@ -34,16 +34,12 @@ export async function library() {
       );
       const group = groups[data.group || 'khac'];
       const specs = [...data.specs, ...data.variants];
-      if (data.group === 'loi-van')
-        specs.unshift(
-          { label: 'Khổ tấm chuẩn', value: '1.220 × 2.440 mm' },
-          { label: 'Độ dày phổ thông', value: '8–17 mm' },
-        );
       const thickness = data.guideThickness;
       const sizes = thickness.map((t) => t + ' mm');
       return {
         id,
         title: data.title,
+        preview: asset(data.image || ""),
         image: asset(
           existsSync('public/images/samples/' + id + '.webp')
             ? '/images/samples/' + id + '.webp'

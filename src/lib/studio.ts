@@ -282,8 +282,7 @@ if (field) {
   if (legacy && byId(legacy)) location.replace(byId(legacy)!.url);
   const filters = Array.from(document.querySelectorAll<HTMLSelectElement>('#facets select'));
   const [group, room, need, thickness] = filters;
-  const more = get('#more'),
-    drawer = get('#facets'),
+  const drawer = get('#facets'),
     trigger = get('.finder .mobile-filters');
   // Keep the floating chat shortcut clear of controls at the bottom of the screen.
   const library = get('.library');
@@ -314,7 +313,6 @@ if (field) {
         changed();
       }),
   );
-  let expanded = false;
   function update() {
     for (const tab of tabs) tab.setAttribute('aria-pressed', String(group.value === tab.dataset.group));
     const active = filters.slice(1).filter((f) => f.value).length;
@@ -326,25 +324,23 @@ if (field) {
       const reason = getReason(m, need.value);
       const match =
         (!thickness.value ||
-          m.thickness.includes(thickness.value) ||
-          (m.core && Number(thickness.value) >= 8 && Number(thickness.value) <= 17)) &&
+          m.thickness.includes(thickness.value)) &&
         matches(m, field.value) &&
         (!group.value || m.group === group.value) &&
         (!room.value || use) &&
         (!need.value || reason);
-      const why = card.querySelector<HTMLElement>('.reason')!;
+      const why = get('[data-note="'+m.id+'"] .reason');
       why.textContent = use ? use.area + ' · ' + use.reason : reason || '';
       why.hidden = !why.textContent;
       if (match) count++;
-      card.hidden = !match || (!expanded && count > 8);
+      card.hidden = !match;
     }
     get('#counts').textContent =
       count +
       ' vật liệu' +
       (thickness.value ? ' · Gồm các dòng có dải độ dày phù hợp. Cần xác nhận quy cách khi đặt hàng.' : '');
     get('#no-material').hidden = !!count;
-    more.hidden = count <= 8;
-    more.textContent = expanded ? 'Thu gọn' : 'Xem tất cả ' + count + ' vật liệu';
+    library.dispatchEvent(new Event('materials-filtered'));
   }
   function getReason(m: Material, need: string) {
     if (need === 'phu') return m.group === 'Bề mặt phủ' ? m.summary : '';
@@ -360,14 +356,14 @@ if (field) {
       f.value = q.get(f.name) || '';
       if (f.selectedIndex < 0) f.selectedIndex = 0;
     }
-    expanded = q.has('all');
+    if (!['all','q',...filters.map(f=>f.name)].some(key=>q.has(key))) group.selectedIndex = 1;
     update();
   }
   function write() {
     const url = new URL(location.href);
     for (const [key, value] of [
       ['q', field.value],
-      ['all', expanded ? '1' : ''],
+      ['all', !group.value && !field.value ? '1' : ''],
       ...filters.map((f) => [f.name, f.value]),
     ]) {
       if (value) url.searchParams.set(key, value);
@@ -378,20 +374,17 @@ if (field) {
     update();
   }
   function changed() {
-    expanded = false;
     write();
   }
-  field.oninput = changed;
+  field.oninput = () => {
+    if (field.value) group.selectedIndex = 0;
+    changed();
+  };
   filters.forEach((f) => (f.onchange = changed));
   get('[data-reset]').onclick = () => {
     field.value = '';
     filters.forEach((f) => (f.selectedIndex = 0));
     changed();
-  };
-  more.onclick = () => {
-    expanded = !expanded;
-    write();
-    if (!expanded) field.scrollIntoView({ block: 'center' });
   };
   function toggleDrawer() {
     const open = drawer.classList.toggle('show');
