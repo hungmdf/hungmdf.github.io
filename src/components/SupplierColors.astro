@@ -48,6 +48,11 @@ function getColors() {
       full:'https://xuanhuudantinh.365studio.vn/wp-content/uploads/2026/11/tav-sw-'+file.replace(/-768x\d+\./,'.'), rooms:[]
     }));
 }
+// AI reconstructions for four low-resolution scans. Keep the original file
+// accessible and normalize display brightness against the source swatch.
+const detailGain = new Map([
+  ['HN-10083', 0.982], ['HN-464', 1.028], ['HN-613', 0.974], ['ACC 1114 EV', 0.982],
+]);
 const colors = getColors();
 const available = new Set(colors.map(color=>color.group));
 const ordered = new Set(['Vân gỗ','Đơn sắc','Vân đá',...available]);
@@ -74,6 +79,9 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
   </div>
   <div class="samples">
     {colors.map(({code,group,thumb,full,rooms,name},index)=>{
+      const gain = detailGain.get(code);
+      const detail = gain && full ? full.replace(/\.webp$/, '-detail.webp') : undefined;
+      const filter = gain ? 'brightness(' + gain + ')' : undefined;
       const solid = group === 'Đơn sắc' || group === 'Trắng';
       const tone = solid ? (tones as Record<string,string>)[code] : undefined;
       rooms = solid ? [] : rooms.filter(url => !excluded.has(code + ':' + url.split('/').pop()));
@@ -82,13 +90,13 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
       if (scenes[pair[alternate ? 0 : 1]].url === rooms[0]) pair.reverse();
       const scene = scenes[pair[0]];
       return (
-      <button class="sample" data-tone={tone} data-group={group} data-name={name} data-sheet={anCuong ? thumb.replace('/an-cuong/','/an-cuong/sheets/') : undefined} data-full={full} data-alternate={alternate || undefined} data-scenes={pair.join(' ')} data-rooms={rooms.join(' ')} data-code={code} aria-haspopup="dialog">
-        <span class="texture"><span class="swatch"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src={thumb} alt=""/></span>
+      <button class="sample" data-gain={gain} data-tone={tone} data-group={group} data-name={name} data-sheet={anCuong ? thumb.replace('/an-cuong/','/an-cuong/sheets/') : undefined} data-full={full} data-alternate={alternate || undefined} data-scenes={pair.join(' ')} data-rooms={rooms.join(' ')} data-code={code} aria-haspopup="dialog">
+        <span class="texture"><span class="swatch"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src={detail || thumb} style={{filter}} alt=""/></span>
           {rooms.length && !alternate ? <img data-scene-preview loading="lazy" decoding="async" referrerpolicy="no-referrer" src={rooms[0]+'-1600.webp'} alt="" /> :
             <span data-scene-preview class="room-crop" aria-hidden="true">
               <span class="room-frame" style={'--ratio:'+scene.aspect+';--focus:'+scene.focus+'%'}>
                 <img loading="lazy" decoding="async" src={scene.url+'-1600.webp'} alt=""/>
-                <span class="doors" style={{clipPath:scene.mask, '--shade':scene.shading,backgroundColor:tone}}>{!tone && <span class="panel-map" style={{inset:scene.inset}}><img loading="lazy" referrerpolicy="no-referrer" src={thumb} alt=""/></span>}</span>
+                <span class="doors" style={{clipPath:scene.mask, '--shade':scene.shading,backgroundColor:tone}}>{!tone && <span class="panel-map" style={{inset:scene.inset}}><img loading="lazy" referrerpolicy="no-referrer" src={detail || thumb} style={{filter}} alt=""/></span>}</span>
               </span>
             </span>}
         </span>
@@ -210,22 +218,32 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
       const rooms = c.dataset.rooms!.split(' ').filter(Boolean);
       if (c.hasAttribute('data-alternate')) rooms.unshift('');
       const pair = c.dataset.scenes!.split(' ').map(id => scenes[Number(id)]);
+      const reconstructed = Boolean(c.dataset.gain);
+      const sheet = reconstructed ? thumb : c.dataset.sheet || c.dataset.full;
       const photos = [
-        {name:'Vân tấm', thumb, full:c.dataset.sheet || c.dataset.full, scene:undefined},
+        {name:reconstructed ? 'Vân dựng lại' : 'Vân tấm', thumb, full:sheet, scene:undefined},
         ...pair.map((scene,i) => ({
           name:'Phối cảnh '+(i+1),
           thumb:rooms[i] ? rooms[i]+'-1600.webp' : thumb,
-          full:rooms[i] ? undefined : c.dataset.sheet || c.dataset.full,
+          full:rooms[i] ? undefined : sheet,
           scene:rooms[i] ? undefined : scene
         }))
       ];
+      if (reconstructed && c.dataset.full) {
+        photos.push({name:'Mẫu gốc', thumb:c.dataset.full, full:undefined, scene:undefined});
+      }
+      views.classList.toggle('has-original', reconstructed);
       const buttons = photos.map((photo,index)=>{
         const button = document.createElement('button');
         button.textContent = photo.name;
         button.onclick = () => {
           buttons.forEach(b=>b.setAttribute('aria-pressed', String(b === button)));
           selectedView = index;
-          note.hidden = !photo.scene;
+          const enhanced = reconstructed && index !== 3;
+          modal.querySelector<HTMLElement>('.preview')!.style.filter = enhanced && !photo.scene ? 'brightness('+c.dataset.gain+')' : '';
+          modal.querySelector<HTMLElement>('.panel-map img')!.style.filter = enhanced ? 'brightness('+c.dataset.gain+')' : '';
+          note.hidden = !photo.scene && !enhanced;
+          if (enhanced) note.textContent = 'Vân mô phỏng từ ảnh gốc · ' + c.dataset.code;
           if (photo.scene) note.textContent = photo.scene.label + ' · Mô phỏng ' + c.dataset.code;
           loadPreview(photo.thumb, photo.full, photo.scene, c.dataset.tone);
         };
@@ -338,12 +356,17 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
 #palette.paired .texture {display:grid;grid-template-columns:2fr 3fr;gap:2px;aspect-ratio:1.35}
 #palette.paired .texture img {height:100%;min-width:0;min-height:0;aspect-ratio:auto}
 #palette.paired .texture {grid-template-rows:minmax(0,1fr)}
-#palette .views {display:flex;justify-content:center;gap:4px;margin-top:10px}
+#palette .views {display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:10px}
 #palette dialog .views :global(button) {cursor:pointer;border:none;border-radius:24px;color:var(--ink);font-size:14px;min-height:40px;width:auto;padding:6px 12px;background:var(--linen)}
 #palette dialog .views :global(button[aria-pressed=true]) {background:var(--gradient-gold);color:var(--ink)}
 #palette.paired dialog:not(.expanded) {width:min(980px,96vw)}
 #palette dialog:not(.expanded) .lens {width:min(100%,calc(clamp(180px,100dvh - 330px,62dvh) * var(--aspect, 2)))}
 #palette .expanded .views {position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 52px);inset-inline:0;z-index:1}
+@media(max-width:520px){
+  #palette dialog:not(.expanded):has(.has-original) .lens {width:min(100%,calc(max(160px,90dvh - 400px) * var(--aspect, 2)))}
+  #palette dialog .views.has-original {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,300px);margin-inline:auto}
+  #palette dialog.expanded .views.has-original {width:min(94%,300px)}
+}
 @media(max-width:440px){
   #palette dialog .views :global(button) {font-size:12px;padding:5px 7px}
 }
