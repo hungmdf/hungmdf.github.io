@@ -9,7 +9,6 @@ import '../styles/playfair.css';
 import '../styles/atelier.css';
 import '../styles/champagne.css';
 import site from '../../content/site.json';
-import SupplierLinks from '../components/SupplierLinks.astro';
 import Brand from '../components/Brand.astro';
 import Icon from '../components/Icon.astro';
 import QuickContact from '../components/QuickContact.astro';
@@ -154,10 +153,9 @@ const menuPaths = menu.map(({ href }) => href);
           <summary class="icon-button" aria-label="Menu"><Icon name="menu" /></summary>
           <nav aria-label="Điều hướng điện thoại">
             <a href={path()}>Trang chủ</a>
-            {menu.map(({ href, label, current }, index) => <>
+            {menu.map(({ href, label, current }, index) => (
               <a href={href} data-open={label === 'Vật liệu' ? 'menu' : undefined} aria-current={current} style={`--menu-step:${index}`}>{label}</a>
-              {label === 'Nhà cung cấp' && <SupplierLinks />}
-            </>)}
+            ))}
             <a href={path('lien-he/')} style={`--menu-step:${menu.length}`}>Liên hệ</a>
           </nav>
         </details>
@@ -194,11 +192,16 @@ const menuPaths = menu.map(({ href }) => href);
   if (desktopNav) bindNavIndicator(desktopNav);
   startReveals();
   const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav');
+  document.addEventListener('scroll', () => {
+    if (menu?.open) menu.open = false;
+  }, { passive: true });
+  document.addEventListener('pointerdown', (event) => {
+    if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) {
+      menu.open = false;
+    }
+  });
   menu?.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element)) return;
-    if (event.target.closest('[data-open]')) menu.open = false;
-    const link = event.target.closest<HTMLAnchorElement>('nav a');
-    if (link?.pathname === location.pathname && link.hash) menu.open = false;
+    if (event.target instanceof Element && event.target.closest('nav a')) menu.open = false;
   });
   window.addEventListener('pageshow', (event) => {
     if (event.persisted && menu) menu.open = false;

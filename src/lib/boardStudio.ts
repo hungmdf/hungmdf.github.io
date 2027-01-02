@@ -41,6 +41,7 @@ function expand(){
   large.alt=img.alt;
   one('#sample-title').textContent=img.alt;
   viewer.showModal();
+  schedule();
   magnify(false);
 }
 one('button[data-expand]').onclick=expand;
@@ -87,7 +88,7 @@ function go(el:HTMLElement){
 }
 const play=one<HTMLButtonElement>('.sample-play');
 const tray=one('.tray');
-let paused=quiet.matches;
+let paused = false;
 let inView=false;
 let timer:number|undefined;
 let transition:Animation|undefined;
@@ -128,23 +129,17 @@ function advance(){
   }else outgoing.remove();
   schedule();
 }
-function pause(){
-  paused=true;
-  transition?.cancel();
+play.onclick = () => {
+  paused = !paused;
+  if (paused) transition?.cancel();
   schedule();
-}
-play.onclick=()=>{paused=!paused;schedule()};
-reading.addEventListener('focusin',pause);
-reading.addEventListener('click',pause);
-bench.addEventListener('pointerdown',e=>{if(!play.contains(e.target as Node))pause()});
-bench.addEventListener('focusin',e=>{if(e.target!==play)pause()});
-rail.addEventListener('wheel',e=>{if(e.deltaX)pause()},{passive:true});
-quiet.addEventListener('change',()=>{if(quiet.matches)pause()});
-document.addEventListener('visibilitychange',schedule);
+};
+viewer.addEventListener('close', schedule);
+document.addEventListener('visibilitychange', schedule);
 new IntersectionObserver(([entry])=>{
-  inView=entry.intersectionRatio>=.55;
+  inView = entry.isIntersecting;
   schedule();
-},{threshold:[.55]}).observe(rail);
+}).observe(bench);
 function refresh(){
   visible=slides.filter(s=>!s.hidden);
   bench.hidden=!visible.length;
@@ -181,7 +176,10 @@ function nearest(){
 }
 rail.onscroll=()=>{
   const target=nearest();
-  if(target)select(target);
+  if (target && target !== current) {
+    select(target);
+    schedule();
+  }
 };
 rail.onkeydown=e=>{
   if(!current)return;
