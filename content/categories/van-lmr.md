@@ -1,8 +1,8 @@
 ---
 title: MDF chống ẩm
 order: 15
-image: "/images/categories/mau-lmr-ro-net.webp"
-imageAlt: "Ảnh minh họa các tấm ván chống ẩm lõi xanh chưa phủ, thấy bề mặt và mép tấm"
+image: "/images/categories/studio/van-lmr-1.webp"
+imageAlt: "Các tấm MDF chống ẩm lõi xanh xếp lệch"
 guideThickness: ["8", "9", "12", "17"]
 kesFormaldehyde: true
 group: "loi-van"
@@ -19,6 +19,6 @@ specs:
   - {"label":"Hoàn thiện","value":"Sơn, Melamine, Laminate hoặc Acrylic"}
   - {"label":"Vị trí cần bảo vệ","value":"Mép cắt, lỗ khoan bản lề và vị trí tiếp giáp sàn"}
 gallery:
-  - {"src":"/images/categories/ac-mdf-chong-am.jpg","alt":"Mép cắt MDF lõi xanh"}
-  - {"src":"/images/categories/lmr-van-tho.webp","alt":"Bề mặt ván chống ẩm chưa phủ"}
+  - {"src":"/images/categories/studio/van-lmr-2.webp","alt":"Mặt cắt và kết cấu sợi của MDF lõi xanh"}
+  - {"src":"/images/categories/studio/van-lmr-3.webp","alt":"Bề mặt MDF chống ẩm chưa phủ"}
 ---

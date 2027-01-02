@@ -1,11 +1,11 @@
 ---
 title: "Veneer"
 order: 70
-image: "/images/categories/ac-veneer-sample.jpg"
-imageAlt: "Mẫu Veneer trên tay người chọn vật liệu"
+image: "/images/categories/studio/veneer-1.webp"
+imageAlt: "Lá Veneer sồi mỏng uốn nhẹ"
 detailImage:
-  src: /images/categories/ac-veneer-room.jpg
-  alt: "Vách ốp ghép vân hình tia và kệ gỗ hai bên bàn làm việc"
+  src: /images/categories/studio/veneer-2.webp
+  alt: "Vách ốp Veneer ghép vân hình tia sau bàn làm việc"
 guideThickness: ["0,5", "0,6"]
 group: "be-mat"
 composition: "Gỗ lạng tự nhiên hoặc veneer kỹ thuật"
@@ -20,5 +20,5 @@ specs:
   - {"label":"Ghép lá","value":"Ghép đối vân để tạo cặp cánh đối xứng, ghép song song để giữ hướng vân"}
   - {"label":"Hoàn thiện","value":"Chà nhám nhẹ và sơn bảo vệ. Duyệt mẫu sau sơn dưới ánh sáng nơi lắp."}
 gallery:
-  - {"src":"/images/categories/veneer.webp","alt":"Lá gỗ lạng mỏng trước khi ép"}
+  - {"src":"/images/categories/studio/veneer-3.webp","alt":"Vân gỗ trên lá Veneer sồi"}
 ---

@@ -1,8 +1,8 @@
 ---
 title: "Ván MDF"
 order: 10
-image: "/images/categories/mau-mdf-ro-net.webp"
-imageAlt: "Các tấm MDF thô màu nâu xếp chồng, lộ mép cắt lõi sợi gỗ"
+image: "/images/categories/studio/van-mdf-1.webp"
+imageAlt: "Các tấm MDF thô xếp chồng"
 guideThickness: ["8", "9", "12", "17"]
 kesFormaldehyde: true
 group: "loi-van"
@@ -18,6 +18,6 @@ specs:
   - {"label":"Gia công","value":"Cắt, khoan, phay rãnh và sơn kín cạnh"}
   - {"label":"Hoàn thiện","value":"Sơn, Melamine, Laminate hoặc Veneer"}
 gallery:
-  - {"src":"/images/categories/ac-mdf.jpg","alt":"Mép cắt lộ lõi sợi gỗ mịn"}
-  - {"src":"/images/categories/mdf-tho.webp","alt":"Mặt MDF thô trước khi sơn"}
+  - {"src":"/images/categories/studio/van-mdf-2.webp","alt":"Cận cảnh lõi sợi gỗ mịn của MDF"}
+  - {"src":"/images/categories/studio/van-mdf-3.webp","alt":"Mặt MDF thô trước khi sơn"}
 ---

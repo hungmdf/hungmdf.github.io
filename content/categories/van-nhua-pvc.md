@@ -1,8 +1,8 @@
 ---
 title: Ván nhựa PVC phủ Melamine
 order: 32
-image: /images/categories/kes-wpb.jpg
-imageAlt: Cốt ván nhựa PVC trắng trước khi phủ
+image: /images/categories/studio/van-nhua-pvc-1.webp
+imageAlt: "Tấm nhựa PVC trắng chưa phủ"
 imageCaption: Cốt PVC chưa phủ
 group: loi-van
 composition: Cốt PVC từ bột nhựa PVC, resin và phụ gia. Keo liên kết cốt với giấy trang trí tẩm Melamine ép nhiệt.
@@ -18,6 +18,6 @@ specs:
   - {"label":"Bề mặt","value":"Melamine đơn sắc, vân gỗ hoặc vân đá tùy mã"}
   - {"label":"Lắp đặt","value":"Kiểm tra độ bám vít tại bản lề và ray trước khi lắp hàng loạt"}
 gallery:
-  - {"src":"/images/categories/wpb-melamine.webp","alt":"Mặt Melamine vân gỗ trên cốt nhựa trắng"}
-  - {"src":"/images/ung-dung/bep-can-ho-ac.webp","alt":"Minh họa vị trí dùng ván ở khoang dưới chậu rửa"}
+  - {"src":"/images/categories/studio/van-nhua-pvc-2.webp","alt":"Cạnh cốt nhựa trắng phủ Melamine vân sồi"}
+  - {"src":"/images/categories/studio/van-nhua-pvc-3.webp","alt":"Tủ bếp dưới chậu rửa với mặt vân sồi sáng"}
 ---

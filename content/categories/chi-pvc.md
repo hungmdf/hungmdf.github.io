@@ -1,11 +1,11 @@
 ---
 title: "Chỉ PVC"
 order: 90
-image: "/images/categories/chi-pvc.webp"
-imageAlt: "Cuộn chỉ PVC vân gỗ, có đoạn chỉ tháo ra trên mẫu ván"
+image: "/images/categories/studio/chi-pvc-1.webp"
+imageAlt: "Cuộn chỉ PVC vân sồi sáng"
 detailImage:
-  src: "/images/categories/chi-pvc-mep-van.webp"
-  alt: "Mép tấm ván đã dán chỉ PVC vân gỗ đồng màu với mặt tấm"
+  src: "/images/categories/studio/chi-pvc-2.webp"
+  alt: "Mép ván dán chỉ PVC đồng màu"
 guideThickness: ["0,8","1,0"]
 group: "chi-dan-canh"
 composition: "Dải nhựa PVC dán lên mép cắt"
@@ -20,5 +20,5 @@ specs:
   - {"label":"Chọn khổ","value":"Ván thành phẩm 17 mm dùng chỉ rộng 21 mm sẽ dư 2 mm mỗi bên khi căn giữa"}
   - {"label":"Phối màu","value":"Đối chiếu cả mã màu, hướng vân và độ bóng với bề mặt tấm"}
 gallery:
-  - {"src":"/images/categories/chi-pvc-cuon.webp","alt":"Cuộn chỉ và bảng mẫu màu PVC"}
+  - {"src":"/images/categories/studio/chi-pvc-3.webp","alt":"Các cuộn chỉ PVC vân sồi"}
 ---

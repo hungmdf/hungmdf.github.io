@@ -1,8 +1,8 @@
 ---
 title: "Laminate"
 order: 50
-image: "/images/categories/mau-laminate-ro-net.webp"
-imageAlt: "Các tấm phủ Laminate vân gỗ sáng và tối xếp chồng, thấy rõ mặt và cạnh tấm"
+image: "/images/categories/studio/laminate-1.webp"
+imageAlt: "Tấm phủ Laminate vân óc chó xếp lệch"
 guideThickness: ["0,7", "0,8"]
 group: "be-mat"
 composition: "Tấm HPL ép từ giấy tẩm nhựa, dán lên lõi phù hợp"
@@ -18,6 +18,6 @@ specs:
   - {"label":"Chỉ đồng màu","value":"Đối chiếu màu, vân và độ bóng của chỉ PVC với mẫu tấm"}
   - {"label":"Lớp phủ mỏng","value":"Với màng trang trí, kiểm tra riêng độ dày màng và độ dày cốt"}
 gallery:
-  - {"src":"/images/categories/laminate.webp","alt":"Mẫu vân gỗ trên mặt Laminate"}
-  - {"src":"/images/categories/laminate-canh.webp","alt":"Laminate hoàn thiện cạnh cong"}
+  - {"src":"/images/categories/studio/laminate-2.webp","alt":"Vân nâu trên mặt Laminate"}
+  - {"src":"/images/categories/studio/laminate-3.webp","alt":"Cạnh cong phủ Laminate vân óc chó"}
 ---

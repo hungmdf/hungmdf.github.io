@@ -1,8 +1,8 @@
 ---
 title: "Keo Poly"
 order: 75
-image: "/images/categories/poly-trang.webp"
-imageAlt: "Mẫu ván phủ Poly trắng đục với cạnh cốt ván màu nâu"
+image: "/images/categories/studio/poly-trang-1.webp"
+imageAlt: "Ván phủ keo Poly trắng đục"
 group: "be-mat"
 composition: "Lớp Poly trắng đục phủ trên cốt ván, chẳng hạn MDF hoặc Plywood."
 summary: "Keo Poly trắng đục che màu nền và tạo mặt trắng đồng đều trên cốt ván. Phù hợp khi cần làm sáng bên trong tủ."
@@ -16,6 +16,6 @@ specs:
   - {"label":"Kiểm tra bề mặt","value":"Quan sát dưới ánh sáng xiên để phát hiện chỗ lộ nền, bọt hoặc vệt keo"}
   - {"label":"Trước khi lắp","value":"Kiểm tra độ khô và độ bám theo hướng dẫn của loại keo sử dụng"}
 gallery:
-  - {"src":"/images/categories/poly-trang-canh.webp","alt":"Cận cảnh mép ván và lớp phủ trắng đục"}
-  - {"src":"/images/ung-dung/goc-lam-viec-ac.webp","alt":"Minh họa vị trí dùng lớp phủ trắng ở hộc tủ"}
+  - {"src":"/images/categories/studio/poly-trang-2.webp","alt":"Cận cảnh cạnh ván và lớp phủ trắng"}
+  - {"src":"/images/categories/studio/poly-trang-3.webp","alt":"Mặt ván phủ Poly trắng nhìn từ trên"}
 ---

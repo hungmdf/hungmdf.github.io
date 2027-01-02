@@ -1,8 +1,8 @@
 ---
 title: "Ván Plywood"
 order: 30
-image: "/images/categories/plywood-canh-lop.webp"
-imageAlt: "Các tấm plywood xếp chồng, mép cắt lộ nhiều lớp gỗ lạng"
+image: "/images/categories/studio/plywood-1.webp"
+imageAlt: "Các tấm Plywood xếp lệch, lộ các lớp gỗ lạng"
 guideThickness: ["8", "17"]
 group: "loi-van"
 composition: "Các lớp gỗ lạng ghép ép"
@@ -22,6 +22,6 @@ specs:
   - {"label":"Cạnh ván","value":"Kiểm tra khe rỗng giữa các lớp và dấu hiệu tách keo tại mép cắt."}
   - {"label":"Hoàn thiện","value":"Phủ Melamine, dán Laminate hoặc sơn bảo vệ mặt gỗ"}
 gallery:
-  - {"src":"/images/categories/ac-plywood.jpg","alt":"Cạnh ván với các lớp gỗ lạng"}
-  - {"src":"/images/categories/plywood-stack.webp","alt":"Các tấm Plywood xếp chồng"}
+  - {"src":"/images/categories/studio/plywood-2.webp","alt":"Cận cảnh cạnh Plywood nhiều lớp"}
+  - {"src":"/images/categories/studio/plywood-3.webp","alt":"Vân gỗ sáng trên mặt Plywood"}
 ---

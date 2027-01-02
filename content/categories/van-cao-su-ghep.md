@@ -1,8 +1,8 @@
 ---
 title: "Ván cao su ghép"
 order: 35
-image: "/images/categories/mau-cao-su-ghep-ro-net.webp"
-imageAlt: "Chồng tấm gỗ cao su ghép màu sáng, thấy các đường nối thanh trên mặt tấm"
+image: "/images/categories/studio/van-cao-su-ghep-1.webp"
+imageAlt: "Tấm cao su ghép khổ lớn trên giá đỡ trong xưởng"
 guideThickness: ["8", "17"]
 group: "loi-van"
 composition: "Các thanh gỗ cao su tự nhiên ghép cạnh, có thể nối finger"
@@ -17,6 +17,6 @@ specs:
   - {"label":"Hoàn thiện","value":"Ván trần hoặc phủ keo hai mặt tùy dòng"}
   - {"label":"Chọn phôi","value":"So màu thanh, mắt gỗ và đường nối trước khi sơn"}
 gallery:
-  - {"src":"/images/categories/cao-su-ghep.webp","alt":"Mép tấm và đường nối các thanh gỗ"}
-  - {"src":"/images/categories/cao-su-tam.webp","alt":"Tấm gỗ ghép nhìn nghiêng"}
+  - {"src":"/images/categories/studio/van-cao-su-ghep-2.webp","alt":"Mối nối răng lược giữa các thanh gỗ cao su"}
+  - {"src":"/images/categories/studio/van-cao-su-ghep-3.webp","alt":"Các tấm cao su ghép cạnh mỏng xếp trên pallet"}
 ---

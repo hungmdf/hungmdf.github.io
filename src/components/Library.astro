@@ -7,8 +7,6 @@ import { asset } from '../lib/paths';
 import { library } from '../lib/showroom';
 
 const {materials}=await library();
-// Product close-ups from ancuong.com/loi-van/van-{plywood,mdf}.html
-const details:Record<string,string>={'van-mdf':'mdf',plywood:'plywood'};
 const labels:Record<string,string>={
  'van-mdf':'MDF','van-lmr':'MDF chống ẩm','van-nhua-pvc':'Nhựa PVC',
  plywood:'Plywood','van-cao-su-ghep':'Cao su ghép',melamine:'Melamine','poly-trang':'Keo Poly'
@@ -54,7 +52,7 @@ const groups=[...new Set(materials.map(m=>m.group))];
           <div class="visual">
             <img class="photograph" loading="lazy" src={m.preview||m.image} alt={m.title} draggable="false" />
             {m.scene && <img class="room-example" loading="lazy" src={asset(m.scene.src)} alt={m.scene.alt} draggable="false" />}
-            {details[m.id] && <img class="macro" loading="lazy" src={asset('/images/categories/ac-'+details[m.id]+'.jpg')} alt={'Cạnh '+m.title} draggable="false" />}
+            {m.closeup && ['van-mdf','plywood'].includes(m.id) && <img class="macro" loading="lazy" src={asset(m.closeup)} alt={'Cạnh '+m.title} draggable="false" />}
           </div>
           <div class="notes" data-note={m.id}>
             <h3>{m.id==='van-mdf' ? 'MDF' : m.title}</h3>

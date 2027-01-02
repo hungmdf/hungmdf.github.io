@@ -1,8 +1,8 @@
 ---
 title: "Acrylic"
 order: 60
-image: "/images/categories/mau-acrylic-ro-net.webp"
-imageAlt: "Dãy mẫu acrylic bóng xếp cạnh nhau với các màu xanh, đỏ, đen, trắng và kem"
+image: "/images/categories/studio/acrylic-1.webp"
+imageAlt: "Các tấm Acrylic bóng màu kem"
 guideThickness: ["0,8", "1,0", "1,4"]
 group: "be-mat"
 composition: "Lớp acrylic phủ trên cốt ván"
@@ -17,6 +17,6 @@ specs:
   - {"label":"Loại bóng gương","value":"Một số phôi dày 1,4 mm. Kiểm tra theo mã trước khi gia công."}
   - {"label":"Xử lý cạnh","value":"Dán cạnh không đường viền hoặc dùng chỉ PVC bóng đồng màu"}
 gallery:
-  - {"src":"/images/categories/acrylic.webp","alt":"Mặt bóng phản chiếu ánh sáng"}
-  - {"src":"/images/ung-dung/bep-can-ho-ac.webp","alt":"Minh họa vị trí dùng Acrylic trên cánh tủ bếp"}
+  - {"src":"/images/categories/studio/acrylic-2.webp","alt":"Ánh sáng phản chiếu trên góc tấm Acrylic"}
+  - {"src":"/images/categories/studio/acrylic-3.webp","alt":"Tủ bếp phủ Acrylic màu kem"}
 ---

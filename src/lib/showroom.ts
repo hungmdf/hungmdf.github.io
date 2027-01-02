@@ -1,4 +1,3 @@
-import { existsSync } from 'node:fs';
 import { published } from './content';
 import { asset, path } from './paths';
 
@@ -41,11 +40,8 @@ export async function library() {
         title: data.title,
         preview: asset(data.image || ""),
         scene: id==="veneer" ? data.detailImage : undefined,
-        image: asset(
-          existsSync('public/images/samples/' + id + '.webp')
-            ? '/images/samples/' + id + '.webp'
-            : data.image || '',
-        ),
+        image: asset(data.image || ''),
+        closeup: data.gallery[0]?.src,
         url: path('vat-lieu/' + id + '/'),
         group,
         uses,

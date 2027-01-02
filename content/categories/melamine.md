@@ -1,8 +1,8 @@
 ---
 title: "Ván phủ Melamine"
 order: 40
-image: "/images/categories/melamine-mep-van.webp"
-imageAlt: "Tấm MDF phủ Melamine vân gỗ, thấy lớp phủ và mép cốt ván"
+image: "/images/categories/studio/melamine-1.webp"
+imageAlt: "Tấm MDF phủ Melamine vân sồi sáng"
 guideThickness: ["8","17"]
 group: "be-mat"
 composition: "Giấy trang trí tẩm nhựa melamine ép trên lõi ván"
@@ -19,6 +19,6 @@ specs:
   - {"label":"Chống xước","value":"Kiểm tra khả năng chống xước theo cấp bề mặt của từng dòng"}
   - {"label":"Kháng mài mòn","value":"Ưu tiên loại chịu mài mòn cao cho mặt bàn và quầy thường xuyên sử dụng"}
 gallery:
-  - {"src":"/images/categories/melamine.webp","alt":"Cận cảnh bề mặt Melamine vân gỗ"}
-  - {"src":"/images/ung-dung/tu-ao-phong-ngu-ac.webp","alt":"Minh họa cánh tủ áo phủ Melamine"}
+  - {"src":"/images/categories/studio/melamine-2.webp","alt":"Cận cảnh vân sồi và mép cốt MDF"}
+  - {"src":"/images/categories/studio/melamine-3.webp","alt":"Cánh tủ áo phủ Melamine vân sồi"}
 ---
