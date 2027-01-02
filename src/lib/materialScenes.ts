@@ -8,8 +8,15 @@ function scene(id: number, aspect: number, focus: number, outline: number[]) {
     points.push(outline[i] / 2 + '% ' + (outline[i + 1] / 1.5).toFixed(2) + '%');
   }
   const url = asset('/images/an-cuong/rooms/' + id);
+  const joints: Record<number,number[]> = {
+    303003341:[108],303000257:[],303003334:[],303000314:[182],
+    303000172:[85,109,133],303000185:[72,134],303003460:[70,109,148],303000226:[60]
+  };
+  const shading = (joints[id] || []).map(x =>
+    'linear-gradient(90deg,transparent '+(x/2-.32)+'%,#0004 '+x/2+'%,#fff3 '+(x/2+.14)+'%,transparent '+(x/2+.32)+'%)'
+  ).concat('linear-gradient(115deg,#fff1,transparent 45%,#0001)').join(',');
   return {
-    url, aspect, focus,
+    shading, url, aspect, focus,
     mask: 'polygon(' + points.join(',') + ')',
   };
 }
@@ -44,8 +51,15 @@ export const scenes = [
   scene(303003463, 1.499, 48, [37,98,145,98,145,149,37,149]),
 ];
 
-export function scenePair(index: number, supplier: string) {
+export function scenePair(index: number, supplier: string, solid = false) {
   const offset = Number(supplier.slice(2)) * 7;
+  if (solid) {
+    // Broad, unobstructed cabinet faces. Joint positions are in the photo grid.
+    const fronts = [9, 14, 0, 13, 8, 6, 4, 11];
+    const start = (index + offset) % fronts.length;
+    const step = 1 + (Math.floor(index / fronts.length) + offset) % (fronts.length - 1);
+    return [fronts[start], fronts[(start + step) % fronts.length]];
+  }
   const first = (index * 11 + offset) % scenes.length;
   const distance = 1 + (Math.floor(index / scenes.length) * 7 + first * 3 + offset) % (scenes.length - 1);
   return [first, (first + distance) % scenes.length];

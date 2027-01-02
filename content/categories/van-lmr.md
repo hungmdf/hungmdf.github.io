@@ -4,6 +4,7 @@ order: 15
 image: "/images/categories/mau-lmr-ro-net.webp"
 imageAlt: "Ảnh minh họa các tấm ván chống ẩm lõi xanh chưa phủ, thấy bề mặt và mép tấm"
 guideThickness: ["8", "17"]
+kesFormaldehyde: true
 specs:
   - label: Độ dày gợi ý
     value: 8 hoặc 17 mm. Kiểm tra quy cách theo dòng trước khi đặt.

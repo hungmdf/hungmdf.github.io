@@ -716,3 +716,12 @@ h2{font-size:var(--type-heading);text-wrap:balance}
 @media(min-width:601px) and (max-width:760px){
   .catalogue-suppliers.entry-grid {grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:38%;overflow-x:auto}
 }
+
+/* Balance wide wordmarks with stacked brand symbols. */
+#top .supplier-directory .supplier-card-media .partner-logo{width:min(84%,205px);height:84px}
+#top .supplier-directory [data-logo-art=sx1]{--logo-width:75%}
+#top .supplier-directory [data-logo-art=sx2]{--logo-width:77%}
+#top .supplier-directory [data-logo-art=sx3]{--logo-width:107%}
+#top .supplier-directory [data-logo-art=sx4]{--logo-width:68%}
+#top .supplier-directory [data-logo-art=sx5]{--logo-width:50%}
+#top .supplier-directory [data-logo-art=sx6]{--logo-width:89%}

@@ -1,28 +1,28 @@
-/* Warm ivory surfaces, brushed gold accents and graphite type. */
+/* White surfaces, brushed gold accents and graphite type. */
 body#top {
   --charcoal-surface: #454340;
-  --canvas: #fffefa;
-  --linen: #fbf8f1;
-  --surface-warm: #f8f4eb;
-  --paper: #f4eddf;
-  --line: #e5ddcf;
+  --canvas: #ffffff;
+  --linen: var(--canvas);
+  --surface-warm: var(--canvas);
+  --paper: #f3f4f5;
+  --line: #dedfe1;
   --ink: #353539;
   --deep: var(--ink);
   --steel: #47474a;
-  --muted: #615e58;
-  --forest: #805f24;
-  --wood: #bc9651;
+  --muted: #595c61;
+  --forest: #795a0e;
+  --wood: #d4af37;
   --pale: #ffe9ad;
   --turquoise: #d4af37;
   --aqua: #f8edcf;
-  --gradient-gold: linear-gradient(113deg,#ffeab2,#e3bb57);
-  --ivory: linear-gradient(115deg,#fffefa,#f6efdf);
+  --gradient-gold: linear-gradient(112deg,#f3e5ab 0%,#f4d77b 42%,#d4af37 100%);
+  --ivory: var(--canvas);
   color: var(--ink);
   background: var(--canvas);
 }
 #top .header, #top .header.scrolled {
   color: var(--ink);
-  background: #fffefaF7;
+  background: #ffffff;
   border-color: var(--line);
   box-shadow: 0 4px 20px #72572309;
 }
@@ -73,14 +73,14 @@ body#top :is(.header .contact-link,.home-catalogue .catalogue-button,.hero-actio
   background:var(--ivory);
   color:var(--ink);
   --title-color:var(--ink);
-  --hero-shade: 252 248 238;
+  --hero-shade: 255 255 255;
 }
 #top .sub-hero-dark :is(.breadcrumbs a,.breadcrumbs span,.heading-main p) {color:var(--steel)}
 #top .sub-hero-dark h1 {color:var(--ink)}
 #top .sub-hero-dark h1 em {color:var(--forest)}
 #top .sub-hero-dark .heading-main p {max-width:min(48vw,58ch)}
 #top .sub-hero-with-banner::after {
-  background:linear-gradient(90deg,#fffdf7 0%,#fcf8ee 29%,#fcf8eee8 45%,#fcf8ee00 75%);
+  background:linear-gradient(90deg,#ffffff 0%,#ffffff 29%,#ffffffe8 45%,#ffffff00 75%);
 }
 #top .space-card-feature {
   --room-accent:var(--forest);
@@ -144,7 +144,7 @@ body#top .section-head h2 em {color:var(--forest)}
   #top .nav-actions>a[data-open=search] {margin-right:36px}
   #top .nav-actions>a.icon-button {width:36px}
   #top .sub-hero-dark .heading-main p {max-width:90%}
-  #top .sub-hero-with-banner::after {background:linear-gradient(90deg,#fffdf7f7,#fcf8eee6 61%,#fcf8ee88)}
+  #top .sub-hero-with-banner::after {background:linear-gradient(90deg,#fffffff7,#ffffffe6 61%,#ffffff88)}
   #top .hero .hero-media::after {background:linear-gradient(0deg,#281e15de,#34271d94 53%,#38291a15)}
 }
 
@@ -160,3 +160,9 @@ body#top .hero-links .hero-actions .button {padding-inline:6px;justify-content:c
   #top .hero-links .hero-actions {grid-template-columns:1.12fr 1fr;gap:6px}
   #top .hero-links .hero-actions :is(svg,span) {display:none}
 }
+
+#top .material-tabs button[aria-pressed=true]{color:var(--forest)}
+#top .material-tabs button[aria-pressed=true]:after{background:var(--wood);height:3px}
+#top .library .finder{border-color:var(--line)}
+#top .library .finder:focus-within{border-color:var(--wood)}
+#top .supplier-directory .supplier-card:hover{border-color:var(--wood)}

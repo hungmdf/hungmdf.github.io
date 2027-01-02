@@ -11,5 +11,5 @@ application: "Thùng tủ, cánh tủ áo, kệ, bàn làm việc, vách và đ�
 benefit: "Có sẵn bề mặt màu hoặc vân gỗ, thuận tiện cắt tấm và phối chỉ đồng màu khi đóng nhiều món nội thất cùng bộ."
 specs:
   - label: Độ dày tấm
-    value: Chọn theo cốt ván. Ví dụ, cốt WPB phủ Melamine của KES có cỡ 8 và 17 mm.
+    value: Chọn theo cốt ván. Ví dụ, cốt WPB phủ Melamine có cỡ 8 và 17 mm.
 ---

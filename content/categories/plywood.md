@@ -5,7 +5,7 @@ image: "/images/categories/plywood-canh-lop.webp"
 imageAlt: "Các tấm plywood xếp chồng, mép cắt lộ nhiều lớp gỗ lạng"
 guideThickness: ["9", "12"]
 specs:
-  - label: Cỡ KES trong khoảng 8–17 mm
+  - label: Độ dày tham khảo
     value: 9 hoặc 12 mm
 group: "loi-van"
 summary: "Ván ép từ nhiều lớp gỗ mỏng, thường xếp thớ liền kề theo các hướng khác nhau. Mép cắt có thể để lộ các lớp gỗ làm điểm nhấn."

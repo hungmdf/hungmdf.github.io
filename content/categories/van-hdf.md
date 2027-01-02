@@ -1,6 +1,7 @@
 ---
 title: "Ván HDF"
 order: 20
+showInMaterialGuide: false
 image: "/images/categories/mau-hdf-ro-net.webp"
 imageAlt: "Mẫu tấm HDF thường màu nâu nhạt xếp lệch, thấy rõ cạnh ván sợi"
 guideThickness: ["8", "17"]

@@ -37,7 +37,7 @@ const { monochrome = false } = Astro.props as { monochrome?: boolean };
 :global(.mobile-nav) .supplier-links{margin:0 5px 6px}
 /* Light wordmarks let the interior photograph show between brands. */
 :global(.hero-inner) .supplier-links{
-  grid-template-columns:25fr 20fr 33fr 22fr;
+  grid-template-columns:25fr 21fr 32fr 22fr;
   width:min(100%,460px);container-type:inline-size;gap:0;margin-bottom:clamp(14px,2.4vh,24px);
   padding:0;background:transparent;border-radius:0;
 }
@@ -64,17 +64,17 @@ const { monochrome = false } = Astro.props as { monochrome?: boolean };
 /* Anchor each mark at the last visible row, excluding transparent or white padding. */
 :global(.hero-inner) [data-logo=sx1] :global(.partner-logo){--logo-width:22cqw;--art-bottom:-95%}
 :global(.hero-inner) [data-logo=sx2] :global(.partner-logo){--logo-width:20cqw;--art-bottom:-73.25%}
-:global(.hero-inner) [data-logo=sx3] :global(.partner-logo){--logo-width:38.5cqw;--art-bottom:-59.75%}
-:global(.hero-inner) [data-logo=sx4] :global(.partner-logo){--logo-width:19.5cqw;--art-bottom:-71%}
+:global(.hero-inner) [data-logo=sx3] :global(.partner-logo){--logo-width:36cqw;--art-bottom:-59.75%}
+:global(.hero-inner) [data-logo=sx4] :global(.partner-logo){--logo-width:18cqw;--art-bottom:-71%}
 
 :global(.hero-inner) [data-logo=sx4] .light-mark {clip-path:inset(1px)}
-:global(.hero-inner) [data-logo=sx5] {grid-column:2}
-:global(.hero-inner) [data-logo=sx6] {grid-column:3}
-:global(.hero-inner) [data-logo=sx5] :global(.partner-logo) {--logo-width:13cqw;--art-bottom:-100%}
-:global(.hero-inner) [data-logo=sx6] :global(.partner-logo) {--logo-width:24cqw;--art-bottom:-100%}
+:global(.hero-inner) [data-logo=sx5] {grid-column:2;translate:-5% 0}
+:global(.hero-inner) [data-logo=sx6] {grid-column:3;translate:0 0}
+:global(.hero-inner) [data-logo=sx5] :global(.partner-logo) {--logo-width:14.5cqw;--art-bottom:-100%}
+:global(.hero-inner) [data-logo=sx6] :global(.partner-logo) {--logo-width:26cqw;--art-bottom:-100%}
 :global(.hero-inner) [data-logo=sx6] :global(img) {filter:brightness(0) invert(1)}
 :global(.hero-inner) .supplier-links a:nth-child(n+5) {min-height:40px}
-:global(.hero-inner) .supplier-links {margin-inline:0;row-gap:2px}
+:global(.hero-inner) .supplier-links {margin-inline:0;row-gap:6px}
 @media(max-width:760px){
   :global(.hero-inner) .supplier-links {margin-inline:auto}
 }

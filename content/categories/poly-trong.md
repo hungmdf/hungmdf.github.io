@@ -1,6 +1,7 @@
 ---
 title: "Keo Poly trong"
 order: 74
+showInMaterialGuide: false
 image: "/images/categories/poly-trong.webp"
 imageAlt: "Mẫu ván có lớp Poly trong, vân gỗ vẫn thấy rõ dưới bề mặt phủ"
 group: "be-mat"

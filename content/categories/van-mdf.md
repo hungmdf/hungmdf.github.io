@@ -4,6 +4,7 @@ order: 10
 image: "/images/categories/mau-mdf-ro-net.webp"
 imageAlt: "Các tấm MDF thô màu nâu xếp chồng, lộ mép cắt lõi sợi gỗ"
 guideThickness: ["8", "17"]
+kesFormaldehyde: true
 specs:
   - label: Độ dày gợi ý
     value: 8 hoặc 17 mm. Kiểm tra quy cách theo dòng trước khi đặt.

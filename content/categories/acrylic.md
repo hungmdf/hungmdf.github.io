@@ -11,7 +11,7 @@ application: "Cánh tủ bếp, tủ áo, mặt hộc kéo, tủ trưng bày và
 benefit: "Dễ lau vết bám bằng khăn mềm. Bề mặt bóng giúp phản chiếu ánh sáng, phù hợp khi cần làm sáng mảng tủ tối."
 specs:
   - label: "Độ dày phôi phủ tham khảo"
-    value: "0,8–1,0 mm ở dòng thông thường; ví dụ dòng bóng gương Sky Lux đạt 1,4 mm."
+    value: "0,8–1,0 mm ở dòng thông thường. Một số dòng bóng gương có phôi dày 1,4 mm."
   - label: "Quy cách tấm hoàn thiện"
     value: "Tùy khổ lõi, độ dày toàn tấm và phương án dán cạnh."
 ---

@@ -114,7 +114,7 @@ export function bindSwatchZoom(modal: HTMLDialogElement) {
     render();
   });
   modal.addEventListener('close',()=>{version++; fingers.clear(); img.removeAttribute('src')});
-  return (thumb:string, original?:string, room?:typeof scenes[number]) => {
+  return (thumb:string, original?:string, room?:typeof scenes[number], tone?:string) => {
     const request = ++version;
     fingers.clear();
     zoom(1);
@@ -124,7 +124,10 @@ export function bindSwatchZoom(modal: HTMLDialogElement) {
     if (room) {
       doors.style.clipPath = room.mask;
       img.src = room.url+'-1600.webp';
-      doors.style.setProperty('--light', 'url('+img.src+')');
+      doors.style.setProperty('--shade',room.shading);
+      doors.style.backgroundColor = tone || '';
+      material.hidden = Boolean(tone);
+      if (tone) return;
     }
     target.src = thumb;
     const full = new Image();

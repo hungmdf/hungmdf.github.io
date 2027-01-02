@@ -1,19 +1,32 @@
 ---
+import EmissionGrades from './EmissionGrades.astro';
 import Icon from './Icon.astro';
+
+import { asset } from '../lib/paths';
 import { library } from '../lib/showroom';
 
 const {materials}=await library();
+// Product close-ups from ancuong.com/loi-van/van-{plywood,mdf}.html
+const details:Record<string,string>={'van-mdf':'mdf',plywood:'plywood'};
+const labels:Record<string,string>={
+ 'van-mdf':'MDF','van-lmr':'MDF chống ẩm','van-nhua-pvc':'Nhựa PVC',
+ plywood:'Plywood','van-cao-su-ghep':'Cao su ghép',melamine:'Melamine','poly-trang':'Poly trắng đục'
+};
+const focus:Record<string,string>={
+ 'van-mdf':'Sợi gỗ mịn, ép đều trên toàn bộ mặt cắt.',
+ 'van-lmr':'Màu xanh giúp nhận diện mẫu này. Hãy kiểm tra khả năng chịu ẩm trên nhãn ván.',
+ plywood:'Các đường sáng tối ở cạnh ván là những lớp gỗ lạng ép chồng.',
+ 'van-nhua-pvc':'Phần trắng là cốt nhựa WPB trước khi phủ Melamine.',
+ 'van-cao-su-ghep':'Vân gỗ đổi hướng và sắc độ ở từng thanh ghép.'
+};
 const priority=['van-mdf','van-lmr','plywood','van-nhua-pvc','van-cao-su-ghep'];
 const rank=(id:string)=>priority.indexOf(id)<0?99:priority.indexOf(id);
 materials.sort((a,b)=>rank(a.id)-rank(b.id));
-const names:Record<string,string>={'van-mdf':'MDF','van-lmr':'MDF chống ẩm',plywood:'Plywood','van-cao-su-ghep':'Cao su ghép','van-nhua-pvc':'Nhựa PVC'};
 import '../styles/board-studio.css';
 const rooms=[...new Set(materials.flatMap(m=>m.uses.map(u=>u.room)))];
 const thickness=[...new Set(materials.flatMap(m=>m.thickness))].sort((a,b)=>Number(a.replace(',','.'))-Number(b.replace(',','.')));
 const compact:Record<string,string>={'Cốt ván & ván ghép':'Cốt ván','Bề mặt phủ':'Bề mặt','Chỉ dán cạnh':'Chỉ PVC'};
 const groups=[...new Set(materials.map(m=>m.group))];
-const sheet = ['van-nhua-pvc','melamine','acrylic','laminate','veneer'];
-const modeled = (m:typeof materials[number]) => m.core || sheet.includes(m.id) || m.id==='chi-pvc';
 ---
 <div class="library">
   <div class="finder">
@@ -29,29 +42,27 @@ const modeled = (m:typeof materials[number]) => m.core || sheet.includes(m.id) |
     </div>
   </div>
   <div class="material-tabs" role="group" aria-label="Nhóm vật liệu">
-    {[...groups,''].map(g=><button data-group={g} aria-label={g||'Tất cả'}><span>{g||'Tất cả'}</span><span>{compact[g]||g||'Tất cả'}</span></button>)}
+    {groups.map(g=><button data-group={g} aria-label={g||'Tất cả'}><span>{g||'Tất cả'}</span><span>{compact[g]||g||'Tất cả'}</span></button>)}
   </div>
   <div class="library-actions"><span role="status" id="counts"></span></div>
 
   <div class="bench">
     <div class="tray">
-      <div class="rail" aria-label="Mẫu vật liệu" tabindex="0">
-        {materials.map(m=><div class="slide" data-sample={m.id}>
-          <div class="visual" data-core={modeled(m) || undefined} data-sheet-layer={sheet.includes(m.id)||undefined}>
-            <img class="photograph" loading="lazy" src={m.preview || m.image} alt={m.title} draggable="false" />
-            {modeled(m) && <small class="model-label">{m.id==='plywood'?'Minh họa 7 lớp':'Minh họa 3D'}</small>}
-            {modeled(m) && <div class="product-model" aria-hidden="true">
-              {Array.from({length:m.id==='plywood'?7:sheet.includes(m.id)?2:1},(_,i)=>
-                <div class="ply" style={'--n:'+i}>
-                  <i class="skin"></i><i class="cut"></i><i class="side"></i>
-                  {m.id==='chi-pvc' && <i class="cut band"></i>}
-                </div>)}
-            </div>}
+      <div class="rail" aria-label="Vuốt ngang hoặc dùng phím mũi tên để xem vật liệu" tabindex="0">
+        {materials.map(m=><div class="slide" data-sample={m.id} data-label={labels[m.id]||m.title}>
+          <div class="visual">
+            <img class="photograph" loading="lazy" src={m.preview||m.image} alt={m.title} draggable="false" />
+            {m.scene && <img class="room-example" loading="lazy" src={asset(m.scene.src)} alt={m.scene.alt} draggable="false" />}
+            {details[m.id] && <img class="macro" loading="lazy" src={asset('/images/categories/ac-'+details[m.id]+'.jpg')} alt={'Cạnh '+m.title} draggable="false" />}
           </div>
           <div class="notes" data-note={m.id}>
-            <div class="kind">{m.core ? 'Độ dày phổ thông' : m.group}{m.core && <span>8–17 mm</span>}</div>
-            <h3>{m.title}</h3>
+            <h3>{m.id==='van-mdf' ? 'MDF' : m.title}</h3>
+            {focus[m.id] && <p class="observation">{focus[m.id]}</p>}
             <p>{m.summary}</p>
+            {m.core && <dl class="board-specs">
+              <div><dt>Độ dày phổ thông</dt><dd>{m.id==='van-nhua-pvc'?'8 hoặc 17 mm':m.id==='plywood'?'9 hoặc 12 mm':'8–17 mm'}</dd></div>
+              {m.hasEmissionGrades && <div><dt>Formaldehyde</dt><dd><EmissionGrades/></dd></div>}
+            </dl>}
             <p class="reason" hidden></p>
             {m.application && <div class="context"><strong>Ứng dụng</strong> {m.application}</div>}
             <div class="choices">
@@ -62,18 +73,28 @@ const modeled = (m:typeof materials[number]) => m.core || sheet.includes(m.id) |
         </div>)}
       </div>
       <div class="view-tools">
-        <button data-angle aria-pressed="false">Xem mặt cắt</button>
-        <button data-photo aria-pressed="false">Ảnh mẫu</button>
+        <span class="sample-prompt">Chọn mẫu</span>
+        <div class="sample-strip" role="group" aria-label="Chọn mẫu"></div>
+        <button type="button" class="sample-play" hidden aria-label="Tạm dừng chuyển mẫu">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <path class="pause-mark" d="M7 4v12M13 4v12" stroke="currentColor" stroke-width="2.2"/>
+            <path class="play-mark" d="M5 3L16 10 5 17Z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button data-detail>Cận cảnh</button>
+        <button data-expand aria-label="Phóng to" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg></button>
       </div>
-      <div class="steps"></div>
+
     </div>
     <div class="board-description" aria-live="polite"></div>
-    <div class="swatches" role="group" aria-label="Chọn mẫu">
-      {materials.map(m=><button data-pick={m.id} aria-pressed="false">
-        <img loading="lazy" src={m.image} alt="" draggable="false" />
-        <span>{names[m.id]||m.title}</span>
-      </button>)}
-    </div>
+    <dialog class="sample-viewer" aria-labelledby="sample-title">
+      <div class="sample-head">
+        <strong id="sample-title"></strong>
+        <button data-magnify aria-label="Phóng to gấp đôi" aria-pressed="false">2×</button>
+        <button data-close aria-label="Đóng ảnh">×</button>
+      </div>
+      <div class="sample-pan" tabindex="0"><img alt="" draggable="false" /></div>
+    </dialog>
   </div>
 
   <p id="no-material" hidden>Chưa có vật liệu phù hợp. Thử đổi từ khóa hoặc đặt lại bộ lọc.</p>

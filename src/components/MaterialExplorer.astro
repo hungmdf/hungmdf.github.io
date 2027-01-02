@@ -1,4 +1,5 @@
 ---
+import EmissionGrades from './EmissionGrades.astro';
 import type { CollectionEntry } from 'astro:content';
 import { asset, path, queryUrl } from '../lib/paths';
 import { normalize } from '../lib/search';
@@ -87,15 +88,7 @@ const choices = groups.flatMap(({ id: group, entries }) => entries
           </ul></dd></div>}
           {data.specs.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
           {data.kesFormaldehyde && <div><dt>Formaldehyde</dt><dd>
-            <details class="material-emission">
-              <summary>E2 · E1 · E0</summary>
-              <ul>
-                <li><strong>E2</strong> 9,0 ≤ E2 ≤ 30</li>
-                <li><strong>E1</strong> 3,0 ≤ E1 ≤ 9,0</li>
-                <li><strong>E0</strong> ≤ 3,0</li>
-              </ul>
-              <p>Ngưỡng tham chiếu theo phép chiết BS EN 120 / ISO 12460-5, tính bằng mg/100 g ván khô.</p>
-            </details>
+            <EmissionGrades/>
           </dd></div>}
         </dl>}
         {(data.application || data.benefit) && <dl class="material-uses">

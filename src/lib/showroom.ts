@@ -40,6 +40,7 @@ export async function library() {
         id,
         title: data.title,
         preview: asset(data.image || ""),
+        scene: id==="veneer" ? data.detailImage : undefined,
         image: asset(
           existsSync('public/images/samples/' + id + '.webp')
             ? '/images/samples/' + id + '.webp'
@@ -49,6 +50,7 @@ export async function library() {
         group,
         uses,
         thickness,
+        hasEmissionGrades: data.kesFormaldehyde,
         core: data.group === 'loi-van',
         summary: data.summary || '',
         composition: data.composition,
@@ -57,6 +59,7 @@ export async function library() {
         specs,
         terms: [
           group,
+          ...(data.kesFormaldehyde ? ['Formaldehyde E0 E1 E2'] : []),
           ...sizes,
           data.composition,
           data.application,

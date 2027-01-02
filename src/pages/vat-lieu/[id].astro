@@ -1,4 +1,5 @@
 ---
+import EmissionGrades from '../../components/EmissionGrades.astro';
 import Site from '../../layouts/Site.astro';
 import ProductGallery from '../../components/ProductGallery.astro';
 import ShareButton from '../../components/ShareButton.astro';
@@ -6,7 +7,8 @@ import EntryGrid from '../../components/EntryGrid.astro';
 import { published } from '../../lib/content';
 import { path } from '../../lib/paths';
 export async function getStaticPaths(){
- return (await published('categories')).filter(c=>c.data.showInMaterialGuide).map(entry=>({params:{id:entry.id},props:{entry}}));
+ // Keep existing shared detail links working for retired library entries.
+ return (await published('categories')).filter(c=>c.data.showInMaterialGuide||['van-hdf','van-hmr','poly-trong'].includes(c.id)).map(entry=>({params:{id:entry.id},props:{entry}}));
 }
 const {id,data}=Astro.props.entry;
 const [categories,projects,books,products]=await Promise.all([published('categories'),published('projects'),published('catalogues'),published('products')]);
@@ -30,9 +32,11 @@ const images=[data.image,data.detailImage?.src].filter((s):s is string=>!!s);
     <details open><summary>Thông số kỹ thuật</summary>
       <dl class="specs">
        {data.composition&&<div><dt>Cấu tạo</dt><dd>{data.composition}</dd></div>}
-       {data.group==='loi-van'&&id!=='van-nhua-pvc'&&<><div><dt>Khổ tấm chuẩn</dt><dd>1.220 × 2.440 mm</dd></div><div><dt>Độ dày phổ thông</dt><dd>8–17 mm</dd></div></>}
+       {data.group==='loi-van'&&!['van-nhua-pvc','plywood'].includes(id)&&<><div><dt>Khổ tấm tham khảo</dt><dd>1.220 × 2.440 mm</dd></div><div><dt>Độ dày phổ thông</dt><dd>8–17 mm</dd></div></>}
        {[...data.variants,...data.specs].map(s=><div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
-       {data.kesFormaldehyde&&<div><dt>Formaldehyde</dt><dd>E2 · E1 · E0<details><summary>Ngưỡng tham chiếu</summary><p>E2 từ 9,0 đến 30 · E1 từ 3,0 đến 9,0 · E0 ≤ 3,0 mg/100 g ván khô. Phép chiết BS EN 120 / ISO 12460-5.</p></details></dd></div>}
+       {data.kesFormaldehyde && <div>
+         <dt>Formaldehyde</dt><dd><EmissionGrades/></dd>
+       </div>}
       </dl>
     </details>
     <details open><summary>Ứng dụng và lưu ý</summary><p>{data.application}</p><p>{data.benefit}</p>

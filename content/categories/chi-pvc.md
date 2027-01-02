@@ -13,6 +13,6 @@ composition: "Dải nhựa PVC dán lên mép cắt"
 application: "Mép cánh tủ, hộc kéo, đợt kệ, vách tủ, mặt bàn và mô-đun nội thất."
 benefit: "Che mép cắt, giảm lộ lõi và giúp các chi tiết đồng màu. Có nhiều bề rộng để chừa phần xén theo độ dày tấm."
 specs:
-  - label: Bề rộng tham khảo của KES
-    value: 21 hoặc 43 mm. Xác nhận độ dày và chiều dài cuộn theo mã.
+  - label: Độ dày chỉ tham khảo
+    value: 0,8 mm. Chọn bề rộng theo độ dày ván và phần cần xén.
 ---

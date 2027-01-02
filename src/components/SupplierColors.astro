@@ -1,4 +1,5 @@
 ---
+import tones from '../lib/solid-tones.json';
 import hongNghi from '../../content/hong-nghi-colors.json';
 import acc from '../../content/acc-colors.json';
 import baThanhColors from '../../content/ba-thanh-colors.json';
@@ -69,18 +70,21 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
   </div>
   <div class="samples">
     {colors.map(({code,group,thumb,full,rooms,name},index)=>{
-      const pair = scenePair(index,supplier);
-      const alternate = anCuong && roomIndex[code]?.alternate;
+      const solid = group === 'Đơn sắc' || group === 'Trắng';
+      const tone = solid ? (tones as Record<string,string>)[code] : undefined;
+      if (solid) rooms = [];
+      const pair = scenePair(index,supplier,solid);
+      const alternate = !solid && anCuong && roomIndex[code]?.alternate;
       if (scenes[pair[alternate ? 0 : 1]].url === rooms[0]) pair.reverse();
       const scene = scenes[pair[0]];
       return (
-      <button class="sample" data-group={group} data-name={name} data-sheet={anCuong ? thumb.replace('/an-cuong/','/an-cuong/sheets/') : undefined} data-full={full} data-alternate={alternate || undefined} data-scenes={pair.join(' ')} data-rooms={rooms.join(' ')} data-code={code} aria-haspopup="dialog">
+      <button class="sample" data-tone={tone} data-group={group} data-name={name} data-sheet={anCuong ? thumb.replace('/an-cuong/','/an-cuong/sheets/') : undefined} data-full={full} data-alternate={alternate || undefined} data-scenes={pair.join(' ')} data-rooms={rooms.join(' ')} data-code={code} aria-haspopup="dialog">
         <span class="texture"><span class="swatch"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src={thumb} alt=""/></span>
           {rooms.length && !alternate ? <img data-scene-preview loading="lazy" decoding="async" referrerpolicy="no-referrer" src={rooms[0]+'-200.webp'} alt="" /> :
             <span data-scene-preview class="room-crop" aria-hidden="true">
               <span class="room-frame" style={'--ratio:'+scene.aspect+';--focus:'+scene.focus+'%'}>
                 <img loading="lazy" src={scene.url+'-200.webp'} alt=""/>
-                <span class="doors" style={{clipPath:scene.mask, '--light':'url('+scene.url+'-200.webp)'}}><img loading="lazy" referrerpolicy="no-referrer" src={thumb} alt=""/></span>
+                <span class="doors" style={{clipPath:scene.mask, '--shade':scene.shading,backgroundColor:tone}}>{!tone && <img loading="lazy" referrerpolicy="no-referrer" src={thumb} alt=""/>}</span>
               </span>
             </span>}
         </span>
@@ -218,7 +222,7 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
           buttons.forEach(b=>b.setAttribute('aria-pressed', String(b === button)));
           selectedView = index;
           note.hidden = !photo.scene;
-          loadPreview(photo.thumb, photo.full, photo.scene);
+          loadPreview(photo.thumb, photo.full, photo.scene, c.dataset.tone);
         };
         return button;
       });
@@ -278,7 +282,7 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
 #palette img{display:block;width:100%;aspect-ratio:2;height:auto;object-fit:cover;font-size:13px}
 #palette .sample strong,#palette small{display:block;font-size:16px;margin-top:10px}
 #palette small{font-size:13px;margin-top:2px;color:#695f53}
-#palette dialog{margin:auto;width:min(1100px,95vw);max-height:90dvh;background:#fffdf9;padding:clamp(12px,3vw,26px);border:none;border-radius:14px;color:inherit}
+#palette dialog{margin:auto;width:min(1100px,95vw);max-height:90dvh;background:#ffffff;padding:clamp(12px,3vw,26px);border:none;border-radius:14px;color:inherit}
 #palette dialog::backdrop{background:#211c17ab;backdrop-filter:blur(5px)}
 #palette .lens{margin:12px auto;width:min(100%,108dvh);aspect-ratio:2;overflow:hidden;touch-action:none;user-select:none;cursor:zoom-in;background:var(--linen);border-radius:8px}
 #palette .lens.enlarged{cursor:grab}
@@ -287,7 +291,7 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
 #palette .zoom-tools{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:12px}
 #palette dialog .zoom-tools .ratio{font-size:15px;width:65px;background:none;font-variant-numeric:tabular-nums}
 #palette dialog .line{font-size:14px;gap:4px}
-#palette dialog button:not(.copy){font-size:22px;background:#f2ede5;padding:4px;width:42px}
+#palette dialog button:not(.copy){font-size:22px;background:#f3f4f5;padding:4px;width:42px}
 #palette dialog button:disabled{opacity:.4}
 #palette dialog p{margin-bottom:0}
 #sample-name{margin-right:auto;flex:1}
@@ -296,7 +300,7 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
 #palette .expanded .viewer{position:relative;width:100%;height:100%;isolation:isolate;background:var(--linen)}
 #palette .expanded .lens{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 #palette .expanded .preview{max-width:none;max-height:none}
-#palette .expanded .line,#palette .expanded .zoom-tools{position:absolute;z-index:1;left:50%;translate:-50% 0;flex-wrap:nowrap;box-shadow:0 3px 18px #211c1726;background:#fffdf9ed;border-radius:30px;padding:4px;margin:0}
+#palette .expanded .line,#palette .expanded .zoom-tools{position:absolute;z-index:1;left:50%;translate:-50% 0;flex-wrap:nowrap;box-shadow:0 3px 18px #211c1726;background:#ffffffed;border-radius:30px;padding:4px;margin:0}
 #palette .expanded .line:first-child{top:max(12px,env(safe-area-inset-top));width:min(440px,96%);padding-left:16px}
 #palette .expanded .line:not(:first-child){bottom:max(12px,env(safe-area-inset-bottom));gap:10px}
 #palette .expanded .zoom-tools{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 60px)}
@@ -311,7 +315,7 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
   .samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
   #palette input{width:100%;order:-1;font-size:16px}
   #palette .toolbar div{display:grid;grid-template-columns:repeat(6,1fr);width:100%}
-  #palette .toolbar button{grid-column:span 2;background:#f6f3ed}
+  #palette .toolbar button{grid-column:span 2;background:#f3f4f5}
   #palette .toolbar button:nth-child(4):nth-last-child(2),#palette .toolbar button:nth-child(5):last-child{grid-column:span 3}
   #palette .toolbar button[aria-pressed=true]{background:#342f29}
   #palette .toolbar button,#palette .copy{padding:6px 9px;font-size:13px}
@@ -349,8 +353,9 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
 }
 .zoom-surface {position:relative;overflow:hidden}
 #palette .zoom-surface > img {height:100%;width:100%;object-fit:contain}
-.doors {position:absolute;inset:0;opacity:.89;isolation:isolate}
-.doors::after {content:'';position:absolute;inset:0;background:var(--light) center/100% 100%;filter:grayscale(1);mix-blend-mode:soft-light;opacity:.64}
+.doors {position:absolute;inset:0;background:#fff;isolation:isolate}
+.doors::after {content:'';position:absolute;inset:0;background:var(--shade)}
+#palette .doors img[hidden]{display:none}
 #palette .doors img {width:100%;height:100%;object-fit:cover}
 #palette .texture .room-frame img {transform:none}
 #palette .scene-note {text-align:center;margin:4px 0 8px}

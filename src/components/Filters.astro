@@ -16,7 +16,7 @@ const facets = fields.map(([key, label]) => ({
   <div class="filters-main">
     <label>Tìm kiếm <input type="search" name="q" placeholder="Tên hoặc mã sản phẩm…" /></label>
     <label>Nhà cung cấp <select name="brand" data-filter-key><option value="">Tất cả</option>{brands.map((entry) => <option value={entry.id}>{entry.data.title}</option>)}</select></label>
-    <label>Danh mục <select name="category" data-filter-key><option value="">Tất cả</option>{categories.map((entry) => <option value={entry.id}>{entry.data.title}</option>)}</select></label>
+    <label>Danh mục <select name="category" data-filter-key><option value="">Tất cả</option>{categories.filter(entry=>entry.data.showInMaterialGuide).map((entry) => <option value={entry.id}>{entry.data.title}</option>)}</select></label>
     {entries.length > 1 && <label>Sắp xếp <select name="sort"><option value="">Mặc định</option><option value="az">Tên A–Z</option><option value="za">Tên Z–A</option></select></label>}
   </div>
   {facets.length > 0 && <details class="filter-facets"><summary>Thêm bộ lọc</summary>
