@@ -123,19 +123,23 @@ export function bindSwatchZoom(modal: HTMLDialogElement) {
     const target = room ? material : img;
     if (room) {
       doors.style.clipPath = room.mask;
+      material.parentElement!.style.inset = room.inset;
       img.src = room.url+'-1600.webp';
       doors.style.setProperty('--shade',room.shading);
       doors.style.backgroundColor = tone || '';
       material.hidden = Boolean(tone);
       if (tone) return;
     }
+    // Avoid showing the previous material while a new photo downloads.
+    target.removeAttribute('src');
     target.src = thumb;
+    if (!original || original === thumb) return;
     const full = new Image();
     full.referrerPolicy = 'no-referrer';
     full.onload = () => {
-      if (version!==request || !modal.open || (!original && full.naturalWidth<=768)) return;
+      if (version!==request || !modal.open) return;
       target.src = full.src;
     };
-    full.src = original ?? thumb.replace(/-768x\d+\./,'.');
+    full.src = original;
   };
 }

@@ -1,4 +1,5 @@
 ---
+import excludedPhotos from '../lib/excluded-room-photos.json';
 import tones from '../lib/solid-tones.json';
 import hongNghi from '../../content/hong-nghi-colors.json';
 import acc from '../../content/acc-colors.json';
@@ -19,6 +20,9 @@ const brands: Record<string,string> = {sx1:'Ba Thanh',sx2:'Tuấn Anh',sx3:'An C
 const brand = brands[supplier];
 const catalogue = 'cung-cap-'+supplier.slice(2);
 const base = 'https://www.bathanhtaybac.com/assets/catalogue/';
+// Reject ambiguous photos (less than 10% of pixels near the sample in the audit).
+// Key by both code and photo so a replacement photograph can be reviewed separately.
+const excluded = new Set(excludedPhotos);
 function getColors() {
   if (supplier === 'sx5' || supplier === 'sx6') {
     const samples = supplier === 'sx5' ? hongNghi : acc;
@@ -33,7 +37,7 @@ function getColors() {
   if (baThanh) return baThanhColors.map(({code, group, id, scenes}) => ({
       code, group, name:'', thumb:base+'melamine-thumb/'+id+'.webp',
       full:base+'melamine-fullsize/'+id+'.webp',
-      rooms:scenes.map(scene=>base+'phoi-canh/'+scene)
+      rooms:scenes.filter(scene => !scene.startsWith('plugin-') || scene.split('-')[1] === id.replaceAll('-', '')).map(scene=>base+'phoi-canh/'+scene)
     }));
   if (supplier === 'sx4') return [...kesColors,...kes9Colors].map(({code,group,name,file})=>({
       code, group, name, thumb:asset('/images/kes-'+code.slice(0,2).toLowerCase()+'/'+code.slice(3)+'.webp'),
@@ -41,7 +45,7 @@ function getColors() {
     }));
   return tuanAnhColors.map(({code,group,file})=>({
       code, group, name:'', thumb:'https://xuanhuudantinh.365studio.vn/wp-content/uploads/2026/11/tav-sw-'+file,
-      full:undefined, rooms:[]
+      full:'https://xuanhuudantinh.365studio.vn/wp-content/uploads/2026/11/tav-sw-'+file.replace(/-768x\d+\./,'.'), rooms:[]
     }));
 }
 const colors = getColors();
@@ -72,19 +76,19 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
     {colors.map(({code,group,thumb,full,rooms,name},index)=>{
       const solid = group === 'Đơn sắc' || group === 'Trắng';
       const tone = solid ? (tones as Record<string,string>)[code] : undefined;
-      if (solid) rooms = [];
+      rooms = solid ? [] : rooms.filter(url => !excluded.has(code + ':' + url.split('/').pop()));
       const pair = scenePair(index,supplier,solid);
-      const alternate = !solid && anCuong && roomIndex[code]?.alternate;
+      const alternate = rooms.length > 0 && anCuong && roomIndex[code]?.alternate;
       if (scenes[pair[alternate ? 0 : 1]].url === rooms[0]) pair.reverse();
       const scene = scenes[pair[0]];
       return (
       <button class="sample" data-tone={tone} data-group={group} data-name={name} data-sheet={anCuong ? thumb.replace('/an-cuong/','/an-cuong/sheets/') : undefined} data-full={full} data-alternate={alternate || undefined} data-scenes={pair.join(' ')} data-rooms={rooms.join(' ')} data-code={code} aria-haspopup="dialog">
         <span class="texture"><span class="swatch"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src={thumb} alt=""/></span>
-          {rooms.length && !alternate ? <img data-scene-preview loading="lazy" decoding="async" referrerpolicy="no-referrer" src={rooms[0]+'-200.webp'} alt="" /> :
+          {rooms.length && !alternate ? <img data-scene-preview loading="lazy" decoding="async" referrerpolicy="no-referrer" src={rooms[0]+'-1600.webp'} alt="" /> :
             <span data-scene-preview class="room-crop" aria-hidden="true">
               <span class="room-frame" style={'--ratio:'+scene.aspect+';--focus:'+scene.focus+'%'}>
-                <img loading="lazy" src={scene.url+'-200.webp'} alt=""/>
-                <span class="doors" style={{clipPath:scene.mask, '--shade':scene.shading,backgroundColor:tone}}>{!tone && <img loading="lazy" referrerpolicy="no-referrer" src={thumb} alt=""/>}</span>
+                <img loading="lazy" decoding="async" src={scene.url+'-1600.webp'} alt=""/>
+                <span class="doors" style={{clipPath:scene.mask, '--shade':scene.shading,backgroundColor:tone}}>{!tone && <span class="panel-map" style={{inset:scene.inset}}><img loading="lazy" referrerpolicy="no-referrer" src={thumb} alt=""/></span>}</span>
               </span>
             </span>}
         </span>
@@ -107,7 +111,7 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
     <div class="lens">
       <div class="zoom-surface">
         <img class="preview" draggable="false" referrerpolicy="no-referrer" alt="Bề mặt vật liệu"/>
-        <span class="doors" hidden><img draggable="false" referrerpolicy="no-referrer" alt=""/></span>
+        <span class="doors" hidden><span class="panel-map"><img draggable="false" referrerpolicy="no-referrer" alt=""/></span></span>
       </div>
     </div>
     <small class="scene-note" hidden>Phối cảnh mô phỏng theo mã màu</small>
@@ -175,8 +179,8 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
       const loaded = () => {
         img.alt = '';
         if (img.parentElement?.classList.contains('swatch')) img.classList.toggle('horizontal', img.naturalWidth > img.naturalHeight);
-        if (img.parentElement?.classList.contains('doors')) {
-          img.classList.toggle('upright', img.naturalHeight > img.naturalWidth);
+        if (img.parentElement?.classList.contains('panel-map')) {
+          img.classList.toggle('upright', img.naturalHeight >= img.naturalWidth);
         }
       };
       img.addEventListener('load',loaded);
@@ -210,8 +214,8 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
         {name:'Vân tấm', thumb, full:c.dataset.sheet || c.dataset.full, scene:undefined},
         ...pair.map((scene,i) => ({
           name:'Phối cảnh '+(i+1),
-          thumb:rooms[i] ? rooms[i]+'-200.webp' : thumb,
-          full:rooms[i] ? rooms[i]+'-1600.webp' : c.dataset.sheet || c.dataset.full,
+          thumb:rooms[i] ? rooms[i]+'-1600.webp' : thumb,
+          full:rooms[i] ? undefined : c.dataset.sheet || c.dataset.full,
           scene:rooms[i] ? undefined : scene
         }))
       ];
@@ -222,6 +226,7 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
           buttons.forEach(b=>b.setAttribute('aria-pressed', String(b === button)));
           selectedView = index;
           note.hidden = !photo.scene;
+          if (photo.scene) note.textContent = photo.scene.label + ' · Mô phỏng ' + c.dataset.code;
           loadPreview(photo.thumb, photo.full, photo.scene, c.dataset.tone);
         };
         return button;
@@ -336,12 +341,13 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
 #palette .views {display:flex;justify-content:center;gap:4px;margin-top:10px}
 #palette dialog .views :global(button) {cursor:pointer;border:none;border-radius:24px;color:var(--ink);font-size:14px;min-height:40px;width:auto;padding:6px 12px;background:var(--linen)}
 #palette dialog .views :global(button[aria-pressed=true]) {background:var(--gradient-gold);color:var(--ink)}
-#palette.paired dialog:not(.expanded) {width:min(760px,96vw)}
-#palette dialog:not(.expanded) .lens {width:min(100%,calc(50dvh * var(--aspect, 2)))}
+#palette.paired dialog:not(.expanded) {width:min(980px,96vw)}
+#palette dialog:not(.expanded) .lens {width:min(100%,calc(clamp(180px,100dvh - 330px,62dvh) * var(--aspect, 2)))}
 #palette .expanded .views {position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 52px);inset-inline:0;z-index:1}
 @media(max-width:440px){
   #palette dialog .views :global(button) {font-size:12px;padding:5px 7px}
 }
+.panel-map {position:absolute;overflow:hidden;container-type:size}
 .swatch,.room-crop,.doors {position:relative;overflow:hidden;container-type:size}
 #palette .texture .swatch img.horizontal,#palette .doors img:not(.upright) {
   position:absolute;left:50%;top:50%;width:100cqh;height:100cqw;max-width:none;
@@ -353,9 +359,9 @@ const groups = ['Tất cả', ...[...ordered].filter(group=>available.has(group)
 }
 .zoom-surface {position:relative;overflow:hidden}
 #palette .zoom-surface > img {height:100%;width:100%;object-fit:contain}
-.doors {position:absolute;inset:0;background:#fff;isolation:isolate}
+.doors {position:absolute;inset:0;background:transparent;isolation:isolate}
 .doors::after {content:'';position:absolute;inset:0;background:var(--shade)}
-#palette .doors img[hidden]{display:none}
+#palette .doors[hidden],#palette .doors img[hidden]{display:none}
 #palette .doors img {width:100%;height:100%;object-fit:cover}
 #palette .texture .room-frame img {transform:none}
 #palette .scene-note {text-align:center;margin:4px 0 8px}

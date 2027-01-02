@@ -3,20 +3,31 @@ import { asset } from './paths';
 // Point coordinates use a 200 x 150 reference grid for each photograph.
 // The focus column keeps the selected surface visible in portrait cards.
 function scene(id: number, aspect: number, focus: number, outline: number[]) {
+  const xs = outline.filter((_,i)=>i%2===0);
+  const ys = outline.filter((_,i)=>i%2===1);
+  // Map the sheet to the panel bounds, not the full room behind it.
+  const inset = [Math.min(...ys)/1.5,100-Math.max(...xs)/2,100-Math.max(...ys)/1.5,Math.min(...xs)/2]
+    .map(value => (value - 0.1).toFixed(2)+'%').join(' ');
+  const labels: Record<number,string> = {
+    303003334:'Cánh tủ cao',303003527:'Mặt trước đảo bếp',303003366:'Tủ bếp dưới',
+    303003314:'Vách tủ bên trái',303000226:'Cánh tủ bên trái',303000257:'Hai cánh tủ',
+    303000187:'Vách đầu giường',303000212:'Vách đầu giường',303003324:'Vách sau sofa',
+    303003303:'Vách quanh TV'
+  };
   const points = [];
   for (let i = 0; i < outline.length; i += 2) {
     points.push(outline[i] / 2 + '% ' + (outline[i + 1] / 1.5).toFixed(2) + '%');
   }
   const url = asset('/images/an-cuong/rooms/' + id);
   const joints: Record<number,number[]> = {
-    303003341:[108],303000257:[],303003334:[],303000314:[182],
+    303003540:[62,95,128],303003311:[64],303003366:[49,99],303003314:[52],303003341:[108],303000257:[],303003334:[],303000314:[182],
     303000172:[85,109,133],303000185:[72,134],303003460:[70,109,148],303000226:[60]
   };
   const shading = (joints[id] || []).map(x =>
     'linear-gradient(90deg,transparent '+(x/2-.32)+'%,#0004 '+x/2+'%,#fff3 '+(x/2+.14)+'%,transparent '+(x/2+.32)+'%)'
-  ).concat('linear-gradient(115deg,#fff1,transparent 45%,#0001)').join(',');
+  ).concat('linear-gradient(115deg,rgb(255 255 255 / 3%),transparent 45%,rgb(0 0 0 / 3%))').join(',');
   return {
-    shading, url, aspect, focus,
+    shading, url, aspect, focus, inset, label:labels[id] ?? "Tủ bếp trên",
     mask: 'polygon(' + points.join(',') + ')',
   };
 }
@@ -55,12 +66,14 @@ export function scenePair(index: number, supplier: string, solid = false) {
   const offset = Number(supplier.slice(2)) * 7;
   if (solid) {
     // Broad, unobstructed cabinet faces. Joint positions are in the photo grid.
-    const fronts = [9, 14, 0, 13, 8, 6, 4, 11];
+    const fronts = [9, 14, 0, 8, 6, 4, 11, 5];
     const start = (index + offset) % fronts.length;
     const step = 1 + (Math.floor(index / fronts.length) + offset) % (fronts.length - 1);
     return [fronts[start], fronts[(start + step) % fronts.length]];
   }
-  const first = (index * 11 + offset) % scenes.length;
-  const distance = 1 + (Math.floor(index / scenes.length) * 7 + first * 3 + offset) % (scenes.length - 1);
-  return [first, (first + distance) % scenes.length];
+  // Keep the selected surface prominent, avoiding small panels and obstructed doors.
+  const panels = [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 14, 17, 19, 21, 22];
+  const first = (index * 11 + offset) % panels.length;
+  const distance = 1 + (Math.floor(index / panels.length) * 7 + first * 3 + offset) % (panels.length - 1);
+  return [panels[first], panels[(first + distance) % panels.length]];
 }
