@@ -22,7 +22,7 @@ export const sections = {
   'thuong-hieu': { collection: 'brands', title: 'Nhà cung cấp', description: 'Khám phá sản phẩm và tài liệu theo từng nhà cung cấp.', empty: 'Danh sách nhà cung cấp đang được cập nhật.' },
   catalogue: { collection: 'catalogues', title: 'Catalogue Online', description: 'Tìm và đọc tài liệu vật liệu từ từng nhà cung cấp.', empty: 'Thư viện catalogue đang được cập nhật.' },
   'cong-trinh': { collection: 'projects', title: 'Ứng dụng nội thất', description: 'Xem phối cảnh minh họa theo từng phòng và chọn vật liệu cho các hạng mục trong nhà.', empty: 'Hình ảnh ứng dụng đang được cập nhật.' },
-  'tin-tuc': { collection: 'news', title: 'Tin tức', description: 'Thông tin mới từ CH Hùng MDF.', empty: 'Tin tức đang được cập nhật.' },
+  'tin-tuc': { collection: 'news', title: 'Tin tức', description: 'Thông tin mới từ Hùng MDF.', empty: 'Tin tức đang được cập nhật.' },
 } as const;
 
 export const contactPhone = (value: string) => value.replace(/[^+0-9]/g, '');
