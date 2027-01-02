@@ -75,7 +75,9 @@ const menuPaths = menu.map(({ href }) => href);
     <meta name="twitter:image" content={shareImage} />
   </>}
   {organization && <script is:inline type="application/ld+json" set:html={organization} />}
-  <link rel="icon" href="data:," />
+  <link rel="icon" href={asset("/favicon.ico")} sizes="16x16 32x32 48x48 64x64 128x128" />
+  <link rel="icon" type="image/png" sizes="128x128" href={asset(site.favicon)} />
+  <link rel="apple-touch-icon" sizes="180x180" href={asset("/apple-touch-icon.png")} />
   <style is:inline>
     @media (prefers-reduced-motion: no-preference) {
       @view-transition { navigation: auto; }
