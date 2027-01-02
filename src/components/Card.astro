@@ -13,6 +13,7 @@ interface Props {
       material?: string; thickness?: string; collection?: string };
   };
   section: string;
+  supplierBook?: string;
   brandLabel?: string;
   categoryLabel?: string;
   removable?: boolean;
@@ -20,10 +21,10 @@ interface Props {
 }
 const { entry, section, brandLabel, categoryLabel, removable, catalogueGroup } = Astro.props;
 const { id, data } = entry;
-const multipleCatalogues = catalogueGroup && catalogueGroup.length > 1;
-const flipbook = section === 'catalogue' && data.flipbook ? asset(data.flipbook) : undefined;
-const link = multipleCatalogues ? path('thuong-hieu/' + data.brand + '/') + '#catalogue' : flipbook || path(section + '/' + id + '/');
-const linkAttrs = flipbook && !multipleCatalogues ? { target: '_blank', rel: 'noopener' } : {};
+const supplierBook = Astro.props.supplierBook;
+const flipbook = section === 'catalogue' && !catalogueGroup && data.flipbook ? asset(data.flipbook) : undefined;
+const link = supplierBook ? path('catalogue/' + supplierBook + '/') : flipbook || path(section + '/' + id + '/');
+const linkAttrs = flipbook ? { target: '_blank', rel: 'noopener' } : {};
 const supplier = section === 'thuong-hieu';
 const logo = supplier && !data.image ? partnerLogos.get(id) : undefined;
 const searchable = normalize([data.title, data.summary, data.code, data.brand, brandLabel, data.category,

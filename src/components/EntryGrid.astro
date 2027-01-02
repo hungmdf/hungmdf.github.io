@@ -1,19 +1,21 @@
 ---
 import Card from './Card.astro';
-import { published } from '../lib/content';
+import { published, supplierBooks } from '../lib/content';
 import type { CollectionEntry, CollectionKey } from 'astro:content';
 interface Props {
   entries: CollectionEntry<CollectionKey>[];
   section: string;
   empty?: string;
   removable?: boolean;
+  shelf?: boolean;
   groupBySupplier?: boolean;
   hideBrandLabel?: boolean;
 }
-const { entries, section, removable, groupBySupplier, hideBrandLabel, empty = 'Nội dung đang được cập nhật.' } = Astro.props;
+const { entries, section, removable, shelf, groupBySupplier, hideBrandLabel, empty = 'Nội dung đang được cập nhật.' } = Astro.props;
 const [brands, categories] = await Promise.all([published('brands'), published('categories')]);
 const brandLabels = new Map(brands.map((entry) => [entry.id, entry.data.title]));
 const categoryLabels = new Map(categories.map((entry) => [entry.id, entry.data.title]));
+const supplierEditions = section === 'thuong-hieu' ? await supplierBooks() : undefined;
 const catalogueGroups = new Map<string, CollectionEntry<'catalogues'>[]>();
 if (groupBySupplier) {
   for (const entry of entries) {
@@ -25,9 +27,9 @@ if (groupBySupplier) {
 }
 const cards = groupBySupplier ? [...catalogueGroups.values()].map(([cover]) => cover) : entries;
 ---
-{cards.length ? <div class="entry-grid" class:list={[section === 'catalogue' && 'entry-grid-catalogue', groupBySupplier && 'catalogue-suppliers']}>
-  {cards.map((entry) => <Card entry={entry} section={section} removable={removable}
-    catalogueGroup={entry.collection === 'catalogues' ? catalogueGroups.get(entry.data.brand) : undefined}
+{cards.length ? <div class="entry-grid" class:list={[section === 'catalogue' && 'entry-grid-catalogue', (shelf || groupBySupplier) && 'catalogue-suppliers']}>
+  {cards.map((entry) => <Card entry={entry} supplierBook={supplierEditions?.get(entry.id)?.[0]?.id} section={section} removable={removable}
+    catalogueGroup={entry.collection === 'catalogues' ? catalogueGroups.get(entry.data.brand) ?? (shelf ? [entry] : undefined) : undefined}
     brandLabel={!hideBrandLabel && 'brand' in entry.data ? brandLabels.get(entry.data.brand) : undefined}
     categoryLabel={'category' in entry.data && entry.data.category ? categoryLabels.get(entry.data.category) : undefined} />)}
 </div> : <p class="empty-state">{empty}</p>}

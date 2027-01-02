@@ -1,0 +1,11 @@
+---
+import { path } from '../lib/paths';
+interface Props { brand:string; name:string; id:string }
+const {brand,name,id}=Astro.props;
+const series = id === 'kes-series-9' ? '?series=9' : '';
+---
+<a class="palette-link" href={path('thuong-hieu/'+brand+'/')+series+'#palette'}
+   aria-label={'Tra bảng màu '+name+(brand==='sx4' ? series ? ' Series 9':' Series 6':'')}>
+  Tra bảng màu
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+</a>

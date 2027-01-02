@@ -5,7 +5,7 @@ import Hero from '../components/Hero.astro';
 import Library from '../components/Library.astro';
 import SpaceGrid from '../components/SpaceGrid.astro';
 import '../styles/materials.css';
-import '../styles/books.css';
+import CatalogueShelf from '../components/CatalogueShelf.astro';
 import Icon from '../components/Icon.astro';
 import { published } from '../lib/content';
 import { asset, path } from '../lib/paths';
@@ -36,14 +36,12 @@ const homeProducts = (featured.length ? featured : products).slice(0, 4);
         <a class="button catalogue-button" href={path('catalogue/')}>Xem toàn bộ catalogue <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <div class="catalogue-shelf">
-      {catalogues.length ? <EntryGrid entries={catalogues} section="catalogue" groupBySupplier /> :
+    <CatalogueShelf entries={catalogues} groupBySupplier>
         <div class="catalogue-awaiting">
           <img src={asset('/images/categories/laminate.webp')} width="504" height="504" loading="lazy" alt="" />
           <div><Icon name="book" /><p>Thư viện catalogue đang được cập nhật.</p></div>
-        </div>}
-      <div class="shelf-dots" aria-hidden="true" hidden></div>
-    </div>
+        </div>
+    </CatalogueShelf>
   </div></section>
   {projects.length > 0 && <section class="home-light-band" id="ung-dung"><div class="wrap section spaces">
     <div class="section-head">
@@ -56,30 +54,3 @@ const homeProducts = (featured.length ? featured : products).slice(0, 4);
   </div></section>}
   {news.length > 0 && <section class="wrap section" data-reveal><h2>Tin tức</h2><EntryGrid entries={news.slice(0, 3)} section="tin-tuc" /></section>}
 </Site>
-
-<script>
-  const row = document.querySelector<HTMLElement>('.home-catalogue .catalogue-suppliers');
-  const dots = document.querySelector<HTMLElement>('.home-catalogue .shelf-dots');
-  if (row && dots) {
-    const books = Array.from(row.querySelectorAll<HTMLElement>('.catalogue-card'));
-    const marks = books.map(() => dots.appendChild(document.createElement('span')));
-    let step = 0, visible = 0, previous = -1;
-    const update = () => {
-      if (dots.hidden) return;
-      const last = books.length - visible;
-      const start = Math.max(0, Math.min(last, Math.round(row.scrollLeft / step)));
-      if (start === previous) return;
-      previous = start;
-      marks.forEach((dot, i) => dot.classList.toggle('in-view', i >= start && i < start + visible));
-    };
-    new ResizeObserver(() => {
-      step = books.length > 1 ? books[1].offsetLeft - books[0].offsetLeft : 0;
-      dots.hidden = step <= 0 || row.scrollWidth <= row.clientWidth + 1;
-      if (dots.hidden) return;
-      visible = books.length - Math.round((row.scrollWidth - row.clientWidth) / step);
-      previous = -1;
-      update();
-    }).observe(row);
-    row.addEventListener('scroll', update, {passive:true});
-  }
-</script>

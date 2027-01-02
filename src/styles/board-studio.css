@@ -105,3 +105,8 @@ body:has(.sample-viewer[open]){overflow:hidden}
  #top .tray .sample-strip button{font-size:clamp(11px,3.1vw,13px);min-width:0;overflow-wrap:anywhere}
  #top .tray .sample-strip img{height:44px}
 }
+
+.board-description .context{margin:12px 0;max-width:54ch;line-height:1.5}
+.board-description .context strong{color:var(--ink);font-weight:700}
+.board-description .board-specs{margin:14px 0}
+.board-description .choices{margin-top:18px}

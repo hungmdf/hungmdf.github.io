@@ -8,11 +8,9 @@ detailImage:
   alt: "Mép tấm ván đã dán chỉ PVC vân gỗ đồng màu với mặt tấm"
 guideThickness: ["0,8"]
 group: "chi-dan-canh"
-summary: "Dải PVC dạng cuộn để hoàn thiện mép cắt của tấm ván. Có thể chọn màu và vân phù hợp với lớp phủ mặt."
 composition: "Dải nhựa PVC dán lên mép cắt"
-application: "Mép cánh tủ, hộc kéo, đợt kệ, vách tủ, mặt bàn và mô-đun nội thất."
-benefit: "Che mép cắt, giảm lộ lõi và giúp các chi tiết đồng màu. Có nhiều bề rộng để chừa phần xén theo độ dày tấm."
-specs:
-  - label: Độ dày chỉ tham khảo
-    value: 0,8 mm. Chọn bề rộng theo độ dày ván và phần cần xén.
+summary: "Dải nhựa PVC che phần lõi lộ ra sau khi cắt, giúp mép ván gọn và hạn chế sứt cạnh khi va chạm nhẹ."
+application: "Cạnh cánh tủ, mặt bàn, ngăn kéo và đợt kệ cần phối cùng màu hoặc vân với mặt ván."
+benefit: "Chọn chỉ rộng hơn chiều dày tấm để chừa phần xén. Kiểm tra đường keo ở các góc."
+specs: [{"label":"Độ dày chỉ tham khảo","value":"0,8 mm"},{"label":"Bề rộng","value":"Theo độ dày tấm và phần xén"}]
 ---

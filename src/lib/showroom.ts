@@ -61,6 +61,7 @@ export async function library() {
           group,
           ...(data.kesFormaldehyde ? ['Formaldehyde E0 E1 E2'] : []),
           ...sizes,
+          data.summary,
           data.composition,
           data.application,
           data.benefit,

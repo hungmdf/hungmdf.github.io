@@ -10,7 +10,7 @@ const {materials}=await library();
 const details:Record<string,string>={'van-mdf':'mdf',plywood:'plywood'};
 const labels:Record<string,string>={
  'van-mdf':'MDF','van-lmr':'MDF chống ẩm','van-nhua-pvc':'Nhựa PVC',
- plywood:'Plywood','van-cao-su-ghep':'Cao su ghép',melamine:'Melamine','poly-trang':'Poly trắng đục'
+ plywood:'Plywood','van-cao-su-ghep':'Cao su ghép',melamine:'Melamine','poly-trang':'Keo Poly'
 };
 const focus:Record<string,string>={
  'van-mdf':'Sợi gỗ mịn, ép đều trên toàn bộ mặt cắt.',
@@ -58,13 +58,14 @@ const groups=[...new Set(materials.map(m=>m.group))];
           <div class="notes" data-note={m.id}>
             <h3>{m.id==='van-mdf' ? 'MDF' : m.title}</h3>
             {focus[m.id] && <p class="observation">{focus[m.id]}</p>}
-            <p>{m.summary}</p>
-            {m.core && <dl class="board-specs">
-              <div><dt>Độ dày phổ thông</dt><dd>{m.id==='van-nhua-pvc'?'8 hoặc 17 mm':m.id==='plywood'?'9 hoặc 12 mm':'8–17 mm'}</dd></div>
+            <div class="context"><strong>Tính năng</strong> {m.summary}</div>
+            {(m.core || m.specs.length > 0) && <dl class="board-specs">
+              {m.core ? <div><dt>Độ dày phổ thông</dt><dd>8–17 mm</dd></div> : m.specs.map(s => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
               {m.hasEmissionGrades && <div><dt>Formaldehyde</dt><dd><EmissionGrades/></dd></div>}
             </dl>}
             <p class="reason" hidden></p>
             {m.application && <div class="context"><strong>Ứng dụng</strong> {m.application}</div>}
+            {m.benefit && <div class="context"><strong>Lưu ý khi chọn</strong> {m.benefit}</div>}
             <div class="choices">
               <a href={m.url}>Xem chi tiết <span aria-hidden="true">↗</span></a>
               <button data-list="save" data-id={m.id}>Lưu mẫu</button>

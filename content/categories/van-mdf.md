@@ -5,12 +5,9 @@ image: "/images/categories/mau-mdf-ro-net.webp"
 imageAlt: "Các tấm MDF thô màu nâu xếp chồng, lộ mép cắt lõi sợi gỗ"
 guideThickness: ["8", "17"]
 kesFormaldehyde: true
-specs:
-  - label: Độ dày gợi ý
-    value: 8 hoặc 17 mm. Kiểm tra quy cách theo dòng trước khi đặt.
 group: "loi-van"
-summary: "Ván MDF thường dùng trong nội thất khô. Mặt phẳng và lõi sợi mịn thuận tiện cho sơn và gia công."
 composition: "Sợi gỗ ép với chất kết dính"
-application: "Hậu tủ, đáy ngăn kéo, thùng tủ, cánh tủ soi rãnh và vách trang trí."
-benefit: "Nhiều độ dày để phối hậu tủ mỏng với cánh và thùng tủ. Mặt mịn tiện ép phủ hoặc phay CNC."
+summary: "Mặt phẳng, mịn giúp sơn đều màu và dễ ép phủ Melamine. Cốt sợi đồng nhất cho phép phay rãnh và bo cạnh theo thiết kế."
+application: "Cánh tủ áo phay rãnh, kệ TV, bàn làm việc và vách trang trí trong phòng khô."
+benefit: "Tránh nơi thường xuyên ẩm ướt. Khi sơn, cần xử lý kỹ cạnh cắt và lòng rãnh."
 ---

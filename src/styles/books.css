@@ -167,3 +167,79 @@ body#top .home-catalogue .catalogue-card .card-body {
 }
 #top .home-catalogue [data-brand="sx5"] {--binding:#804221;--ratio:790 / 1124}
 #top .home-catalogue [data-brand="sx6"] {--binding:#a12026;--ratio:714 / 978}
+
+/* The full library keeps separate editions searchable. */
+#top .catalogue-index.home-catalogue {background:white}
+#top .home-catalogue .catalogue-card[hidden],.shelf-dots span[hidden]{display:none}
+@media(min-width:761px){
+  #top .catalogue-index .catalogue-suppliers {
+    grid-template-columns:repeat(auto-fill,minmax(165px,1fr));
+    gap:clamp(15px,1.35vw,25px);
+  }
+}
+@media(min-width:1320px){
+  #top .catalogue-index .catalogue-suppliers {grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+
+
+/* Catalogue edition */
+#top .edition-path,.edition-path + section.wrap{max-width:1280px}
+#top .edition-path{padding-block:clamp(20px,3vw,40px) 0}
+#top .edition-path + section{padding-block:24px clamp(36px,5vw,80px)}
+#top .catalogue-detail-with-cover{
+  max-width:none;grid-template-columns:48% minmax(0,1fr);
+  align-items:center;gap:clamp(32px,6vw,98px);
+}
+#top .catalogue-detail .edition-cover{
+  display:grid;place-items:center;min-width:0;margin:0;
+  background:radial-gradient(ellipse at 36% 34%,#fffefb,transparent 65%),linear-gradient(128deg,#f4f2ee,#f9efd9);
+  border-radius:18px;padding:clamp(28px,3vw,56px) 0;
+}
+#top .edition-cover .catalogue-card{width:76%;max-width:460px;background:none;align-self:center}
+#top .edition-cover .catalogue-card .card-media{display:block}
+#top .edition-cover .catalogue-card .card-media img{width:100%;height:100%;object-fit:fill}
+#top .catalogue-detail-info{gap:0;min-width:0}
+#top .edition-meta{display:flex;align-items:center;gap:14px;font-size:clamp(16px,1.25vw,20px);color:var(--muted);flex-wrap:wrap}
+#top .edition-meta a{font-weight:750;color:var(--forest)}
+#top .edition-meta a:hover{text-decoration:underline}
+.edition-meta span{display:flex;align-items:center;gap:14px}
+.edition-meta span:before{content:'';width:36px;height:1px;background:var(--wood)}
+body#top .catalogue-detail-info h1{font:500 clamp(48px,5.2vw,84px)/1.09 var(--display);color:var(--ink);letter-spacing:-.04em;text-wrap:balance;margin:18px 0 32px}
+#top .edition-actions{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,188px),1fr));
+  gap:10px;border-top:1px solid #e6decd;padding-top:28px;width:100%;max-width:414px
+}
+body#top .edition-actions a{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:48px;padding:10px 14px;border-radius:999px;
+  font:700 16px/1.35 var(--sans);text-decoration:none;
+  color:var(--ink);border:1px solid #a49781;background:transparent;
+}
+body#top .edition-actions .palette-link{
+  background:var(--gradient-gold);border-color:#d9b765;color:#392f1d;
+  font-weight:600;box-shadow:inset 0 1px #fff6;
+}
+#top .edition-actions svg{width:16px;height:16px;flex:none}
+body#top .edition-actions a:hover{background:var(--silk);border-color:var(--wood)}
+body#top .edition-actions .palette-link:hover{background:#f7df9f;box-shadow:0 4px 14px #8b6d3022}
+#top .edition-actions a:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  #top .edition-actions a,#top .edition-actions svg{transition:transform .2s ease,box-shadow .2s ease}
+  #top .edition-actions .palette-link:hover svg{transform:translate(2px,-2px)}
+  #top .edition-actions a:active{transform:scale(.97)}
+}
+@media(max-width:760px){
+  #top .catalogue-detail-with-cover{grid-template-columns:minmax(0,1fr);gap:24px}
+  #top .catalogue-detail .edition-cover{padding:20px 0}
+  #top .edition-cover .catalogue-card{width:min(72%,300px)}
+  body#top .catalogue-detail-info h1{font-size:clamp(35px,9vw,52px);margin:10px 0 16px}
+  #top .edition-meta{font-size:15px;gap:8px}
+  .edition-meta span{gap:8px}
+  .edition-meta span:before{width:18px}
+  #top .edition-actions{padding-top:16px;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,143px),1fr))}
+  body#top .edition-actions a{font-size:14px;gap:6px;padding:10px 6px}
+}
+
+#top .edition-switch{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:12px}
+#top .edition-switch a{display:flex;align-items:center;min-height:44px;border-bottom:2px solid transparent;color:var(--muted);font-weight:650}
+#top .edition-switch a:is([aria-current],:hover,:focus-visible){color:var(--forest);border-color:var(--wood)}

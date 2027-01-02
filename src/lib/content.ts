@@ -7,6 +7,16 @@ export async function published<T extends CollectionKey>(collection: T): Promise
   );
 }
 
+export async function supplierBooks() {
+  const books = new Map<string, CollectionEntry<'catalogues'>[]>();
+  for (const book of await published('catalogues')) {
+    const group = books.get(book.data.brand) ?? [];
+    group.push(book);
+    books.set(book.data.brand, group);
+  }
+  return books;
+}
+
 export const sections = {
   'san-pham': { collection: 'products', title: 'Sản phẩm', description: 'Tra cứu vật liệu theo tên, mã, thương hiệu và nhóm sản phẩm.', empty: 'Thư viện sản phẩm đang được cập nhật.' },
   'thuong-hieu': { collection: 'brands', title: 'Nhà cung cấp', description: 'Khám phá sản phẩm và tài liệu theo từng nhà cung cấp.', empty: 'Danh sách nhà cung cấp đang được cập nhật.' },

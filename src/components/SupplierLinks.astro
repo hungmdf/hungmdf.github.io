@@ -1,15 +1,16 @@
 ---
 import PartnerLogo from './PartnerLogo.astro';
 import { partnerLogos } from '../lib/partner-logos';
-import { published } from '../lib/content';
+import { published, supplierBooks } from '../lib/content';
 import { asset, path } from '../lib/paths';
-const suppliers = await published('brands');
+const [suppliers, books] = await Promise.all([published('brands'), supplierBooks()]);
 const { monochrome = false } = Astro.props as { monochrome?: boolean };
 ---
 <div class="supplier-links" role="group" aria-label="Chọn nhà cung cấp">
   {suppliers.map(({id,data})=>{
+    const book = books.get(id)?.[0];
     const logo = partnerLogos.get(id);
-    return <a data-logo={id} href={path('thuong-hieu/'+id+'/')} aria-label={data.title}>
+    return <a data-logo={id} href={book ? path('catalogue/'+book.id+'/') : path('thuong-hieu/'+id+'/')} aria-label={data.title}>
       {data.image ? <img src={asset(data.image)} alt="" width="100" height="40" /> :
         monochrome && logo && id !== 'sx1' && id !== 'sx6' ?
         <span class="partner-logo">

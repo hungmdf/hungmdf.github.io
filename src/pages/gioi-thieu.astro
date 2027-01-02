@@ -8,8 +8,7 @@ import { asset, path } from '../lib/paths';
   <PageHeading title={'Giới thiệu ' + site.name} banner={site.pageBanners['gioi-thieu']} accent={site.name} />
   <section class="wrap section about-editorial" aria-labelledby="about-heading">
     <picture class="about-photo" data-reveal>
-      <source media="(max-width: 760px)" srcset={asset(site.heroImageSmall)} />
-      <img src={asset(site.heroImage)} alt={site.heroAlt} width="1440" height="810" decoding="async" data-reveal-image />
+      <img src={asset('/images/hung-mdf-walnut-share.jpg')} alt="Logo Hùng MDF trên vách gỗ óc chó trong phòng khách" width="1200" height="630" decoding="async" />
     </picture>
     <div class="about-copy">
       <h2 id="about-heading" data-type-reveal>Vật liệu cho từng <em>không gian</em></h2>

@@ -1,0 +1,50 @@
+---
+import EntryGrid from './EntryGrid.astro';
+import '../styles/books.css';
+import type { CollectionEntry, CollectionKey } from 'astro:content';
+interface Props {
+  entries: CollectionEntry<CollectionKey>[];
+  groupBySupplier?: boolean;
+  empty?: string;
+}
+const { entries, groupBySupplier = false, empty } = Astro.props;
+---
+<div class="catalogue-shelf">
+  {entries.length ? <EntryGrid entries={entries} section="catalogue" groupBySupplier={groupBySupplier} shelf /> :
+    <slot><p class="empty-state">{empty}</p></slot>}
+  <div class="shelf-dots" aria-hidden="true" hidden></div>
+</div>
+<script>
+  const row = document.querySelector<HTMLElement>('.home-catalogue .catalogue-suppliers');
+  const dots = document.querySelector<HTMLElement>('.home-catalogue .shelf-dots');
+  if (row && dots) {
+    const cards = Array.from(row.querySelectorAll<HTMLElement>('.catalogue-card'));
+    let books = cards;
+    const marks = books.map(() => dots.appendChild(document.createElement('span')));
+    let step = 0, visible = 0, previous = -1;
+    const update = () => {
+      if (dots.hidden) return;
+      const last = books.length - visible;
+      const start = Math.max(0, Math.min(last, Math.round(row.scrollLeft / step)));
+      if (start === previous) return;
+      previous = start;
+      marks.forEach((dot, i) => dot.classList.toggle('in-view', i >= start && i < start + visible));
+    };
+    const measure = () => {
+      books = cards.filter(card => !card.hidden);
+      marks.forEach((dot,i) => dot.hidden = i >= books.length);
+      step = books.length > 1 ? books[1].offsetLeft - books[0].offsetLeft : 0;
+      dots.hidden = step <= 0 || row.scrollWidth <= row.clientWidth + 1;
+      if (dots.hidden) return;
+      visible = books.length - Math.round((row.scrollWidth - row.clientWidth) / step);
+      previous = -1;
+      update();
+    };
+    new ResizeObserver(measure).observe(row);
+    new MutationObserver(() => {
+      row.scrollLeft = 0;
+      measure();
+    }).observe(row, {subtree:true, attributes:true, attributeFilter:['hidden']});
+    row.addEventListener('scroll', update, {passive:true});
+  }
+</script>
