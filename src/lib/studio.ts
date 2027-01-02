@@ -343,6 +343,7 @@ if (field) {
     library.dispatchEvent(new Event('materials-filtered'));
   }
   function getReason(m: Material, need: string) {
+    if (need === 'am' && m.id === 'van-nhua-pvc') return 'Cốt nhựa ít hút nước, phù hợp khoang dưới chậu rửa.';
     if (need === 'phu') return m.group === 'Bề mặt phủ' ? m.summary : '';
     const token = need === 'am' ? 'chống ẩm' : need === 'vach' ? 'vách' : '';
     return token

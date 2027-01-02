@@ -1,0 +1,57 @@
+---
+import { path } from '../lib/paths';
+interface Props {
+  parent?: [string, string];
+  class?: string;
+}
+const {parent, class: extraClass} = Astro.props;
+---
+<nav class:list={['breadcrumbs', extraClass]} aria-label="Điều hướng trang">
+  <a class="return-link" data-return href={path(parent?.[0] ?? '')}>
+    <span aria-hidden="true">←</span> Quay lại
+  </a>
+  {parent && <a class="parent-link" href={path(parent[0])}>{parent[1]}</a>}
+</nav>
+<style>
+  :global(#top) .breadcrumbs {align-items:center;gap:6px 14px;font-size:14px;line-height:1.4}
+  :global(#top .product-view) .breadcrumbs, :global(#top .supplier-content) .breadcrumbs {margin-bottom:24px}
+  :global(#top) .breadcrumbs a {
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    text-decoration:none;
+    font-size:14px;
+  }
+  :global(#top) .breadcrumbs .return-link {gap:10px;font-weight:650}
+  .return-link span {font-size:22px;line-height:1;font-weight:400}
+  .parent-link::before {
+    content:"";
+    width:1px;
+    height:15px;
+    background:currentColor;
+    opacity:.32;
+    margin-right:14px;
+  }
+  :global(#top) .breadcrumbs .parent-link {font-weight:500;color:var(--muted)}
+  :global(#top .sub-hero-with-banner) .breadcrumbs .parent-link {color:white}
+  :global(#top) .breadcrumbs a:hover {color:var(--forest)}
+  :global(#top .sub-hero-with-banner) .breadcrumbs a:hover {color:#ffe5a0}
+  :global(#top) .breadcrumbs a:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+  @media(prefers-reduced-motion:no-preference){
+    .return-link span {transition:transform .2s ease}
+    .return-link:hover span {transform:translateX(-3px)}
+  }
+</style>
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-return]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+      if (!document.referrer || history.length < 2 || navigation?.type !== 'navigate') return;
+      const previous = new URL(document.referrer);
+      if (previous.origin !== location.origin || previous.href === location.href) return;
+      event.preventDefault();
+      history.back();
+    });
+  }
+</script>

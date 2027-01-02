@@ -40,6 +40,7 @@ export const collections = {
       benefit: z.string().trim().optional(),
       kesFormaldehyde: z.boolean().default(false),
       imageCaption: z.string().trim().min(1).optional(),
+      gallery: z.array(z.object({ src: source, alt: z.string().trim().min(1) })).default([]),
       detailImage: z.object({ src: source, alt: z.string().trim().min(1) }).optional(),
     }),
   }),

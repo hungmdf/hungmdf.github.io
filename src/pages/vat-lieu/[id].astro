@@ -1,4 +1,6 @@
 ---
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import MaterialSpecs from '../../components/MaterialSpecs.astro';
 import EmissionGrades from '../../components/EmissionGrades.astro';
 import Site from '../../layouts/Site.astro';
 import ProductGallery from '../../components/ProductGallery.astro';
@@ -16,29 +18,24 @@ const similar=categories.filter(m=>m.data.showInMaterialGuide&&m.data.group===da
 const uses=projects.filter(p=>p.data.materialUses.some(u=>u.categories.includes(id)));
 const related=books.filter(b=>b.data.category===id);
 const stock=products.filter(p=>p.data.category===id);
-const images=[data.image,data.detailImage?.src].filter((s):s is string=>!!s);
+const images=[data.image,data.detailImage?.src,...data.gallery.map(photo=>photo.src)].filter((s):s is string=>!!s);
 ---
 <Site title={data.title} description={data.summary} image={data.image}>
  <div class="wrap section product-view">
- <nav class="breadcrumbs"><a href={path()}>Trang chủ</a> / <a href={path('#vat-lieu')}>Vật liệu</a></nav>
+ <Breadcrumbs parent={["#vat-lieu", "Vật liệu"]} />
  <div class="workbench">
-   <div><ProductGallery images={images} title={data.title} alt={data.imageAlt} detailAlt={data.detailImage?.alt}/><small>{data.imageCaption||'Ảnh minh họa'} · Chọn ảnh để phóng to</small></div>
+   <div><ProductGallery images={images} title={data.title} alt={data.imageAlt} captions={[data.imageAlt, ...(data.detailImage ? [data.detailImage.alt] : []), ...data.gallery.map(photo=>photo.alt)]}/><small>{images.length > 1 ? images.length + ' ảnh minh họa' : data.imageCaption || 'Ảnh minh họa'} · Chọn ảnh để phóng to</small></div>
    <div>
     <h1>{data.title}</h1><p>{data.summary}</p>
     <div class="sample-actions">
-     <button data-list="save" data-id={id}>Lưu</button>
+
      <ShareButton title={data.title}/>
     </div>
     <details open><summary>Thông số kỹ thuật</summary>
-      <dl class="specs">
-       {data.composition&&<div><dt>Cấu tạo</dt><dd>{data.composition}</dd></div>}
-       {data.group==='loi-van'&&!['van-nhua-pvc','plywood'].includes(id)&&<div><dt>Khổ tấm tham khảo</dt><dd>1.220 × 2.440 mm</dd></div>}
-       {data.group==='loi-van'&&<div><dt>Độ dày phổ thông</dt><dd>8–17 mm</dd></div>}
-       {[...data.variants,...data.specs].map(s=><div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
-       {data.kesFormaldehyde && <div>
-         <dt>Formaldehyde</dt><dd><EmissionGrades/></dd>
-       </div>}
-      </dl>
+      <MaterialSpecs composition={data.composition} specs={[...data.specs,...data.variants]} />
+      {data.kesFormaldehyde && <dl class="specs"><div>
+        <dt>Formaldehyde</dt><dd><EmissionGrades/></dd>
+      </div></dl>}
     </details>
     <details open><summary>Ứng dụng và lưu ý</summary><p>{data.application}</p><p>{data.benefit}</p>
     {uses.map(p=><a class="text-link" href={path('cong-trinh/'+p.id+'/')}>{p.data.room} ↗</a>)}</details>

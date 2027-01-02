@@ -1,4 +1,5 @@
 ---
+import MaterialSpecs from './MaterialSpecs.astro';
 import EmissionGrades from './EmissionGrades.astro';
 import Icon from './Icon.astro';
 
@@ -16,7 +17,7 @@ const focus:Record<string,string>={
  'van-mdf':'Sợi gỗ mịn, ép đều trên toàn bộ mặt cắt.',
  'van-lmr':'Màu xanh giúp nhận diện mẫu này. Hãy kiểm tra khả năng chịu ẩm trên nhãn ván.',
  plywood:'Các đường sáng tối ở cạnh ván là những lớp gỗ lạng ép chồng.',
- 'van-nhua-pvc':'Phần trắng là cốt nhựa WPB trước khi phủ Melamine.',
+ 'van-nhua-pvc':'Phần trắng là cốt nhựa PVC trước khi phủ Melamine.',
  'van-cao-su-ghep':'Vân gỗ đổi hướng và sắc độ ở từng thanh ghép.'
 };
 const priority=['van-mdf','van-lmr','plywood','van-nhua-pvc','van-cao-su-ghep'];
@@ -60,15 +61,18 @@ const groups=[...new Set(materials.map(m=>m.group))];
             {focus[m.id] && <p class="observation">{focus[m.id]}</p>}
             <div class="context"><strong>Tính năng</strong> {m.summary}</div>
             {(m.core || m.specs.length > 0) && <dl class="board-specs">
-              {m.core ? <div><dt>Độ dày phổ thông</dt><dd>8–17 mm</dd></div> : m.specs.map(s => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+              {m.specs.slice(0,2).map(s => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
               {m.hasEmissionGrades && <div><dt>Formaldehyde</dt><dd><EmissionGrades/></dd></div>}
             </dl>}
+            <details class="spec-drawer">
+              <summary>Thông số kỹ thuật</summary>
+              <MaterialSpecs composition={m.composition} specs={m.specs} compact />
+            </details>
             <p class="reason" hidden></p>
             {m.application && <div class="context"><strong>Ứng dụng</strong> {m.application}</div>}
             {m.benefit && <div class="context"><strong>Lưu ý khi chọn</strong> {m.benefit}</div>}
             <div class="choices">
               <a href={m.url}>Xem chi tiết <span aria-hidden="true">↗</span></a>
-              <button data-list="save" data-id={m.id}>Lưu mẫu</button>
             </div>
           </div>
         </div>)}

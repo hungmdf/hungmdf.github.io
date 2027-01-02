@@ -1,18 +1,19 @@
 ---
 import { asset } from '../lib/paths';
-interface Props { images: string[]; title: string; alt?: string; detailAlt?: string }
-const { images, title, alt, detailAlt } = Astro.props;
+interface Props { images: string[]; title: string; alt?: string; captions?: (string | undefined)[] }
+const { images, title, alt, captions } = Astro.props;
 ---
 <div class="detail-gallery" aria-label="Ảnh sản phẩm">
   {images.map((image, index) => <a href={asset(image)} data-zoom-image
     aria-label={'Phóng to ảnh ' + (index + 1) + ' của ' + title}>
-    <img src={asset(image)} alt={index === 0 ? alt || title : detailAlt || title + ' · Ảnh ' + (index + 1)} width="800" height="600" loading={index ? 'lazy' : 'eager'} />
+    <img src={asset(image)} alt={captions?.[index] || (index === 0 ? alt || title : title + ' · Ảnh ' + (index + 1))} width="800" height="600" loading={index ? 'lazy' : 'eager'} />
   </a>)}
   <dialog class="image-dialog" aria-label={'Ảnh phóng to của ' + title}>
     <form method="dialog" style="gap:8px;position:sticky;top:0">
       {images.length>1&&<><button type="button" class="button outline" aria-label="Ảnh trước" data-move="-1">←</button><button type="button" class="button outline" aria-label="Ảnh sau" data-move="1">→</button></>}
       <button type="button" class="button outline" data-scale aria-pressed="false">2×</button><button class="button outline" autofocus aria-label="Đóng ảnh phóng to">Đóng ×</button></form>
     <img alt="" width="800" height="600" />
+    <p class="photo-caption" aria-live="polite"></p>
   </dialog>
 </div>
 <style>
@@ -63,6 +64,29 @@ const { images, title, alt, detailAlt } = Astro.props;
     color: var(--muted);
     font-size: .875rem;
   }
+  :global(.workbench) .detail-gallery:has(> a:nth-child(3)) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-rows: 2fr 1fr;
+    aspect-ratio: 1 / 1;
+    max-height: none;
+  }
+  :global(.workbench) .detail-gallery:has(> a:nth-child(3)) > a:first-child {
+    grid-column: 1 / -1;
+  }
+  :global(.workbench) .detail-gallery:has(> a:nth-child(3)) > a > img {
+    object-fit: cover;
+    object-position: center;
+  }
+  :global(.workbench) .detail-gallery > a > img[src$="cao-su-tam.webp"] {
+    object-position: center 68%;
+  }
+  :global(.workbench) .detail-gallery > a > img[src$="chi-pvc.webp"] {
+    object-position: center 38%;
+  }
+  :global(.workbench) .detail-gallery > a > img[src$="acrylic.webp"] {
+    object-position: center 64%;
+  }
+  .photo-caption {text-align:center; font-size:14px; padding:10px 6px; margin:0}
   @media (prefers-reduced-motion:no-preference) {
     :global(.workbench) .detail-gallery > a > img {transition: transform .6s ease}
     :global(.workbench) .detail-gallery > a:is(:hover,:focus-visible) > img {transform:scale(1.035)}
@@ -73,6 +97,7 @@ const { images, title, alt, detailAlt } = Astro.props;
     const dialog = gallery.querySelector('dialog');
     const image = dialog?.querySelector('img');
     if (!dialog || !image) return;
+    const caption = dialog.querySelector<HTMLElement>('.photo-caption')!;
     const links = Array.from(gallery.querySelectorAll<HTMLAnchorElement>('[data-zoom-image]'));
     const scale = dialog.querySelector<HTMLButtonElement>('[data-scale]')!;
     let current=0, start=0;
@@ -85,10 +110,16 @@ const { images, title, alt, detailAlt } = Astro.props;
       current=(i+links.length)%links.length;
       image.src=links[current].href;
       image.alt=links[current].querySelector('img')?.alt||'';
+      caption.textContent = (current + 1) + ' / ' + links.length + ' · ' + image.alt;
       zoom(false);
     }
     scale.onclick=()=>zoom(scale.getAttribute('aria-pressed')!=='true');
     dialog.querySelectorAll<HTMLButtonElement>('[data-move]').forEach(b=>b.onclick=()=>show(current+Number(b.dataset.move)));
+    dialog.addEventListener('keydown', event => {
+      if (scale.getAttribute('aria-pressed') === 'true' || links.length < 2) return;
+      if (event.key === 'ArrowRight') show(current + 1);
+      if (event.key === 'ArrowLeft') show(current - 1);
+    });
     image.ontouchstart=e=>start=e.touches[0].clientX;
     image.ontouchend=e=>{
       const dx=e.changedTouches[0].clientX-start;

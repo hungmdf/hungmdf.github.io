@@ -12,6 +12,16 @@ variants:
   - label: "Plywood dùng ở nơi có ẩm"
     value: "Chọn dòng có cấp liên kết keo phù hợp với môi trường sử dụng."
 summary: "Các lớp gỗ lạng xếp chéo thớ giúp tấm ván chịu uốn và hạn chế cong vênh. Cạnh nhiều lớp có thể để lộ khi hoàn thiện."
-application: "Thùng tủ, đợt kệ và mặt bàn. Tấm mỏng dùng làm hậu tủ hoặc đáy ngăn kéo nhẹ."
+application: "Tấm mỏng dùng làm hậu tủ, tấm dày hơn dùng cho vách và thùng tủ. Kệ dài cần tính thêm điểm đỡ."
 benefit: "Kệ dài cần điểm đỡ phù hợp với tải trọng. Ở nơi ẩm, chọn loại có keo liên kết chịu ẩm."
+specs:
+  - {"label":"Độ dày phổ thông","value":"8–17 mm tùy dòng"}
+  - {"label":"Khổ tấm tham khảo","value":"1.220 × 2.440 mm"}
+  - {"label":"Số lớp gỗ","value":"Thường 3–15 lớp, thớ liền kề xếp chéo"}
+  - {"label":"Mặt ván","value":"Ví dụ mặt gỗ bạch dương (Birch)"}
+  - {"label":"Cạnh ván","value":"Kiểm tra khe rỗng giữa các lớp và dấu hiệu tách keo tại mép cắt."}
+  - {"label":"Hoàn thiện","value":"Phủ Melamine, dán Laminate hoặc sơn bảo vệ mặt gỗ"}
+gallery:
+  - {"src":"/images/categories/ac-plywood.jpg","alt":"Cạnh ván với các lớp gỗ lạng"}
+  - {"src":"/images/categories/plywood-stack.webp","alt":"Các tấm Plywood xếp chồng"}
 ---

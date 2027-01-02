@@ -1,5 +1,6 @@
 ---
-import { asset, path } from '../lib/paths';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { asset } from '../lib/paths';
 interface Props {
   title: string;
   description?: string;
@@ -18,11 +19,7 @@ const mainTitle = hasAccent ? title.slice(0, -accent.length).trimEnd() : title;
     <img src={asset(banner.image)} alt="" fetchpriority="high" />
   </picture>}
   <div class="wrap">
-    <nav aria-label="Đường dẫn trang" class="breadcrumbs">
-      <a href={path()}>Trang chủ</a><span aria-hidden="true">/</span>
-      {parent && <><a href={path(parent[0])}>{parent[1]}</a><span aria-hidden="true">/</span></>}
-      <span aria-current="page">{title}</span>
-    </nav>
+    <Breadcrumbs parent={parent} />
     <div class="heading-main">
       <div>
         <h1 data-type-reveal>{mainTitle}{hasAccent && <> <em>{accent}</em></>}</h1>

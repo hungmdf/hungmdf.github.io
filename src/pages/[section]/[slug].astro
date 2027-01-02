@@ -7,6 +7,7 @@ import { render } from 'astro:content';
 import SupplierColors from '../../components/SupplierColors.astro';
 import '../../styles/books.css';
 import Site from '../../layouts/Site.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PageHeading from '../../components/PageHeading.astro';
 import EntryGrid from '../../components/EntryGrid.astro';
 import SaveButton from '../../components/SaveButton.astro';
@@ -58,6 +59,7 @@ const hasPalette = ['sx1', 'sx2', 'sx3', 'sx4', 'sx5', 'sx6'].includes(entry.id)
 <Site title={data.seoTitle || data.title} description={data.seoDescription || data.summary} image={data.image}>
   {entry.collection === 'brands' ? <div class="supplier-page" id="catalogue">
     <div class="wrap section supplier-content" style="max-width:1200px">
+      <Breadcrumbs parent={["thuong-hieu/", "Nhà cung cấp"]} />
       {hasPalette && <SupplierColors supplier={entry.id} />}
       <section class="supplier-library" aria-labelledby="supplier-catalogue-heading">
         <div class="supplier-library-head">
@@ -74,11 +76,7 @@ const hasPalette = ['sx1', 'sx2', 'sx3', 'sx4', 'sx5', 'sx6'].includes(entry.id)
     </div>
   </div> : <>
   {entry.collection === 'catalogues' ?
-    <nav class="wrap breadcrumbs edition-path" aria-label="Đường dẫn trang">
-      <a href={path()}>Trang chủ</a><span aria-hidden="true">/</span>
-      <a href={path('catalogue/')}>Catalogue Online</a><span aria-hidden="true">/</span>
-      <span aria-current="page">{brand?.data.title || data.title}</span>
-    </nav> :
+    <Breadcrumbs class="wrap edition-path" parent={["catalogue/", "Catalogue Online"]} /> :
   <PageHeading title={data.title} description={data.summary} parent={[section + '/', info.title]}
     dark={entry.collection === 'projects'} />}
   <section class="wrap section">

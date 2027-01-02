@@ -1,0 +1,27 @@
+---
+interface Props {
+  specs:{label:string;value:string}[];
+  composition?:string;
+  compact?:boolean;
+}
+const {specs,composition,compact=false}=Astro.props;
+---
+<div class="technical">
+  <dl class="specs">
+    {composition && <div><dt>Cấu tạo</dt><dd>{composition}</dd></div>}
+    {specs.slice(compact?2:0).map(s=><div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+  </dl>
+
+  <small>Quy cách có thể khác theo dòng sản phẩm. Kiểm tra mã và thông số trên nhãn trước khi đặt.</small>
+</div>
+<style>
+  .technical{font:400 15px/1.5 var(--sans);color:var(--ink);min-width:0}
+  .technical .specs{margin:0}
+  .technical .specs div{grid-template-columns:minmax(0,35%) minmax(0,1fr);gap:14px;padding:10px 0}
+  .technical dt{color:var(--steel);overflow-wrap:anywhere}
+  .technical small{display:block;margin:12px 0;color:var(--muted);font-size:13px}
+  @media(max-width:560px){
+    .technical{font-size:14px}
+    .technical .specs div{gap:10px}
+    }
+</style>

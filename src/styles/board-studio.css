@@ -110,3 +110,10 @@ body:has(.sample-viewer[open]){overflow:hidden}
 .board-description .context strong{color:var(--ink);font-weight:700}
 .board-description .board-specs{margin:14px 0}
 .board-description .choices{margin-top:18px}
+
+.board-description .spec-drawer{border-bottom:1px solid var(--line)}
+.board-description .spec-drawer>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;list-style:none;font-weight:700;color:var(--forest)}
+.spec-drawer>summary::-webkit-details-marker{display:none}
+.spec-drawer>summary:after{content:"+";font:400 22px/1 var(--sans)}
+.spec-drawer[open]>summary:after{content:"−"}
+.bench:has(.notes:not([hidden]) .spec-drawer[open]) .board-description{align-self:start}
