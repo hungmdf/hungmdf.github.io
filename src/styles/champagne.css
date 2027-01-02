@@ -15,7 +15,10 @@ body#top {
   --pale: #ffe9ad;
   --turquoise: #d4af37;
   --aqua: #f8edcf;
-  --gradient-gold: linear-gradient(112deg,#f3e5ab 0%,#f4d77b 42%,#d4af37 100%);
+  --champagne: #f3e5ab;
+  --silver: #d3d3d3;
+  --gradient-gold: linear-gradient(115deg,#efc960,var(--champagne) 32%,#f6d875 62%,var(--wood));
+  --metal-rule: linear-gradient(90deg,var(--silver),var(--champagne) 30%,var(--wood) 50%,var(--champagne) 70%,var(--silver));
   --ivory: var(--canvas);
   color: var(--ink);
   background: var(--canvas);
@@ -23,7 +26,8 @@ body#top {
 #top .header, #top .header.scrolled {
   color: var(--ink);
   background: #ffffff;
-  border-color: var(--line);
+  border-bottom: 2px solid transparent;
+  border-image: var(--metal-rule) 1;
   box-shadow: 0 4px 20px #72572309;
 }
 #top .header.scrolled {backdrop-filter:blur(16px)}
@@ -162,7 +166,23 @@ body#top .hero-links .hero-actions .button {padding-inline:6px;justify-content:c
 }
 
 #top .material-tabs button[aria-pressed=true]{color:var(--forest)}
-#top .material-tabs button[aria-pressed=true]:after{background:var(--wood);height:3px}
+#top .material-tabs button[aria-pressed=true]:after{background:var(--gradient-gold);height:3px}
+#top .site-footer{border-top:2px solid transparent;border-image:var(--metal-rule) 1}
+#top .board-specs {
+  background:linear-gradient(105deg,#fff8e3,white 68%,#f6f7f8);
+  border:0;
+  border-inline-start:3px solid var(--wood);
+  padding:14px clamp(10px,1.2vw,18px);
+  border-radius:0 10px 10px 0;
+}
+#top .board-specs dd{color:var(--ink)}
+#top .material-emission summary{background:var(--gradient-gold);color:var(--ink)}
+#top .tray .sample-strip button[aria-current=true] img{
+  outline:2px solid var(--wood);
+  outline-offset:-2px;
+}
+#top .tray .sample-strip button[aria-current=true]:after{background:var(--gradient-gold)}
+#top .library .finder:focus-within{box-shadow:0 0 0 4px #f3e5ab66}
 #top .library .finder{border-color:var(--line)}
 #top .library .finder:focus-within{border-color:var(--wood)}
 #top .supplier-directory .supplier-card:hover{border-color:var(--wood)}
